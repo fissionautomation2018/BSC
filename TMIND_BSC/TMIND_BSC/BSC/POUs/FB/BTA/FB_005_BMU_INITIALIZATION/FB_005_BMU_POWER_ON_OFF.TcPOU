@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_005_BMU_POWER_ON_OFF" Id="{e27be92d-92ca-4530-91b1-3a94c31c6052}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_005_BMU_POWER_ON_OFF
+VAR_INPUT
+	BMU_I : UINT;
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+	BMU_COMM_POWER_OFF : TON;
+	BMU_COMM_POWER_ON : TON;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+BMU_COMM_POWER_OFF(IN:=GVL_BMU_DATA.BMU_READ_DATA_LOCAL_GVL[BMU_I].BMU_shutdown_permission , PT:=T#2S , Q=> , ET=> ); 
+
+IF BMU_COMM_POWER_OFF.Q THEN
+	BMU_POWER_ON_Output_DO_Flag[BMU_I] := FALSE;
+END_IF
+
+BMU_COMM_POWER_ON(IN:=(GVL_BMU_DATA.BMU_COMMUNICATION_ERROR[BMU_I] OR GVL_BMU_DATA.BMU_READ_DATA_LOCAL_GVL[BMU_I].BMU_shutdown_permission ), PT:=T#5S , Q=> , ET=> ); 
+
+IF BMU_COMM_POWER_ON.Q THEN
+	BMU_POWER_ON_Output_DO_Flag[BMU_I] := TRUE;
+END_IF
+
+
+IF NOT GVL_BMU_DATA.BMU_COMMUNICATION_ERROR[BMU_I] AND GVL_BMU_DATA.BMU_READ_DATA_LOCAL_GVL[BMU_I].BMU_abnormality THEN
+	BMU_POWER_ON_Output_DO_Flag[BMU_I] := FALSE;
+END_IF]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

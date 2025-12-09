@@ -1,0 +1,152 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTB_004_MODBUS_Input_Registers" Id="{111e677b-a863-4674-bd55-887b728ff86d}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTB_004_MODBUS_Input_Registers
+VAR
+	I : INT;
+	J : INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+//Linking Input_Registers_Data to Local_Modbus_data
+GVL.mb_Input_Registers[0] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Heartbeat);
+GVL.mb_Input_Registers[1] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Mode);
+GVL.mb_Input_Registers[2] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Contactor_Control);
+GVL.mb_Input_Registers[3] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Operation_State);
+GVL.mb_Input_Registers[4] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Total_Rack_Count);
+GVL.mb_Input_Registers[5] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Online_Rack_Count);
+GVL.mb_Input_Registers[6] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Alarm_Rack_Count);
+GVL.mb_Input_Registers[7] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Warning_Rack_Count);
+GVL.mb_Input_Registers[8] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Alert_Rack_Count);
+GVL.mb_Input_Registers[9] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Fault_Rack_Count);
+GVL.mb_Input_Registers[10] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Normal_Rack_Count);
+GVL.mb_Input_Registers[11] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Cell_Balance_Rack_Count);
+GVL.mb_Input_Registers[12] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_SOC);
+GVL.mb_Input_Registers[13] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_Min_SOC);
+GVL.mb_Input_Registers[14] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Min_SOC_Rack_ID);
+GVL.mb_Input_Registers[15] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_Max_SOC);
+GVL.mb_Input_Registers[16] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Max_SOC_Rack_ID);
+GVL.mb_Input_Registers[17] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_SOH);
+GVL.mb_Input_Registers[18] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_Min_SOH);
+GVL.mb_Input_Registers[19] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Min_SOH_Rack_ID);
+GVL.mb_Input_Registers[20] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_Max_SOH);
+GVL.mb_Input_Registers[21] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Max_SOH_Rack_ID);
+GVL.mb_Input_Registers[22] :=  FC_REAL_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_System_SOC);
+GVL.mb_Input_Registers[23] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_VOLTAGE);
+GVL.mb_Input_Registers[24] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_Charge_Current);
+GVL.mb_Input_Registers[25] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_Discharge_Current);
+GVL.mb_Input_Registers[26] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_Power_KW);
+GVL.mb_Input_Registers[27] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_Charge_Power_Limit_KW);
+GVL.mb_Input_Registers[28] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Charge_Power_Deration_State);
+GVL.mb_Input_Registers[29] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_Discharge_Power_Limit_KW);
+GVL.mb_Input_Registers[30] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Discharge_Power_Deration_State);
+GVL.mb_Input_Registers[31] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_Min_Cell_Voltage);
+GVL.mb_Input_Registers[32] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Min_Cell_Voltage_Rack_No);
+GVL.mb_Input_Registers[33] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Min_Cell_Voltage_Module_No);
+GVL.mb_Input_Registers[34] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_Max_Cell_Voltage);
+GVL.mb_Input_Registers[35] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Max_Cell_Voltage_Rack_No);
+GVL.mb_Input_Registers[36] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Max_Cell_Voltage_Module_No);
+GVL.mb_Input_Registers[37] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_Avg_Cell_Voltage);
+GVL.mb_Input_Registers[38] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_Min_Cell_Temperature);
+GVL.mb_Input_Registers[39] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Min_cell_Temperature_Rack_No);
+GVL.mb_Input_Registers[40] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Min_cell_Temperature_Module_No);
+GVL.mb_Input_Registers[41] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_Max_Cell_Temperature);
+GVL.mb_Input_Registers[42] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Max_cell_Temperature_Rack_No);
+GVL.mb_Input_Registers[43] :=  UINT_TO_INT(BSC_READ_DATA_LOCAL_GVL.BSC_Max_cell_Temperature_Module_No);
+GVL.mb_Input_Registers[44] :=  FC_REAL_TO_INT(REAL_VALUE:=BSC_READ_DATA_LOCAL_GVL.BSC_Avg_Cell_Temperature);
+
+FOR I:=1 TO NUMBER_OF_BMU DO
+    J := 100*I;
+//BMU INPUT STATUS
+GVL.mb_Input_Registers[J+0].0                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Main_contactor_closed_status_normal_operation);
+GVL.mb_Input_Registers[J+0].1                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Main_contactor_closing_waiting_status );
+GVL.mb_Input_Registers[J+0].2                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Current_leak_detection_completed );
+GVL.mb_Input_Registers[J+0].3                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Unit_preparation) ;
+GVL.mb_Input_Registers[J+0].4                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].BMU_abnormality );
+GVL.mb_Input_Registers[J+0].5                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Pre_charge_circuit_abnormality ) ;
+GVL.mb_Input_Registers[J+0].6                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Current_leak_detection );
+GVL.mb_Input_Registers[J+0].7                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].BMU_life_signal_toggled_at_interval_of_960_ms) ;
+//FINAL_CHARGE_AND_OVERCHARGE
+GVL.mb_Input_Registers[J+1].0                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Nearly_final_charge );
+GVL.mb_Input_Registers[J+1].1                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Final_charge) ;
+GVL.mb_Input_Registers[J+1].2                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Reserved_bit_01);
+GVL.mb_Input_Registers[J+1].3                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Reserved_bit_02);
+GVL.mb_Input_Registers[J+1].4                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Final_discharge) ;
+GVL.mb_Input_Registers[J+1].5                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Overdischarge_warning) ;
+GVL.mb_Input_Registers[J+1].6                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Nearly_final_discharge) ;
+GVL.mb_Input_Registers[J+1].7                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].reserved_bit_03);   
+GVL.mb_Input_Registers[J+1].8                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Overcharge_alert);
+GVL.mb_Input_Registers[J+1].9                 :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Overcharge_fault);
+GVL.mb_Input_Registers[J+1].10                :=BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Overdischarge_alert) ;
+GVL.mb_Input_Registers[J+1].11                :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].Overdischarge_fault);
+GVL.mb_Input_Registers[J+1].12                :=BOOL_TO_BIT( BMU_READ_DATA_LOCAL_GVL[I].High_temperature_protection) ;
+GVL.mb_Input_Registers[J+1].13                :=BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Over_temperature_alert) ;
+GVL.mb_Input_Registers[J+1].14                :=BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Reserved_bit_04);
+GVL.mb_Input_Registers[J+1].15                :=BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Reserved_bit_05);
+
+GVL.mb_Input_Registers[J+2]                   := FC_REAL_TO_INT(BMU_READ_DATA_LOCAL_GVL[I].Unit_SOC_Ah);
+GVL.mb_Input_Registers[J+3]                   := FC_REAL_TO_INT( BMU_READ_DATA_LOCAL_GVL[I].Unit_SOH_Ah);
+GVL.mb_Input_Registers[J+4]                   := FC_REAL_TO_INT( BMU_READ_DATA_LOCAL_GVL[I].Max_Cell_Voltage);
+GVL.mb_Input_Registers[J+5]                   := FC_REAL_TO_INT( BMU_READ_DATA_LOCAL_GVL[I].Min_Cell_Voltage);
+GVL.mb_Input_Registers[J+6]                   := FC_REAL_TO_INT( BMU_READ_DATA_LOCAL_GVL[I].Max_Cell_Temperature);
+GVL.mb_Input_Registers[J+7]                   := FC_REAL_TO_INT( BMU_READ_DATA_LOCAL_GVL[I].Avg_Cell_Temperature);
+GVL.mb_Input_Registers[J+8]                   := FC_REAL_TO_INT( BMU_READ_DATA_LOCAL_GVL[I].Min_Cell_Temperature);
+GVL.mb_Input_Registers[J+9]                   := BMU_READ_DATA_LOCAL_GVL[I].Max_Cell_Voltage_Module_No ;
+GVL.mb_Input_Registers[J+10]                  := BMU_READ_DATA_LOCAL_GVL[I].Min_Cell_Voltage_Module_No ;
+GVL.mb_Input_Registers[J+11]                  := BMU_READ_DATA_LOCAL_GVL[I].Max_Cell_Temperature_Module_No ;
+GVL.mb_Input_Registers[J+12]                  := BMU_READ_DATA_LOCAL_GVL[I].Min_Cell_Temperature_Module_No ;
+GVL.mb_Input_Registers[J+13]                  := FC_REAL_TO_INT( BMU_READ_DATA_LOCAL_GVL[I].Unit_Charge_Current);
+GVL.mb_Input_Registers[J+14]                  := FC_REAL_TO_INT( BMU_READ_DATA_LOCAL_GVL[I].Unit_Discharge_Current);
+GVL.mb_Input_Registers[J+15]                  := FC_REAL_TO_INT( BMU_READ_DATA_LOCAL_GVL[I].Unit_Voltage);
+//BMU_Status_Supplemental_Information
+GVL.mb_Input_Registers[J+16].0                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Low_power_mode) ;
+GVL.mb_Input_Registers[J+16].1                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Overcurrent) ;
+GVL.mb_Input_Registers[J+16].2                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].BMU_shutdown_permission) ;
+GVL.mb_Input_Registers[J+16].3                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Pre_charge_contactor_state) ;
+GVL.mb_Input_Registers[J+16].4                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Leak_detection) ;
+GVL.mb_Input_Registers[J+16].5                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Reserved_bit_06);
+GVL.mb_Input_Registers[J+16].6                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Service_disconnector_state) ;
+GVL.mb_Input_Registers[J+16].7                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Non_volatile_storage_failure) ;
+
+GVL.mb_Input_Registers[J+17]                   := FC_REAL_TO_INT(BMU_READ_DATA_LOCAL_GVL[I].Max_Cell_Temperature_2);
+GVL.mb_Input_Registers[J+18]                   := FC_REAL_TO_INT(BMU_READ_DATA_LOCAL_GVL[I].Average_Cell_Temperature_2);
+GVL.mb_Input_Registers[J+19]                   := FC_REAL_TO_INT(BMU_READ_DATA_LOCAL_GVL[I].Min_Cell_Temperature_2);
+//BMU_Abnormality_DetailS
+GVL.mb_Input_Registers[J+20].0                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].CMU_Communication_failure);
+GVL.mb_Input_Registers[J+20].1                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].CMU_Power_failure);
+GVL.mb_Input_Registers[J+20].2                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].CMU_Ground_fault);
+GVL.mb_Input_Registers[J+20].3                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].CMU_Circuite_Failure);
+GVL.mb_Input_Registers[J+20].4                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].CMU_Other_Failure);
+GVL.mb_Input_Registers[J+20].5                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Current_sensor_Communication_failure);
+GVL.mb_Input_Registers[J+20].6                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Current_sensor_Power_failure);
+GVL.mb_Input_Registers[J+20].7                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Current_sensor_Circuite_Failure);
+GVL.mb_Input_Registers[J+20].8                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Main_circuit_Open);
+GVL.mb_Input_Registers[J+20].9                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Main_circuit_Other_Failure);
+GVL.mb_Input_Registers[J+20].10                := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Ground_control_relay_Ground_fault);
+GVL.mb_Input_Registers[J+20].11                := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Ground_control_relay_Short_circuit);
+GVL.mb_Input_Registers[J+20].12                := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Ground_control_relay_Welding);
+GVL.mb_Input_Registers[J+20].13                := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Main_contactor_P_Ground_fault);
+GVL.mb_Input_Registers[J+20].14                := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Main_contactor_P_Short_circuit);
+GVL.mb_Input_Registers[J+20].15                := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Main_contactor_P_Welding);
+
+GVL.mb_Input_Registers[J+21].0                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Main_contactor_N_Ground_fault);
+GVL.mb_Input_Registers[J+21].1                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Main_contactor_N_Short_circuit);
+GVL.mb_Input_Registers[J+21].2                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Main_contactor_N_Welding);
+GVL.mb_Input_Registers[J+21].3                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Pre_charge_contactor_Ground_fault);
+GVL.mb_Input_Registers[J+21].4                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Pre_charge_contactor_Short_circuit);
+GVL.mb_Input_Registers[J+21].5                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].BMU_substrate_Power_Failure);
+GVL.mb_Input_Registers[J+21].6                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].BMU_substrate_Other_Failure);
+GVL.mb_Input_Registers[J+21].7                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Non_volatile_memory_Other_Failure);
+GVL.mb_Input_Registers[J+21].8                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Other_components_Power_failure);
+GVL.mb_Input_Registers[J+21].9                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Other_components_Ground_fault);
+GVL.mb_Input_Registers[J+21].10                := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].Other_components_Circuite_Failure);
+
+GVL.mb_Input_Registers[J+22]                   := FC_REAL_TO_INT(BMU_READ_DATA_LOCAL_GVL[I].Unit_SOC_Percentage);
+GVL.mb_Input_Registers[J+23].0                 := BOOL_TO_BIT(BMU_READ_DATA_LOCAL_GVL[I].BMU_Cell_Balance_Status);
+END_FOR
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

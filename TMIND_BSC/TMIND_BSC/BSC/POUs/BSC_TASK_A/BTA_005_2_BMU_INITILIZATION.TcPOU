@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTA_005_2_BMU_INITILIZATION" Id="{b79db0ed-e624-4d24-a807-72cf4cd8b21a}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTA_005_2_BMU_INITILIZATION
+VAR
+	BMU_NO: UINT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+//BMU initilization
+
+// Developed for the future implementation 
+// Not doing BMU id assignment 
+FOR BMU_NO := 1 TO NUMBER_OF_BMU DO
+	BTA_005_BMU_POWER_ON_OFF_FB[BMU_NO](BMU_I := BMU_NO);
+	//BTA_005_BMU_ID_ASSIGNMENT_FB[BMU_NO](BMU_I := BMU_NO);
+END_FOR
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

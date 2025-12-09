@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_FAULT_ALARM" Id="{db8383e4-161b-4ae8-99cb-3efca6ada647}">
+    <Declaration><![CDATA[
+VAR_GLOBAL
+	FAULT_AND_PROTECTION_GVL 	: ARRAY[1..MAX_NUMBER_OF_BMU] OF DUT_BMU_ALARM_TO_DASHBOARD;
+	BSC_ALARM_TO_DASHBOARD_GVL 	: DUT_BSC_ALARM_TO_DASHBOARD;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

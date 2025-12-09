@@ -1,0 +1,21 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTB_001_MAIN" Id="{3a1f001e-cd9b-45f9-946d-0e69af8310da}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTB_001_MAIN
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[//Main POU in BSC_TASK_B all other POUs of TASK_B called in Main.
+
+BTB_002_MODBUS_Input_Coils();
+BTB_003_MODBUS_Output_Coils();
+BTB_004_MODBUS_Input_Registers();
+BTB_005_MODBUS_Output_Registers();]]></ST>
+    </Implementation>
+    <LineIds Name="BTB_001_MAIN">
+      <LineId Id="3" Count="4" />
+      <LineId Id="2" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

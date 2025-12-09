@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="DUT_ARRAY_VAL_INDEX" Id="{d426a154-d32a-4350-b542-ed65b7cd05ec}">
+    <Declaration><![CDATA[TYPE DUT_ARRAY_VAL_INDEX :
+STRUCT
+        Unit_Voltage_Value: REAL;
+        Index: UINT;
+
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

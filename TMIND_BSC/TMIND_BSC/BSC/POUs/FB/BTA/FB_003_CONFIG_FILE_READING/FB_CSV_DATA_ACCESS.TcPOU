@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_CSV_DATA_ACCESS" Id="{32781ecb-c4b2-4c5f-843c-d8bddaf3d93e}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_CSV_DATA_ACCESS
+VAR_INPUT
+	FileName : T_MaxString := '';
+END_VAR
+VAR_OUTPUT
+	READ_DATA : ARRAY [1..MAX_CSV_ROWS, 1..MAX_CSV_COLUMNS] OF STRING(100); //File Data
+	File_Reading_Done : bool;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[File_Reading_Instance.step := 0;
+File_Reading_Instance.reading_done := FALSE;
+WHILE NOT File_Reading_Instance.reading_done DO
+	File_Reading_Instance.bRead := TRUE;
+	File_Reading_Instance(sFileName:=FileName , bRead:= ,database=> READ_DATA, bBusy =>,bError =>, nErrId =>);
+END_WHILE
+File_Reading_Done := File_Reading_Instance.reading_done;]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

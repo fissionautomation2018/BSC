@@ -1,0 +1,109 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_008_SOC_CALCULATION" Id="{b0cad85a-f25c-4c6b-87d0-f548cc421c2f}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_008_SOC_CALCULATION
+VAR_INPUT
+
+END_VAR
+VAR_OUTPUT
+	BSC_SOC								: REAL;  // System SOC in Ah
+	BSC_Min_SOC							: REAL;  // Min SOC in System Ah
+	BSC_Min_SOC_Rack_ID					: UINT;  // Rack Number which is having Min SOC in System 
+	BSC_Max_SOC							: REAL;  // Max SOC in System Ah
+	BSC_Max_SOC_Rack_ID					: UINT;  // Rack Number which is having Max SOC in System 
+	Average_SOC							: REAL;  // Avg SOC of all racks(on/off)
+END_VAR
+VAR
+	BMU_J								: ARRAY[1..10] OF UINT;
+	BSC_Min_SOC_Flag_Array				: ARRAY[1..MAX_NUMBER_OF_BMU] OF REAL; 
+	BSC_Min_SOC_BMU_NO                  : INT;
+	BSC_SOC_Flag						: REAL;
+	BSC_Min_SOC_Flag					: REAL;
+	BSC_Max_SOC_Flag_Array				: ARRAY[1..MAX_NUMBER_OF_BMU] OF REAL; 
+	BSC_Max_SOC_Flag					: REAL;
+	BSC_Max_SOC_BMU_NO                  : INT;
+	Average_SOC_Flag					: REAL;
+
+
+	// Temp memory
+	BSC_Min_SOC_BMU_NO_old: INT;
+	TON : ARRAY[1..2] OF TON;
+	BSC_Max_SOC_BMU_NO_old: INT;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+// SOC Calucation //
+BSC_SOC_Flag := 0;
+
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[1] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[1]].Main_contactor_closed_status_normal_operation = TRUE AND
+		BMU_READ_DATA_LOCAL_GVL[BMU_J[1]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[1]] = FALSE) THEN
+		BSC_SOC_Flag := BSC_SOC_Flag + BMU_READ_DATA_LOCAL_GVL[BMU_J[1]].Unit_SOC_Ah;
+		END_IF
+	END_FOR
+END_IF
+BSC_SOC := BSC_SOC_Flag;
+////////////////////////
+
+// Minimum SOC Calculation, Min_SOC_Rack_ID Calculation//
+BSC_Min_SOC_Flag := 0;
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[2] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].Main_contactor_closed_status_normal_operation = TRUE AND
+		BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[2]] = FALSE) THEN
+		BSC_Min_SOC_Flag_Array[BMU_J[2]]   :=BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].Unit_SOC_Ah;
+		END_IF
+	END_FOR
+	FC_MAX_OR_MIN_IN_ARRAY(MyArray:= BSC_Min_SOC_Flag_Array,
+                           MIN_OR_MAX:=0,
+                           VALUE=>BSC_Min_SOC, 
+                           VALUE_INDEX=>(BSC_Min_SOC_BMU_NO));
+	
+	TON[1](IN:=(BSC_Min_SOC_BMU_NO = BSC_Min_SOC_BMU_NO_old), PT:= T#1S,Q=>, ET=>);
+		IF TON[1].Q THEN 
+			BSC_Min_SOC_Rack_ID :=INT_TO_UINT(BSC_Min_SOC_BMU_NO);
+		END_IF
+	END_IF
+	
+////////////////////////
+
+// Max_SOC Calculation, Max_SOC_Rack_ID Calculation
+BSC_Max_SOC_Flag := 0;
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[3] := 1 TO NUMBER_OF_BMU DO
+		IF( BMU_READ_DATA_LOCAL_GVL[BMU_J[3]].Main_contactor_closed_status_normal_operation = TRUE AND
+		 BMU_READ_DATA_LOCAL_GVL[BMU_J[3]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[3]] = FALSE) THEN
+			BSC_Max_SOC_Flag_Array[BMU_J[3]]     :=BMU_READ_DATA_LOCAL_GVL[BMU_J[3]].Unit_SOC_Ah;
+		END_IF
+	END_FOR
+	FC_MAX_OR_MIN_IN_ARRAY(MyArray:=BSC_Min_SOC_Flag_Array,
+                           MIN_OR_MAX:=1,
+                           VALUE=>BSC_Max_SOC, 
+                           VALUE_INDEX=> (BSC_Max_SOC_BMU_NO));
+	TON[2](IN:=(BSC_Max_SOC_BMU_NO = BSC_Max_SOC_BMU_NO_old), PT:= T#1S,Q=>, ET=>);
+		IF TON[2].Q THEN 
+			BSC_Max_SOC_Rack_ID :=INT_TO_UINT(BSC_Max_SOC_BMU_NO);
+		END_IF
+	END_IF
+////////////////////////////////////////
+
+// Average SOC Calucation //
+Average_SOC_Flag := 0;
+
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[4] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[4]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[4]] = FALSE) THEN
+		Average_SOC_Flag := Average_SOC_Flag + BMU_READ_DATA_LOCAL_GVL[BMU_J[4]].Unit_SOC_Ah;
+		END_IF
+	END_FOR
+END_IF
+Average_SOC := Average_SOC_Flag/UINT_TO_REAL(BSC_READ_DATA_LOCAL_GVL.BSC_Total_Rack_Count);
+////////////////////////
+
+
+BSC_Min_SOC_BMU_NO_old := BSC_Min_SOC_BMU_NO; 
+BSC_Max_SOC_BMU_NO_old := BSC_Max_SOC_BMU_NO; ]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

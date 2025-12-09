@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_008_SOH_CALCULATION" Id="{9699c651-e00c-4685-85b4-3c9b1f6a2a98}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_008_SOH_CALCULATION
+VAR_INPUT
+
+END_VAR
+VAR_OUTPUT
+	BSC_SOH								: REAL;  // System SOH in Ah
+	BSC_Min_SOH							: REAL;  // Min SOH in System Ah
+	BSC_Min_SOH_Rack_ID					: UINT;  // Rack Number which is having Min SOH in System 
+	BSC_Max_SOH							: REAL;  // Max SOH in System Ah
+	BSC_Max_SOH_Rack_ID					: UINT;  // Rack Number which is having Max SOH in System 
+	Average_SOH							: REAL;  // Average SOH of all racks
+END_VAR
+VAR
+	BMU_J								: ARRAY[1..10] OF UINT;
+	BSC_Min_SOH_Flag_Array				: ARRAY[1..MAX_NUMBER_OF_BMU] OF REAL; 
+	BSC_Min_SOH_BMU_NO                  : INT;
+	BSC_SOH_Flag						: REAL;
+	BSC_Min_SOH_Flag					: REAL;
+	BSC_Max_SOH_Flag_Array				: ARRAY[1..MAX_NUMBER_OF_BMU] OF REAL; 
+	BSC_Max_SOH_Flag					: REAL;
+	BSC_Max_SOH_BMU_NO                  : INT;
+	Average_SOH_Flag					: REAL;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// SOH Calculation
+BSC_SOH_Flag := 0;
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[1] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[1]].Main_contactor_closed_status_normal_operation = TRUE AND
+		BMU_READ_DATA_LOCAL_GVL[BMU_J[1]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[1]] = FALSE) THEN
+			BSC_SOH_Flag := BSC_SOH_Flag + BMU_READ_DATA_LOCAL_GVL[BMU_J[1]].Unit_SOH_Ah;
+		END_IF
+	END_FOR
+END_IF
+BSC_SOH := BSC_SOH_Flag;
+////////////////////////
+
+// Minimum SOC Calculation, Min_SOH_Rack_ID Calculation//
+BSC_Min_SOH_Flag := 0;
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[2] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].Main_contactor_closed_status_normal_operation = TRUE AND 
+		BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[2]] = FALSE) THEN
+			BSC_Min_SOH_Flag_Array[BMU_J[2]]     :=BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].Unit_SOH_Ah;
+		END_IF
+	END_FOR
+	FC_MAX_OR_MIN_IN_ARRAY(MyArray:=BSC_Min_SOH_Flag_Array,
+                           MIN_OR_MAX:=0,
+                           VALUE=>BSC_Min_SOH, 
+                           VALUE_INDEX=>(BSC_Min_SOH_BMU_NO));
+	BSC_Min_SOH_Rack_ID :=INT_TO_UINT(BSC_Min_SOH_BMU_NO);
+	END_IF
+////////////////////////
+
+
+// Max_SOH Calculation, Max_SOH_Rack_ID Calculation
+BSC_Max_SOH_Flag := 0;
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[3] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[3]].Main_contactor_closed_status_normal_operation = TRUE AND 
+		BMU_READ_DATA_LOCAL_GVL[BMU_J[3]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[3]] = FALSE) THEN
+			BSC_Max_SOH_Flag_Array[BMU_J[3]]     :=BMU_READ_DATA_LOCAL_GVL[BMU_J[3]].Unit_SOH_Ah;
+		END_IF
+	END_FOR
+	FC_MAX_OR_MIN_IN_ARRAY(MyArray:=BSC_Max_SOH_Flag_Array,
+                           MIN_OR_MAX:=1,
+                           VALUE=>BSC_Max_SOH, 
+                           VALUE_INDEX=>(BSC_Max_SOH_BMU_NO));
+	BSC_Max_SOH_Rack_ID :=INT_TO_UINT(BSC_Max_SOH_BMU_NO);
+	END_IF
+////////////////////////////////////////
+
+// Average SOH Calucation //
+Average_SOH_Flag := 0;
+
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[4] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[4]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[4]] = FALSE) THEN
+		Average_SOH_Flag := Average_SOH_Flag + BMU_READ_DATA_LOCAL_GVL[BMU_J[4]].Unit_SOH_Ah;
+		END_IF
+	END_FOR
+END_IF
+Average_SOH := Average_SOH_Flag/UINT_TO_REAL(BSC_READ_DATA_LOCAL_GVL.BSC_Total_Rack_Count);
+////////////////////////]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

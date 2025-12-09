@@ -1,0 +1,474 @@
+<?xml version="1.0"?>
+<TcSmItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4024.35" ClassName="CCanNodeDef" SubType="5003">
+	<DataTypes>
+		<DataType>
+			<Name GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..8] OF USINT</Name>
+			<BitSize>64</BitSize>
+			<BaseType GUID="{18071995-0000-0000-0000-000000000002}">USINT</BaseType>
+			<ArrayInfo>
+				<LBound>1</LBound>
+				<Elements>8</Elements>
+			</ArrayInfo>
+		</DataType>
+		<DataType>
+			<Name GUID="{4F976EEB-B384-CB33-741D-56FC65F5A85A}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..10] OF USINT</Name>
+			<BitSize>80</BitSize>
+			<BaseType GUID="{18071995-0000-0000-0000-000000000002}">USINT</BaseType>
+			<ArrayInfo>
+				<LBound>1</LBound>
+				<Elements>10</Elements>
+			</ArrayInfo>
+		</DataType>
+	</DataTypes>
+	<Box Id="2" BoxType="5003">
+		<Name>__FILENAME__</Name>
+		<ImageId>41</ImageId>
+		<Vars VarGrpType="1">
+			<Name>Inputs</Name>
+			<Var BoxStateVariable="true">
+				<Name>NodeState</Name>
+				<Comment><![CDATA[Master- and Slave-Mode:
+   0 = No error
+
+Master-Mode:
+   1 = Node deactivated
+   2 = Node not found
+   4 = SDO syntax error at StartUp
+   5 = SDO data mismatch at StartUp
+   8 = Node StartUp in progress
+  11 = CAN-Controller is Bus-OFF
+  12 = Pre-Operational
+  13 = Server bus fault
+  14 = Guarding: toggle error
+  20 = TxPDO too short
+  22 = Expected TxPDO is missing
+  23 = Node is Operational but not all TxPDOs were received
+  31 = only for EtherCAT gateways: WC-State of cyclic EtherCAT frame is 1
+  +64 = startup of slave is finished 
+
+Slave-Mode:
+ 128 = Node is Operational but not all RxPDOs were received
+ 129 = Node is Pre-Operational
+ 130 = Node is Stopped
+]]></Comment>
+				<Type>USINT</Type>
+			</Var>
+			<Var BoxStateVariable="true">
+				<Name>DiagFlag</Name>
+				<Comment><![CDATA[0 = Diagnosis Data unchanged
+1 = Diagnosis Data changed, use ADS-Read to get the data]]></Comment>
+				<Type>BIT</Type>
+			</Var>
+		</Vars>
+		<Vars VarGrpType="2">
+			<Name>Outputs</Name>
+		</Vars>
+		<CanOpen NodeId="2" BaudSupport="511" DvFlag_Active="true" DevProfNum="401" CobIDEmcy="129" CobIDGuard="1793" GuardTime="100" LifeTime="3">
+			<TxPdo TX="true" CobId="96" TransType="255" Flags="3">
+				<Name>TxPDO 1</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="97" TransType="255" Flags="3" PdoStartAddress="8">
+				<Name>TxPDO 2</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>64</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="98" TransType="255" Flags="3" PdoStartAddress="16">
+				<Name>TxPDO 3</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>128</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="99" TransType="255" Flags="3" PdoStartAddress="24">
+				<Name>TxPDO 4</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>192</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="100" TransType="255" Flags="3" PdoStartAddress="32">
+				<Name>TxPDO 5</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>256</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="101" TransType="255" Flags="3" PdoStartAddress="40">
+				<Name>TxPDO 6</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>320</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="102" TransType="255" Flags="3" PdoStartAddress="48">
+				<Name>TxPDO 7</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>384</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="103" TransType="255" Flags="3" PdoStartAddress="56">
+				<Name>TxPDO 8</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>448</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="104" TransType="255" Flags="3" PdoStartAddress="64">
+				<Name>TxPDO 9</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>512</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="105" TransType="255" Flags="3" PdoStartAddress="72">
+				<Name>TxPDO 10</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>576</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="106" TransType="255" Flags="3" PdoStartAddress="80">
+				<Name>TxPDO 11</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>640</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="107" TransType="255" Flags="3" PdoStartAddress="88">
+				<Name>TxPDO 12</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>704</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="108" TransType="255" Flags="3" PdoStartAddress="96">
+				<Name>TxPDO 13</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>768</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="109" TransType="255" Flags="3" PdoStartAddress="104">
+				<Name>TxPDO 14</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>832</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="110" TransType="255" Flags="3" PdoStartAddress="112">
+				<Name>TxPDO 15</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>896</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="111" TransType="255" Flags="3" PdoStartAddress="120">
+				<Name>TxPDO 16</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>960</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="112" TransType="255" Flags="3" PdoStartAddress="128">
+				<Name>TxPDO 17</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1024</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="113" TransType="255" Flags="3" PdoStartAddress="136">
+				<Name>TxPDO 18</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1088</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="114" TransType="255" Flags="3" PdoStartAddress="144">
+				<Name>TxPDO 19</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1152</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="115" TransType="255" Flags="3" PdoStartAddress="152">
+				<Name>TxPDO 20</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1216</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="116" TransType="255" Flags="3" PdoStartAddress="160">
+				<Name>TxPDO 21</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1280</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="117" TransType="255" Flags="3" PdoStartAddress="168">
+				<Name>TxPDO 22</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1344</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="118" TransType="255" Flags="3" PdoStartAddress="176">
+				<Name>TxPDO 23</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1408</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="119" TransType="255" Flags="3" PdoStartAddress="184">
+				<Name>TxPDO 24</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1472</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="120" TransType="255" Flags="3" PdoStartAddress="192">
+				<Name>TxPDO 25</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1536</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="121" TransType="255" Flags="3" PdoStartAddress="200">
+				<Name>TxPDO 26</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1600</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="122" TransType="255" Flags="3" PdoStartAddress="208">
+				<Name>TxPDO 27</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1664</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="123" TransType="255" Flags="3" PdoStartAddress="216">
+				<Name>TxPDO 28</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1728</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="124" TransType="255" Flags="3" PdoStartAddress="224">
+				<Name>TxPDO 29</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1792</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="125" TransType="255" Flags="3" PdoStartAddress="232">
+				<Name>TxPDO 30</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1856</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="126" TransType="255" Flags="3" PdoStartAddress="240">
+				<Name>TxPDO 31</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1920</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<TxPdo TX="true" CobId="127" TransType="255" Flags="3" PdoStartAddress="248">
+				<Name>TxPDO 32</Name>
+				<ImageId>82</ImageId>
+				<Vars VarGrpType="1" InsertType="2">
+					<Name>Inputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{6AE51ED4-2F21-994D-0AF2-434ED0E81DC1}">ARRAY [1..8] OF USINT</Type>
+						<BitOffs>1984</BitOffs>
+					</Var>
+				</Vars>
+			</TxPdo>
+			<RxPdo CobId="800" TransType="255" Flags="3">
+				<Name>RxPDO 1</Name>
+				<ImageId>42</ImageId>
+				<Vars VarGrpType="2" InsertType="2">
+					<Name>Outputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{4F976EEB-B384-CB33-741D-56FC65F5A85A}">ARRAY [1..10] OF USINT</Type>
+					</Var>
+				</Vars>
+			</RxPdo>
+			<RxPdo CobId="801" TransType="255" Flags="3">
+				<Name>RxPDO 2</Name>
+				<ImageId>42</ImageId>
+				<Vars VarGrpType="2" InsertType="2">
+					<Name>Outputs</Name>
+					<Var>
+						<Name>DATA_FRAME</Name>
+						<Type GUID="{4F976EEB-B384-CB33-741D-56FC65F5A85A}">ARRAY [1..10] OF USINT</Type>
+					</Var>
+				</Vars>
+			</RxPdo>
+		</CanOpen>
+	</Box>
+</TcSmItem>

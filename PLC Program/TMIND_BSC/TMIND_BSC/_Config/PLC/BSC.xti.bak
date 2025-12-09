@@ -1,0 +1,452 @@
+<?xml version="1.0"?>
+<TcSmItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4024.44" ClassName="CNestedPlcProjDef">
+	<DataTypes>
+		<DataType>
+			<Name GUID="{CDD093C2-C96A-89AE-E612-D1FB59613018}" AutoDeleteType="true">DUT_CAN_RxMessages</Name>
+			<BitSize>2056</BitSize>
+			<SubItem>
+				<Name>Node_State</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000002}">USINT</Type>
+				<BitSize>8</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Data_Frame</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000002}">USINT</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>32</Elements>
+				</ArrayInfo>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>8</Elements>
+				</ArrayInfo>
+				<BitSize>2048</BitSize>
+				<BitOffs>8</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
+			<Name GUID="{7248ACCB-A60B-01B6-3A32-DFC2FE81F831}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..22] OF DUT_CAN_RxMessages</Name>
+			<BitSize>45232</BitSize>
+			<BaseType GUID="{CDD093C2-C96A-89AE-E612-D1FB59613018}">DUT_CAN_RxMessages</BaseType>
+			<ArrayInfo>
+				<LBound>1</LBound>
+				<Elements>22</Elements>
+			</ArrayInfo>
+		</DataType>
+		<DataType>
+			<Name GUID="{46C950DA-5D6E-6516-D69B-F24F38546D38}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..16] OF BOOL</Name>
+			<BitSize>128</BitSize>
+			<BaseType GUID="{18071995-0000-0000-0000-000000000030}">BOOL</BaseType>
+			<ArrayInfo>
+				<LBound>1</LBound>
+				<Elements>16</Elements>
+			</ArrayInfo>
+		</DataType>
+		<DataType>
+			<Name GUID="{5ECE311A-666B-EA42-EF24-80819F90C791}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..2] OF UINT</Name>
+			<BitSize>32</BitSize>
+			<BaseType GUID="{18071995-0000-0000-0000-000000000005}">UINT</BaseType>
+			<ArrayInfo>
+				<LBound>1</LBound>
+				<Elements>2</Elements>
+			</ArrayInfo>
+		</DataType>
+		<DataType>
+			<Name GUID="{71B58F72-0E49-50EB-B8E4-1CCD027538EC}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..8] OF BOOL</Name>
+			<BitSize>64</BitSize>
+			<BaseType GUID="{18071995-0000-0000-0000-000000000030}">BOOL</BaseType>
+			<ArrayInfo>
+				<LBound>1</LBound>
+				<Elements>8</Elements>
+			</ArrayInfo>
+		</DataType>
+	</DataTypes>
+	<Project GUID="{673FA35A-2594-404E-978A-DFD9F70F9DE2}" Name="BSC" PrjFilePath="..\..\BSC\BSC.plcproj" TmcFilePath="..\..\BSC\BSC.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
+		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="BSC\BSC.tmc" TmcHash="{F2880783-5CE6-5ED0-FB72-D6C875744EAB}">
+			<Name>BSC Instance</Name>
+			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
+			<Vars VarGrpType="1" ContextId="1" AreaNo="16">
+				<Name>PlcTask Inputs</Name>
+				<Var>
+					<Name>GVL_CAN_RxMessages.BMU_CAN_DATA</Name>
+					<Type GUID="{7248ACCB-A60B-01B6-3A32-DFC2FE81F831}">ARRAY [1..22] OF DUT_CAN_RxMessages</Type>
+				</Var>
+				<Var>
+					<Name>GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI</Name>
+					<Type GUID="{46C950DA-5D6E-6516-D69B-F24F38546D38}">ARRAY [1..16] OF BOOL</Type>
+				</Var>
+				<Var>
+					<Name>GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI</Name>
+					<Type GUID="{46C950DA-5D6E-6516-D69B-F24F38546D38}">ARRAY [1..16] OF BOOL</Type>
+				</Var>
+				<Var>
+					<Name>GVL_DIGITAL_INPUT.EL1809_MODULE_INFODATA_STATE</Name>
+					<Type GUID="{5ECE311A-666B-EA42-EF24-80819F90C791}">ARRAY [1..2] OF UINT</Type>
+				</Var>
+				<Var>
+					<Name>GVL_DIGITAL_OUTPUT.EL2088_MODULE_INFODATA_STATE</Name>
+					<Type GUID="{5ECE311A-666B-EA42-EF24-80819F90C791}">ARRAY [1..2] OF UINT</Type>
+				</Var>
+			</Vars>
+			<Vars VarGrpType="2" ContextId="1" AreaNo="17">
+				<Name>PlcTask Outputs</Name>
+				<Var>
+					<Name>GVL_DIGITAL_OUTPUT.EL2088_MODULE_1_DO</Name>
+					<Type GUID="{71B58F72-0E49-50EB-B8E4-1CCD027538EC}">ARRAY [1..8] OF BOOL</Type>
+				</Var>
+				<Var>
+					<Name>GVL_DIGITAL_OUTPUT.EL2088_MODULE_2_DO</Name>
+					<Type GUID="{71B58F72-0E49-50EB-B8E4-1CCD027538EC}">ARRAY [1..8] OF BOOL</Type>
+				</Var>
+			</Vars>
+			<Contexts>
+				<Context>
+					<Id NeedCalleeCall="true">0</Id>
+					<Name>BSC_TASK_A</Name>
+					<ManualConfig>
+						<OTCID>#x02010040</OTCID>
+					</ManualConfig>
+					<Priority>1</Priority>
+					<CycleTime>10000000</CycleTime>
+				</Context>
+				<Context>
+					<Id NeedCalleeCall="true">1</Id>
+					<Name>PlcTask</Name>
+					<ManualConfig>
+						<OTCID>#x02010030</OTCID>
+					</ManualConfig>
+					<Priority>20</Priority>
+					<CycleTime>10000000</CycleTime>
+				</Context>
+			</Contexts>
+			<TaskPouOids>
+				<TaskPouOid Prio="1" OTCID="#x08502002"/>
+				<TaskPouOid Prio="20" OTCID="#x08502001"/>
+			</TaskPouOids>
+		</Instance>
+	</Project>
+	<Mappings>
+		<OwnerA Name="BSC Instance">
+			<OwnerB Name="TIID^Device 1 (EL6751)^Box 1 (CANopen Slave)">
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,1]" VarB="TxPDO 1^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,2]" VarB="TxPDO 1^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,3]" VarB="TxPDO 1^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,4]" VarB="TxPDO 1^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,5]" VarB="TxPDO 1^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,6]" VarB="TxPDO 1^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,7]" VarB="TxPDO 1^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,8]" VarB="TxPDO 1^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,1]" VarB="TxPDO 10^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,2]" VarB="TxPDO 10^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,3]" VarB="TxPDO 10^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,4]" VarB="TxPDO 10^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,5]" VarB="TxPDO 10^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,6]" VarB="TxPDO 10^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,7]" VarB="TxPDO 10^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,8]" VarB="TxPDO 10^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,1]" VarB="TxPDO 11^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,2]" VarB="TxPDO 11^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,3]" VarB="TxPDO 11^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,4]" VarB="TxPDO 11^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,5]" VarB="TxPDO 11^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,6]" VarB="TxPDO 11^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,7]" VarB="TxPDO 11^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,8]" VarB="TxPDO 11^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,1]" VarB="TxPDO 12^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,2]" VarB="TxPDO 12^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,3]" VarB="TxPDO 12^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,4]" VarB="TxPDO 12^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,5]" VarB="TxPDO 12^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,6]" VarB="TxPDO 12^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,7]" VarB="TxPDO 12^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,8]" VarB="TxPDO 12^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,1]" VarB="TxPDO 13^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,2]" VarB="TxPDO 13^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,3]" VarB="TxPDO 13^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,4]" VarB="TxPDO 13^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,5]" VarB="TxPDO 13^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,6]" VarB="TxPDO 13^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,7]" VarB="TxPDO 13^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,8]" VarB="TxPDO 13^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,1]" VarB="TxPDO 14^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,2]" VarB="TxPDO 14^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,3]" VarB="TxPDO 14^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,4]" VarB="TxPDO 14^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,5]" VarB="TxPDO 14^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,6]" VarB="TxPDO 14^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,7]" VarB="TxPDO 14^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,8]" VarB="TxPDO 14^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,1]" VarB="TxPDO 15^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,2]" VarB="TxPDO 15^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,3]" VarB="TxPDO 15^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,4]" VarB="TxPDO 15^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,5]" VarB="TxPDO 15^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,6]" VarB="TxPDO 15^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,7]" VarB="TxPDO 15^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,8]" VarB="TxPDO 15^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,1]" VarB="TxPDO 16^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,2]" VarB="TxPDO 16^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,3]" VarB="TxPDO 16^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,4]" VarB="TxPDO 16^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,5]" VarB="TxPDO 16^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,6]" VarB="TxPDO 16^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,7]" VarB="TxPDO 16^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,8]" VarB="TxPDO 16^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,1]" VarB="TxPDO 17^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,2]" VarB="TxPDO 17^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,3]" VarB="TxPDO 17^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,4]" VarB="TxPDO 17^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,5]" VarB="TxPDO 17^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,6]" VarB="TxPDO 17^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,7]" VarB="TxPDO 17^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,8]" VarB="TxPDO 17^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,1]" VarB="TxPDO 18^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,2]" VarB="TxPDO 18^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,3]" VarB="TxPDO 18^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,4]" VarB="TxPDO 18^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,5]" VarB="TxPDO 18^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,6]" VarB="TxPDO 18^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,7]" VarB="TxPDO 18^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,8]" VarB="TxPDO 18^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,1]" VarB="TxPDO 19^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,2]" VarB="TxPDO 19^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,3]" VarB="TxPDO 19^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,4]" VarB="TxPDO 19^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,5]" VarB="TxPDO 19^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,6]" VarB="TxPDO 19^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,7]" VarB="TxPDO 19^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,8]" VarB="TxPDO 19^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,1]" VarB="TxPDO 2^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,2]" VarB="TxPDO 2^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,3]" VarB="TxPDO 2^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,4]" VarB="TxPDO 2^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,5]" VarB="TxPDO 2^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,6]" VarB="TxPDO 2^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,7]" VarB="TxPDO 2^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,8]" VarB="TxPDO 2^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,1]" VarB="TxPDO 20^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,2]" VarB="TxPDO 20^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,3]" VarB="TxPDO 20^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,4]" VarB="TxPDO 20^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,5]" VarB="TxPDO 20^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,6]" VarB="TxPDO 20^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,7]" VarB="TxPDO 20^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,8]" VarB="TxPDO 20^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,1]" VarB="TxPDO 21^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,2]" VarB="TxPDO 21^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,3]" VarB="TxPDO 21^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,4]" VarB="TxPDO 21^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,5]" VarB="TxPDO 21^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,6]" VarB="TxPDO 21^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,7]" VarB="TxPDO 21^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,8]" VarB="TxPDO 21^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,1]" VarB="TxPDO 22^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,2]" VarB="TxPDO 22^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,3]" VarB="TxPDO 22^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,4]" VarB="TxPDO 22^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,5]" VarB="TxPDO 22^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,6]" VarB="TxPDO 22^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,7]" VarB="TxPDO 22^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,8]" VarB="TxPDO 22^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,1]" VarB="TxPDO 23^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,2]" VarB="TxPDO 23^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,3]" VarB="TxPDO 23^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,4]" VarB="TxPDO 23^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,5]" VarB="TxPDO 23^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,6]" VarB="TxPDO 23^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,7]" VarB="TxPDO 23^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,8]" VarB="TxPDO 23^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,1]" VarB="TxPDO 24^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,2]" VarB="TxPDO 24^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,3]" VarB="TxPDO 24^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,4]" VarB="TxPDO 24^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,5]" VarB="TxPDO 24^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,6]" VarB="TxPDO 24^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,7]" VarB="TxPDO 24^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,8]" VarB="TxPDO 24^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,1]" VarB="TxPDO 25^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,2]" VarB="TxPDO 25^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,3]" VarB="TxPDO 25^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,4]" VarB="TxPDO 25^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,5]" VarB="TxPDO 25^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,6]" VarB="TxPDO 25^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,7]" VarB="TxPDO 25^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,8]" VarB="TxPDO 25^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,1]" VarB="TxPDO 26^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,2]" VarB="TxPDO 26^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,3]" VarB="TxPDO 26^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,4]" VarB="TxPDO 26^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,5]" VarB="TxPDO 26^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,6]" VarB="TxPDO 26^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,7]" VarB="TxPDO 26^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,8]" VarB="TxPDO 26^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,1]" VarB="TxPDO 27^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,2]" VarB="TxPDO 27^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,3]" VarB="TxPDO 27^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,4]" VarB="TxPDO 27^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,5]" VarB="TxPDO 27^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,6]" VarB="TxPDO 27^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,7]" VarB="TxPDO 27^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,8]" VarB="TxPDO 27^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,1]" VarB="TxPDO 28^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,2]" VarB="TxPDO 28^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,3]" VarB="TxPDO 28^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,4]" VarB="TxPDO 28^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,5]" VarB="TxPDO 28^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,6]" VarB="TxPDO 28^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,7]" VarB="TxPDO 28^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,8]" VarB="TxPDO 28^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,1]" VarB="TxPDO 29^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,2]" VarB="TxPDO 29^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,3]" VarB="TxPDO 29^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,4]" VarB="TxPDO 29^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,5]" VarB="TxPDO 29^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,6]" VarB="TxPDO 29^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,7]" VarB="TxPDO 29^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,8]" VarB="TxPDO 29^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,1]" VarB="TxPDO 3^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,2]" VarB="TxPDO 3^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,3]" VarB="TxPDO 3^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,4]" VarB="TxPDO 3^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,5]" VarB="TxPDO 3^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,6]" VarB="TxPDO 3^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,7]" VarB="TxPDO 3^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,8]" VarB="TxPDO 3^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,1]" VarB="TxPDO 30^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,2]" VarB="TxPDO 30^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,3]" VarB="TxPDO 30^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,4]" VarB="TxPDO 30^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,5]" VarB="TxPDO 30^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,6]" VarB="TxPDO 30^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,7]" VarB="TxPDO 30^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,8]" VarB="TxPDO 30^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,1]" VarB="TxPDO 31^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,2]" VarB="TxPDO 31^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,3]" VarB="TxPDO 31^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,4]" VarB="TxPDO 31^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,5]" VarB="TxPDO 31^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,6]" VarB="TxPDO 31^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,7]" VarB="TxPDO 31^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,8]" VarB="TxPDO 31^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,1]" VarB="TxPDO 32^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,2]" VarB="TxPDO 32^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,3]" VarB="TxPDO 32^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,4]" VarB="TxPDO 32^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,5]" VarB="TxPDO 32^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,6]" VarB="TxPDO 32^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,7]" VarB="TxPDO 32^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,8]" VarB="TxPDO 32^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,1]" VarB="TxPDO 4^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,2]" VarB="TxPDO 4^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,3]" VarB="TxPDO 4^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,4]" VarB="TxPDO 4^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,5]" VarB="TxPDO 4^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,6]" VarB="TxPDO 4^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,7]" VarB="TxPDO 4^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,8]" VarB="TxPDO 4^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,1]" VarB="TxPDO 5^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,2]" VarB="TxPDO 5^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,3]" VarB="TxPDO 5^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,4]" VarB="TxPDO 5^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,5]" VarB="TxPDO 5^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,6]" VarB="TxPDO 5^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,7]" VarB="TxPDO 5^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,8]" VarB="TxPDO 5^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,1]" VarB="TxPDO 6^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,2]" VarB="TxPDO 6^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,3]" VarB="TxPDO 6^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,4]" VarB="TxPDO 6^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,5]" VarB="TxPDO 6^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,6]" VarB="TxPDO 6^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,7]" VarB="TxPDO 6^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,8]" VarB="TxPDO 6^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,1]" VarB="TxPDO 7^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,2]" VarB="TxPDO 7^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,3]" VarB="TxPDO 7^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,4]" VarB="TxPDO 7^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,5]" VarB="TxPDO 7^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,6]" VarB="TxPDO 7^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,7]" VarB="TxPDO 7^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,8]" VarB="TxPDO 7^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,1]" VarB="TxPDO 8^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,2]" VarB="TxPDO 8^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,3]" VarB="TxPDO 8^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,4]" VarB="TxPDO 8^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,5]" VarB="TxPDO 8^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,6]" VarB="TxPDO 8^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,7]" VarB="TxPDO 8^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,8]" VarB="TxPDO 8^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,1]" VarB="TxPDO 9^Inputs^DATA_FRAME[1]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,2]" VarB="TxPDO 9^Inputs^DATA_FRAME[2]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,3]" VarB="TxPDO 9^Inputs^DATA_FRAME[3]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,4]" VarB="TxPDO 9^Inputs^DATA_FRAME[4]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,5]" VarB="TxPDO 9^Inputs^DATA_FRAME[5]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,6]" VarB="TxPDO 9^Inputs^DATA_FRAME[6]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,7]" VarB="TxPDO 9^Inputs^DATA_FRAME[7]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,8]" VarB="TxPDO 9^Inputs^DATA_FRAME[8]"/>
+				<Link VarA="PlcTask Inputs^GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Node_State" VarB="Inputs^NodeState"/>
+			</OwnerB>
+			<OwnerB Name="TIID^Device 2 (EtherCAT)^Term 3 (EK1200)^Term 4 (EL1809)">
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[10]" VarB="Channel 10^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[11]" VarB="Channel 11^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[12]" VarB="Channel 12^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[13]" VarB="Channel 13^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[14]" VarB="Channel 14^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[15]" VarB="Channel 15^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[16]" VarB="Channel 16^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[1]" VarB="Channel 1^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[2]" VarB="Channel 2^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[3]" VarB="Channel 3^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[4]" VarB="Channel 4^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[5]" VarB="Channel 5^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[6]" VarB="Channel 6^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[7]" VarB="Channel 7^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[8]" VarB="Channel 8^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_1_DI[9]" VarB="Channel 9^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_INFODATA_STATE[1]" VarB="InfoData^State"/>
+			</OwnerB>
+			<OwnerB Name="TIID^Device 2 (EtherCAT)^Term 3 (EK1200)^Term 5 (EL1809)">
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[10]" VarB="Channel 10^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[11]" VarB="Channel 11^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[12]" VarB="Channel 12^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[13]" VarB="Channel 13^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[14]" VarB="Channel 14^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[15]" VarB="Channel 15^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[16]" VarB="Channel 16^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[1]" VarB="Channel 1^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[2]" VarB="Channel 2^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[3]" VarB="Channel 3^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[4]" VarB="Channel 4^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[5]" VarB="Channel 5^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[6]" VarB="Channel 6^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[7]" VarB="Channel 7^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[8]" VarB="Channel 8^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_2_DI[9]" VarB="Channel 9^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_INPUT.EL1809_MODULE_INFODATA_STATE[2]" VarB="InfoData^State"/>
+			</OwnerB>
+			<OwnerB Name="TIID^Device 2 (EtherCAT)^Term 3 (EK1200)^Term 6 (EL2088)">
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_INFODATA_STATE[2]" VarB="InfoData^State"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_2_DO[1]" VarB="Channel 1^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_2_DO[2]" VarB="Channel 2^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_2_DO[3]" VarB="Channel 3^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_2_DO[4]" VarB="Channel 4^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_2_DO[5]" VarB="Channel 5^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_2_DO[6]" VarB="Channel 6^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_2_DO[7]" VarB="Channel 7^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_2_DO[8]" VarB="Channel 8^Output" Size="1"/>
+			</OwnerB>
+			<OwnerB Name="TIID^Device 2 (EtherCAT)^Term 3 (EK1200)^Term 7 (EL2088)">
+				<Link VarA="PlcTask Inputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_INFODATA_STATE[1]" VarB="InfoData^State"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_1_DO[1]" VarB="Channel 1^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_1_DO[2]" VarB="Channel 2^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_1_DO[3]" VarB="Channel 3^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_1_DO[4]" VarB="Channel 4^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_1_DO[5]" VarB="Channel 5^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_1_DO[6]" VarB="Channel 6^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_1_DO[7]" VarB="Channel 7^Output" Size="1"/>
+				<Link VarA="PlcTask Outputs^GVL_DIGITAL_OUTPUT.EL2088_MODULE_1_DO[8]" VarB="Channel 8^Output" Size="1"/>
+			</OwnerB>
+		</OwnerA>
+	</Mappings>
+</TcSmItem>

@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_BSC_DATA" Id="{10b9a2c4-887a-400f-9074-04da34a851ca}">
+    <Declaration><![CDATA[
+VAR_GLOBAL
+	BSC_READ_DATA_LOCAL_GVL			: DUT_BSC_READ_DATA_LOCAL;
+	BSC_CONTROL_DATA_LOCAL_GVL		: DUT_BSC_CONTROL_DATA_LOCAL;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="DUT_RACK_ON_OFF_ARRAY" Id="{4e42cbf5-d05b-46a0-bcdb-c404f13c41fc}">
+    <Declaration><![CDATA[TYPE DUT_RACK_ON_OFF_ARRAY :
+STRUCT
+	rack_index_no : INT;
+	rack_status :BOOL:=FALSE;// true = ON,false = OFF
+	rack_unit_value :REAL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

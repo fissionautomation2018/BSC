@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTA_005_1_BMU_INITILIZATION" Id="{b79db0ed-e624-4d24-a807-72cf4cd8b21a}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTA_005_1_BMU_INITILIZATION
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+//BMU initilization
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

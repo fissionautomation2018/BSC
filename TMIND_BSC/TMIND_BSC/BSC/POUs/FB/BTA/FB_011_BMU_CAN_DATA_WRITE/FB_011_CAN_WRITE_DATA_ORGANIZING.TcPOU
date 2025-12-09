@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_011_CAN_WRITE_DATA_ORGANIZING" Id="{732d31f0-2d26-4334-ade3-b7ede5114d02}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_011_CAN_WRITE_DATA_ORGANIZING
+VAR_INPUT
+	BMU_J : UINT;
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// Write Frame 1 
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,1] := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Sync_Counter;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,2] := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Status;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,3].0 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.8;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,3].1 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.9;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,3].2 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.10;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,3].3 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.11;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,3].4 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.12;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,3].5 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.13;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,3].6 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.14;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,3].7 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.15;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,4].0 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.0;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,4].1 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.1;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,4].2 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.2;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,4].3 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.3;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,4].4 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.4;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,4].5 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.5;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,4].6 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.6;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[1,4].7 := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage.7;
+// Write Frame 2
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[2,1] := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Sync_Counter;
+BMU_CAN_WRITE_DATA_GVL[BMU_J].Data_Frame[2,2] := BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Data_Aquisition_Location;
+// REMAINING CODE WRITING IS PENDING]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

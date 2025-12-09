@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_BTA_FB_010_CONTROL" Id="{8c5aba62-147d-4b46-99d1-80dc96140590}">
+    <Declaration><![CDATA[
+VAR_GLOBAL
+	BMU_ON_OFF_INTERLOCK_1  			: ARRAY[1..MAX_NUMBER_OF_BMU] OF DUT_BMU_ON_OFF_INTERLOCK_1;
+	BMU_ON_OFF_INTERLOCK_2   			: ARRAY[1..MAX_NUMBER_OF_BMU] OF DUT_BMU_ON_OFF_INTERLOCK_2;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <Task Name="PLANT_CONTROL" Id="{282dc324-51f7-420a-b7b1-e04cbf8e25e8}">
+    <!--CycleTime in micro seconds.-->
+    <CycleTime>10000</CycleTime>
+    <Priority>5</Priority>
+    <PouCall>
+      <Name>PLANT_CONTROL_001</Name>
+    </PouCall>
+    <TaskFBGuid>{ea33fe01-c420-41f1-bc7d-962720d72f95}</TaskFBGuid>
+    <Fb_init>{cbef31d5-73fc-47c0-8b00-505ce40e30e6}</Fb_init>
+    <Fb_exit>{1f478120-cb72-4b3d-aec2-4423e02fd5a7}</Fb_exit>
+    <CycleUpdate>{2bebf07b-5a4b-4851-bf35-7c4e86c03b2c}</CycleUpdate>
+    <PostCycleUpdate>{a50bc82e-8e8b-4fb5-969f-cf892aa7cf3a}</PostCycleUpdate>
+  </Task>
+</TcPlcObject>

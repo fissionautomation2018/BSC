@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_BMU_DATA_LOCAL" Id="{4973e2fc-21b5-4441-b019-d51dd5ac7cf5}">
+    <Declaration><![CDATA[
+VAR_GLOBAL
+	BMU_DATA_LOCAL : ARRAY[1..MAX_NUMBER_OF_BMU] OF DUT_BMU_DATA_LOCAL;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

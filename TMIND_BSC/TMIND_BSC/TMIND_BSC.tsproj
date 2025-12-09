@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<TcSmProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4024.35">
+	<Project ProjectGUID="{9A176801-6A70-4B57-8785-2649D487681A}" TargetNetId="5.81.205.78.1.1" Target64Bit="true" ShowHideConfigurations="#x106">
+		<System>
+			<Settings MaxCpus="2" NonWinCpus="1">
+				<Cpu RtLimit="90"/>
+			</Settings>
+			<Licenses>
+				<Target>
+					<ManualSelect>{6952449D-F68C-49A2-ADE4-8639D85B33A4}</ManualSelect>
+				</Target>
+			</Licenses>
+			<Tasks>
+				<Task Id="8" Priority="20" CycleTime="100000" AmsPort="350" AdtTasks="true">
+					<Name>PlcTask</Name>
+				</Task>
+				<Task Id="4" Priority="1" CycleTime="100000" AmsPort="351" AdtTasks="true">
+					<Name>BSC_TASK_A</Name>
+				</Task>
+				<Task Id="5" Priority="2" CycleTime="100000" AmsPort="352" AdtTasks="true">
+					<Name>BSC_TASK_B</Name>
+				</Task>
+				<Task Id="6" Priority="3" CycleTime="100000" AmsPort="353" AdtTasks="true">
+					<Name>BSC_TASK_C</Name>
+				</Task>
+				<Task Id="7" Priority="4" CycleTime="10000000" AmsPort="354" AdtTasks="true">
+					<Name>BSC_TASK_X</Name>
+				</Task>
+				<Task Id="3" Priority="5" CycleTime="100000" AmsPort="355" AdtTasks="true">
+					<Name>PLANT_CONTROL</Name>
+				</Task>
+			</Tasks>
+		</System>
+		<Plc>
+			<Project File="BSC.xti"/>
+		</Plc>
+		<Io>
+			<Device File="Device 1 (EtherCAT).xti" Id="1"/>
+			<Device File="Device 2 (EL6751).xti" Id="2"/>
+		</Io>
+	</Project>
+</TcSmProject>

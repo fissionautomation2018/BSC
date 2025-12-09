@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FC_AVG_OF_ARRAY" Id="{cfbf0c7e-518f-4392-93fb-66cde90041cc}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION FC_AVG_OF_ARRAY
+VAR_INPUT
+	    Matrix     : ARRAY[1..MAX_MODULES_PER_BMU,1..12] OF REAL; 
+
+END_VAR
+VAR
+	  nSum   : REAL;
+	  i   :DINT;// to itarate the row
+	  j  :DINT;// to itarate the col
+	  Modual_AVG_sum_araay   : ARRAY[1..MAX_MODULES_PER_BMU]  OF REAL ;  //to store the avg cell voltage of the modules in a BMU
+	nsum_avg: REAL;
+	BMU_AVG_CELL_VOLTAGE: REAL;
+END_VAR
+VAR_OUTPUT
+	AVG_ARRAY  :REAL;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[///////////////////////////////////////////////
+FOR i := 1 TO NUMBER_OF_MODULES_PER_BMU DO
+	FOR j:=1 TO 12 DO
+		nsum := nsum + matrix[i,j];
+	END_FOR
+	nsum_avg := nsum/12 ;
+	Modual_AVG_sum_araay[i] := nsum_avg;
+	nSum  :=0;
+	nsum_avg:=0;
+END_FOR
+
+
+BMU_AVG_CELL_VOLTAGE := 0;
+i := 1;
+FOR i := 1 TO NUMBER_OF_MODULES_PER_BMU DO
+    BMU_AVG_CELL_VOLTAGE := BMU_AVG_CELL_VOLTAGE + Modual_AVG_sum_araay[i];
+END_FOR;
+
+AVG_ARRAY := (BMU_AVG_CELL_VOLTAGE)/NUMBER_OF_MODULES_PER_BMU;]]></ST>
+    </Implementation>
+    <LineIds Name="FC_AVG_OF_ARRAY">
+      <LineId Id="7" Count="0" />
+      <LineId Id="38" Count="0" />
+      <LineId Id="40" Count="0" />
+      <LineId Id="42" Count="1" />
+      <LineId Id="46" Count="0" />
+      <LineId Id="45" Count="0" />
+      <LineId Id="59" Count="1" />
+      <LineId Id="41" Count="0" />
+      <LineId Id="56" Count="0" />
+      <LineId Id="55" Count="0" />
+      <LineId Id="54" Count="0" />
+      <LineId Id="76" Count="0" />
+      <LineId Id="50" Count="3" />
+      <LineId Id="48" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

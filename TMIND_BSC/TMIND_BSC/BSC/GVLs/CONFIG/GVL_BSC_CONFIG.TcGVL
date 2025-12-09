@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_BSC_CONFIG" Id="{188d442b-21cc-4748-a44f-3ec359b860f0}">
+    <Declaration><![CDATA[
+VAR_GLOBAL CONSTANT
+	
+	MAX_NUMBER_OF_BMU 			: INT := 22;
+	MAX_MODULES_PER_BMU 		: INT := 56;
+	Main_Tasktime 				: UINT:= 10; // in milli seconds
+END_VAR
+
+VAR_GLOBAL
+	NUMBER_OF_BMU						   : UINT := 22;
+	NUMBER_OF_MODULES_PER_BMU			   : UINT := 10;
+	NUMBER_OF_MODULES_CONNECTED_IN_SERIES_PER_BMU : UINT := 2;
+	MODULES_PARALLEL_CONNECTED_IN_BMU 	   : BOOL := TRUE;
+	NUMBER_OF_PARALLEL_CONNECTIONS_PER_BMU : UINT := 5;
+	NUMBER_OF_MODULES_IN_EACH_PARALLEL_CONNECTION : UINT:= (NUMBER_OF_MODULEs_PER_BMU/NUMBER_OF_PARALLEL_CONNECTIONS_PER_BMU);
+	
+	BATTERY_VENDOR_TYPE					   : UINT := 1; // 1: TOSHIBA 2:LG 3:SAMSUNG
+	BATTERY_TYPE						   : UINT := 1; // 1 = TOSHIBA LTO TYPE 3-23
+	
+	IS_SERVICE_DISCONNECTOR_USED		   : BOOL := TRUE;
+	IS_GND_CONTROL_RELAY_USED			   : BOOL := TRUE;
+	IS_CURRENT_LEAK_SENSOR_USED			   : BOOL := TRUE;
+	BMU_Auto_ID_Assingment                 : BOOL := FALSE;
+	
+	// Nominal parameters
+	MODULE_NOMINAL_VOLTAGE					: REAL := 27.6; // In volts
+	MODULE_NOMINAL_AH_CAPACITY				: REAL := 45.00; // In AH
+	// parameters for charge & discharge power calculations
+	CP_RATE       							: REAL := 1.0;
+	EACH_BMU_AH_CAPACITY    				: REAL ; // In AH
+	SYSTEM_AH_CAPACITY						: REAL ; // In AH
+	SYSTEM_NOMINAL_VOLTAGE					: REAL ; // in volts
+	SYSTEM_POWER_LIMIT						: REAL := 200.0 ; // IN KW
+	MAX_OPERATING_SOC						: REAL := 95.00 ; // in percentage
+	MIN_OPERATING_SOC						: REAL := 10.00 ; // in percentage
+	MAX_OPERATING_CELL_VOLTAGE    			: REAL := 2.7 ; // in volts
+	MIN_OPERATING_CELL_VOLTAGE    			: REAL := 1.5 ; // in volts
+	MAX_OPERATING_CELL_TEMPERATURE 			: REAL := 45 ; // in Degreecelius
+	MIN_OPERATING_CELL_TEMPERATURE    		: REAL := 18 ; // in Degreecelius
+	MAX_OPERATING_BMU_VOLTAGE    			: REAL := 64.8 ; // in volts
+	MIN_OPERATING_BMU_VOLTAGE    			: REAL := 36.0 ; // in volts
+	MAX_ALLOW_VOLTAGE_DIFF_BETWEEN_BMUS		: REAL := 3.0 ; //	in Volts	
+	DELTA_1									: REAL ; //ratio between max discharge power to SOC min  
+	DELTA_2									: REAL ; //ratio between max discharge power to min cell voltage
+	DELTA_3									: REAL ; //ratio between max discharge power to cell temperature min  
+	DELTA_4									: REAL ; 
+	NUMBER_OF_CELLS_IN_MODULE				: UINT := 12;
+	BMU_HEARTBEAT_CHECK_TIME				: TIME := T#15S;
+	
+	// Mode Setting
+		// if IS_BSC_DO_CHARGE_AND_DISCHARGE_CONTROL = True then BSC it self can take the charge and discharge control decision
+	IS_BSC_DO_CHARGE_AND_DISCHARGE_CONTROL	: BOOL := TRUE; 
+	TMEIC_ADMIN_CONTROL_ENABLE				: BOOL ; // TRUE : CONTROL ENABLE , FALSE : CONTROL DISABLE
+	TESTING_WITH_SIMULATOR					: BOOL; // IF TRUE : TESTING WITH SIMULATOR .... FALSE : TESTING WITH BATTERY
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

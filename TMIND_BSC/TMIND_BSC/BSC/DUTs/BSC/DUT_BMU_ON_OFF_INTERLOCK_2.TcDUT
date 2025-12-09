@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="DUT_BMU_ON_OFF_INTERLOCK_2" Id="{a398c138-df24-4679-b728-8f922c263745}">
+    <Declaration><![CDATA[TYPE DUT_BMU_ON_OFF_INTERLOCK_2 :
+STRUCT
+	BMU_READY_TO_OPERATE		: BOOL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

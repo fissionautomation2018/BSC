@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_CSV_VARIABLES" Id="{74a7452e-1f21-4a36-abaa-049df39ecf09}">
+    <Declaration><![CDATA[VAR_GLOBAL CONSTANT
+	MAX_CSV_ROWS 			: INT := 100;
+	MAX_CSV_COLUMNS 		: INT := 25;
+	MAX_CSV_FIELD_LENGTH	: INT := 100;
+    NUMBER_OF_CSV_FILES 	: USINT := 4;
+	
+END_VAR
+VAR_GLOBAL
+	// CSV file reading Function block Instance
+	CSV_Reading 					:ARRAY  [1.. NUMBER_OF_CSV_FILES] OF FB_CSV_File_Read;
+	// CSV File path ( CSV file which contains other CSV files paths info
+	/// CSV files path variable ///
+	CSV_FILE_PATH   			    :ARRAY 	[1..NUMBER_OF_CSV_FILES] OF STRING(100) :=
+							['C:\BSC_CSV_Files\Config.csv',
+							 'C:\BSC_CSV_Files\Battery_Criteria_Safety_Thresholds_Time.csv',
+							 'C:\BSC_CSV_Files\Battery_Criteria_Safety_Thresholds.csv',
+							 'C:\BSC_CSV_Files\Protection_Bypass_setting.csv'
+							];
+	ALL_CSV_FILES_READING_DONE: BOOL := FALSE;
+	// CSV Files Data
+	CSV_DATA 	  : ARRAY [1..NUMBER_OF_CSV_FILES] OF ARRAY [1..MAX_CSV_ROWS, 1..MAX_CSV_COLUMNS] OF STRING(100);
+///// end //////////////////
+	CSV_FILE_READ_ERROR: BOOL;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

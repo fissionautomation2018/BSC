@@ -1,0 +1,159 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="DUT_BMU_ALARM_TO_DASHBOARD" Id="{f0921c66-b005-4fab-8f1d-c58784e2bba7}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE DUT_BMU_ALARM_TO_DASHBOARD :
+STRUCT
+	// Charge
+	BMU_SELF_Nearly_Final_Charge_Detect 	: BOOL; // Alarm
+	BMU_SELF_Final_Charge_Detect 			: BOOL; // Alarm
+	BMU_SELF_Over_Charge_Warning			: BOOL; // Warning
+	BMU_SELF_Over_Charge_Alert				: BOOL; // Alert 
+	BMU_SELF_Over_Charge_Fault				: BOOL; // Fault
+	BSC_SELF_Nearly_Final_Charge_Detect 	: BOOL; // Alarm
+	BSC_SELF_Final_Charge_Detect 			: BOOL; // Alarm
+	BSC_SELF_Over_Charge_Warning			: BOOL; // Warning
+	BSC_SELF_Over_Charge_Alert				: BOOL; // Alert 
+	BSC_SELF_Over_Charge_Fault				: BOOL; // Fault
+	// Discharge
+	BMU_SELF_Nearly_Final_Discharge_Detect 	: BOOL; // Alarm
+	BMU_SELF_Final_Discharge_Detect 		: BOOL; // Alarm
+	BMU_SELF_Over_Discharge_Warning			: BOOL; // Warning
+	BMU_SELF_Over_Discharge_Alert			: BOOL; // Alert 
+	BMU_SELF_Over_Discharge_Fault			: BOOL; // Fault
+	BSC_SELF_Nearly_Final_Discharge_Detect 	: BOOL; // Alarm
+	BSC_SELF_Final_Discharge_Detect 		: BOOL; // Alarm
+	BSC_SELF_Over_Discharge_Warning			: BOOL; // Warning
+	BSC_SELF_Over_Discharge_Alert			: BOOL; // Alert 
+	BSC_SELF_Over_Discharge_Fault			: BOOL; // Fault
+	
+	// Temperature
+	BMU_SELF_Cell_High_Temperature_Warning	: BOOL; // Warning
+	BMU_SELF_Cell_High_Temperature_Alert 	: BOOL; // Alert
+	BMU_SELF_Module_High_Temperature_Warning: BOOL; // Warning
+	BMU_SELF_Module_High_Temperature_Alert 	: BOOL; // Alert
+	BMU_SELF_Temperature_Deviation_Warning  : BOOL; // Warning
+	BMU_SELF_Temperature_Deviation_Alert    : BOOL; // Alert
+	BSC_SELF_Cell_High_Temperature_Warning	: BOOL; // Warning
+	BSC_SELF_Cell_High_Temperature_Alert 	: BOOL; // Alert
+	BSC_SELF_Module_High_Temperature_Warning: BOOL; // Warning
+	BSC_SELF_Module_High_Temperature_Alert 	: BOOL; // Alert
+	BSC_SELF_Temperature_Deviation_Warning  : BOOL; // Warning
+	BSC_SELF_Temperature_Deviation_Alert    : BOOL; // Alert
+	
+	// Current Leak 
+	BMU_SELF_Current_Leak_Detection			: BOOL; // Warning
+	
+	BMU_Shutdown_Permission					: BOOL;
+	Pre_charge_contactor_state				: BOOL;
+	BMU_abnormality							: BOOL;
+	BMU_substrate_Other_Failure				: BOOL;
+	BMU_substrate_Power_Failure				: BOOL;
+	Low_power_mode							: BOOL;
+	Overcurrent								: BOOL;
+	Leak_detection							: BOOL;
+	Service_disconnector_state				: BOOL;
+	CMU_Circuite_Failure					: BOOL;
+	CMU_Communication_failure				: BOOL;
+	CMU_Ground_fault						: BOOL;
+	CMU_Other_Failure						: BOOL;
+	CMU_Power_failure						: BOOL;
+	CMU_UART_communication_abnormality		: BOOL;
+	CMU_abnormality							: BOOL;
+	CMU_power_supply_abnormality			: BOOL;
+	CMU_power_supply_shutdown_abnormality	: BOOL;
+	CMU_CAN_communication_abnormality		: BOOL;
+	Current_leak_detection					: BOOL;
+	Current_leak_sensor_power_supply_abnormality	: BOOL;
+	Current_leak_sensor_pre_check_circuit_abnormality : BOOL;
+	Current_sensor_Circuite_Failure			: BOOL;
+	Current_sensor_Communication_failure	: BOOL;
+	Current_sensor_Power_failure			: BOOL;
+	Current_sensor_abnormality_sensor_body  : BOOL;
+	Current_sensor_abnormality_power_supply : BOOL;
+	Current_sensor_abnormality_signal_line  : BOOL;
+	Ground_control_relay_Ground_fault		: BOOL;
+	Ground_control_relay_Short_circuit		: BOOL;
+	Ground_control_relay_Welding			: BOOL;
+	GND_control_relay_welding				: BOOL;
+	GND_control_relay_drive_circuit_short_circuit 	: BOOL;
+	GND_control_relay_drive_circuit_ground_fault	: BOOL;
+	Main_circuit_Open								: BOOL;
+	Main_circuit_Other_Failure						: BOOL;
+	Main_contactor_N_Ground_fault					: BOOL;
+	Main_contactor_N_Welding						: BOOL;
+	Main_contactor_P_Ground_fault					: BOOL;
+	Main_contactor_P_Short_circuit					: BOOL;
+	Main_contactor_P_Welding						: BOOL;
+	Main_contactor_P_drive_circuit_short_circuit	: BOOL;
+	Main_contactor_P_drive_circuit_ground_fault		: BOOL;
+	Main_contactor_N_welding_1						: BOOL;
+	Main_contactor_N_drive_circuit_short_circuit	: BOOL;
+	Main_contactor_N_drive_circuit_ground_fault		: BOOL;
+	Main_contactor_P_welding_1						: BOOL;
+	Non_volatile_memory_Other_Failure				: BOOL;
+	Non_volatile_storage_failure					: BOOL;
+	Other_components_Circuite_Failure				: BOOL;
+	Other_components_Ground_fault					: BOOL;
+	Other_components_Power_failure					: BOOL;
+	SDC_failure_or_Fusing_or_Cable_error_between_modules_open_or_Contacto_open_failure	: BOOL;
+	SDC_open										: BOOL;
+	Parallel_connection_configuration_abnormality	: BOOL;
+	AD_reference_voltage_abnormality				: BOOL;
+	Cable_error_between_modules_ground_fault_or_current_leak_detection	: BOOL;
+	Backup_abnormality								: BOOL;
+	Pre_charge_circuit_abnormality					: BOOL;
+	Pre_charge_contactor_Ground_fault				: BOOL;
+	Pre_charge_contactor_Short_circuit				: BOOL;
+	Pre_charge_contactor_drive_circuit_short_circuit	: BOOL;
+	Pre_charge_contactor_drive_circuit_ground_fault		: BOOL;
+
+
+	// BMU
+	BMU_ALARM								: BOOL;
+	BMU_FAULT								: BOOL;
+	// CMUS
+	CMU_ALARM								: BOOL;
+	CMU_FAULT								: BOOL;
+	// ANY CMU FAILURE
+	ANY_CMU_FAILURE_ALARM					: BOOL;
+	ANY_CMU_FAILURE_FAULT					: BOOL;
+	// ANY CELL FAILURE
+	ANY_CELL_FAILURE_ALARM					: BOOL;
+	ANY_CELL_FAILURE_FAULT					: BOOL;
+	// PRECHARGE CIRCUIT
+	PRECHARGE_CIRCUIT_ALARM					: BOOL;
+	PRECHARGE_CIRCUIT_FAULT					: BOOL;
+	// MAIN CONTACTORS
+	MAIN_CONTACTORS_ALARM					: BOOL;
+	MAIN_CONTACTORS_FAULT					: BOOL;
+	// CURRENT_SENSOR
+	CURRENT_SENSOR_ALARM					: BOOL;
+	CURRENT_SENSOR_FAULT					: BOOL;
+	// SERVICE DISCONNECTOR
+	MAIN_CIRCUIT_ALARM						: BOOL;
+	MAIN_CIRCUIT_FAULT						: BOOL;
+	// CURRENT LEAK SENSOR
+	CURRENT_LEAK_SENSOR_ALARM				: BOOL;
+	CURRENT_LEAK_SENSOR_FAULT				: BOOL;
+	// CURRENT LEAK SENSOR
+	GROUND_CONTROL_RELAY_ALARM				: BOOL;
+	GROUND_CONTROL_RELAY_FAULT				: BOOL;
+	// OTHER
+	OTHER_ALARM								: BOOL;
+	OTHER_FAULT								: BOOL;
+		
+	
+	SCENARIO_A0 									   : BOOL; // NORMAL
+	SCENARIO_A1										   : BOOL; // WARNING
+	SCENARIO_B  									   : BOOL; // ALERT
+	SCENARIO_C										   : BOOL; // FAULT
+	
+	//BMU HEART_BEAT FLAGS
+	BMU_COMMUNICATION_ERROR   				: BOOL;
+	
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

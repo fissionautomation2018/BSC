@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="DUT_CAN_RxMessages" Id="{1fde8b00-058f-4dac-83dd-cbc41405c94f}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE DUT_CAN_RxMessages :
+STRUCT
+	Data_Frame   		: ARRAY[1..NO_OF_CAN_FRAMES_PER_BMU_ID,1..NO_OF_DATA_BYTES_PER_CAN_FRAME] OF USINT;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

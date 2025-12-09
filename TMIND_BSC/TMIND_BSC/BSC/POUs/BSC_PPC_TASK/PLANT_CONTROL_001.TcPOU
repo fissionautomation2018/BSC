@@ -1,0 +1,31 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="PLANT_CONTROL_001" Id="{045d6cef-d2c8-4bda-bc46-0de9c57f6e4d}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM PLANT_CONTROL_001
+VAR
+	COUNT_VALUE  : INT := 0;
+	UP_COUNTER    : R_TRIG;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+// Automatic chargind & discharging by bsc
+IF BSC_CONTROL_DATA_LOCAL_GVL.BSC_AUTO_CONTROL_MODE = TRUE AND 
+	BSC_CONTROL_DATA_LOCAL_GVL.BSC_CONTACTORS_ON_OFF = TRUE AND BSC_READ_DATA_LOCAL_GVL.BSC_Online_Rack_Count>= 1 THEN
+	IF BSC_READ_DATA_LOCAL_GVL.BSC_System_SOC <= MIN_OPERATING_SOC THEN
+		BSC_CONTROL_DATA_LOCAL_GVL.BSC_Battery_Charge := TRUE;
+		BSC_CONTROL_DATA_LOCAL_GVL.BSC_Battery_Discharge := FALSE;
+	ELSIF 	BSC_READ_DATA_LOCAL_GVL.BSC_System_SOC >= MAX_OPERATING_SOC THEN
+		BSC_CONTROL_DATA_LOCAL_GVL.BSC_Battery_Charge := FALSE;
+		BSC_CONTROL_DATA_LOCAL_GVL.BSC_Battery_Discharge := TRUE;
+	END_IF
+END_IF
+
+UP_COUNTER(CLK := (BSC_READ_DATA_LOCAL_GVL.BSC_System_SOC >= MAX_OPERATING_SOC-0.5),Q=>);
+
+IF UP_COUNTER.Q = TRUE THEN
+	COUNT_VALUE := COUNT_VALUE + 1;
+END_IF]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

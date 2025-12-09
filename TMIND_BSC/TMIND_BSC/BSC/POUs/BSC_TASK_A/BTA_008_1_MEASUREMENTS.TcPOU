@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTA_008_1_MEASUREMENTS" Id="{650dc317-d0e2-4668-bd10-ef748c08f210}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTA_008_1_MEASUREMENTS
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,639 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_006_CAN_DATA_ORGANIZING" Id="{44bd6050-08db-4895-b3e5-d3616149ad7f}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_006_CAN_DATA_ORGANIZING
+VAR_INPUT
+	CAN_READ_DATA_INPUT 		: DUT_CAN_RxMessages;
+END_VAR
+VAR_OUTPUT
+	CAN_ORGANIZED_DATA_OUTPUT 	: DUT_BMU_DATA_INPUT;
+END_VAR
+VAR
+	I: ARRAY[1..10]OF INT;
+	J: ARRAY[1..10]OF INT;
+	K: ARRAY[1..10]OF INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[CAN_ORGANIZED_DATA_OUTPUT.Status 												:= CAN_READ_DATA_INPUT.Data_Frame[1,2];
+CAN_ORGANIZED_DATA_OUTPUT.Final_Charge_or_Discharge_info 						:= CAN_READ_DATA_INPUT.Data_Frame[1,3];
+CAN_ORGANIZED_DATA_OUTPUT.Overcharge_or_Overdischarge_or_Overtemperature		:= CAN_READ_DATA_INPUT.Data_Frame[1,4];
+
+// SOC
+FC_USINT_TO_UINT(BYTE_INPUT_1:= CAN_READ_DATA_INPUT.Data_Frame[1,5],BYTE_INPUT_2:= CAN_READ_DATA_INPUT.Data_Frame[1,6],
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Unit_SOC);
+// SOH
+FC_USINT_TO_UINT(BYTE_INPUT_1:= CAN_READ_DATA_INPUT.Data_Frame[1,7],BYTE_INPUT_2:= CAN_READ_DATA_INPUT.Data_Frame[1,8],
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Unit_SOH);
+// MAX CELL VOLTAGE
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[2,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[2,3],
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Max_Cell_Voltage);
+// MIN CELL VOLTAGE
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[2,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[2,5],
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Min_Cell_Voltage);
+
+CAN_ORGANIZED_DATA_OUTPUT.Max_Cell_Temperature									:= CAN_READ_DATA_INPUT.Data_Frame[2,6];
+CAN_ORGANIZED_DATA_OUTPUT.Avg_Cell_Temperature									:= CAN_READ_DATA_INPUT.Data_Frame[2,7];
+CAN_ORGANIZED_DATA_OUTPUT.Min_Cell_Temperature									:= CAN_READ_DATA_INPUT.Data_Frame[2,8];
+CAN_ORGANIZED_DATA_OUTPUT.Max_Cell_Voltage_Module_No							:= CAN_READ_DATA_INPUT.Data_Frame[3,1];
+CAN_ORGANIZED_DATA_OUTPUT.Min_Cell_Voltage_Module_No 							:= CAN_READ_DATA_INPUT.Data_Frame[3,2];
+CAN_ORGANIZED_DATA_OUTPUT.Max_Cell_Temperature_Module_No						:= CAN_READ_DATA_INPUT.Data_Frame[3,3];
+CAN_ORGANIZED_DATA_OUTPUT.Min_Cell_Temperature_Module_No						:= CAN_READ_DATA_INPUT.Data_Frame[3,4];
+// UNIT CHARGE CURRENT
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[4,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[4,3],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Unit_Charge_Current);
+// UNIT DISCHARGE CURRENT
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[4,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[4,5],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Unit_Discharge_Current);
+// UNIT VOLTAGE
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[4,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[4,7],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Unit_Voltage);
+
+CAN_ORGANIZED_DATA_OUTPUT.BMU_Status_Supplemental_Information				    := CAN_READ_DATA_INPUT.Data_Frame[4,8];
+// MAX CELL TEMPERATURE 2
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[5,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[5,3],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Max_Cell_Temperature_2);
+// AVG CELL TEMPERATURE
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[5,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[5,5],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Average_Cell_Temperature_2);
+// MIN CELL TEMPERATURE
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[5,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[5,7],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Min_Cell_Temperature_2);
+
+CAN_ORGANIZED_DATA_OUTPUT.BMU_Abnormality_Detail								:= CAN_READ_DATA_INPUT.Data_Frame[5,8];
+CAN_ORGANIZED_DATA_OUTPUT.Unit_SOC_Percentage									:= CAN_READ_DATA_INPUT.Data_Frame[6,8];
+
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.0						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.1						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.2						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.3						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.4						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.5						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].5;
+
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.6						:= CAN_READ_DATA_INPUT.Data_Frame[7,3].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.7						:= CAN_READ_DATA_INPUT.Data_Frame[7,3].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.8						:= CAN_READ_DATA_INPUT.Data_Frame[7,3].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.9						:= CAN_READ_DATA_INPUT.Data_Frame[7,3].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.10					:= CAN_READ_DATA_INPUT.Data_Frame[7,3].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.11					:= CAN_READ_DATA_INPUT.Data_Frame[7,3].5;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.12					:= CAN_READ_DATA_INPUT.Data_Frame[7,3].6;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.13					:= CAN_READ_DATA_INPUT.Data_Frame[7,3].7;
+
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.14					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.15					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.16					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.17					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.18					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.19					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].5;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.20					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].6;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.21					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].7;
+
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.23					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.24					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.25					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.26					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.27					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.28					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].5;
+
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[7,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[7,7],  // 28th module data Cell failure/ balance status
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[28]);
+
+// 1 to 27th module data Cell failure/ balance status
+FOR I[1]:=1 TO 27 DO
+	IF (I[1] = 1)  THEN
+		J[1] := 0;
+		K[1] := 0;
+	ELSIF (I[1] = 2) THEN 
+		J[1] := 0;
+		K[1] := 2;CAN_ORGANIZED_DATA_OUTPUT.Status 												:= CAN_READ_DATA_INPUT.Data_Frame[1,2];
+CAN_ORGANIZED_DATA_OUTPUT.Final_Charge_or_Discharge_info 						:= CAN_READ_DATA_INPUT.Data_Frame[1,3];
+CAN_ORGANIZED_DATA_OUTPUT.Overcharge_or_Overdischarge_or_Overtemperature		:= CAN_READ_DATA_INPUT.Data_Frame[1,4];
+
+FC_USINT_TO_UINT(BYTE_INPUT_1:= CAN_READ_DATA_INPUT.Data_Frame[1,5],BYTE_INPUT_2:= CAN_READ_DATA_INPUT.Data_Frame[1,6],
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Unit_SOC);
+
+
+FC_USINT_TO_UINT(BYTE_INPUT_1:= CAN_READ_DATA_INPUT.Data_Frame[1,7],BYTE_INPUT_2:= CAN_READ_DATA_INPUT.Data_Frame[1,8],
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Unit_SOH);
+
+
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[2,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[2,3],
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Max_Cell_Voltage);
+
+
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[2,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[2,5],
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Min_Cell_Voltage);
+
+CAN_ORGANIZED_DATA_OUTPUT.Max_Cell_Temperature									:= CAN_READ_DATA_INPUT.Data_Frame[2,6];
+CAN_ORGANIZED_DATA_OUTPUT.Avg_Cell_Temperature									:= CAN_READ_DATA_INPUT.Data_Frame[2,7];
+CAN_ORGANIZED_DATA_OUTPUT.Min_Cell_Temperature									:= CAN_READ_DATA_INPUT.Data_Frame[2,8];
+CAN_ORGANIZED_DATA_OUTPUT.Max_Cell_Voltage_Module_No							:= CAN_READ_DATA_INPUT.Data_Frame[3,1];
+CAN_ORGANIZED_DATA_OUTPUT.Min_Cell_Voltage_Module_No 							:= CAN_READ_DATA_INPUT.Data_Frame[3,2];
+CAN_ORGANIZED_DATA_OUTPUT.Max_Cell_Temperature_Module_No						:= CAN_READ_DATA_INPUT.Data_Frame[3,3];
+CAN_ORGANIZED_DATA_OUTPUT.Min_Cell_Temperature_Module_No						:= CAN_READ_DATA_INPUT.Data_Frame[3,4];
+
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[4,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[4,3],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Unit_Charge_Current);
+
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[4,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[4,5],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Unit_Discharge_Current);
+
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[4,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[4,7],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Unit_Discharge_Current);
+
+CAN_ORGANIZED_DATA_OUTPUT.BMU_Status_Supplemental_Information				    := CAN_READ_DATA_INPUT.Data_Frame[4,8];
+
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[5,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[5,3],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Max_Cell_Temperature_2);
+
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[5,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[5,5],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Average_Cell_Temperature_2);
+
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[5,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[5,7],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Min_Cell_Temperature_2);
+
+CAN_ORGANIZED_DATA_OUTPUT.BMU_Abnormality_Detail								:= CAN_READ_DATA_INPUT.Data_Frame[5,8];
+CAN_ORGANIZED_DATA_OUTPUT.Unit_SOC_Percentage									:= CAN_READ_DATA_INPUT.Data_Frame[6,8];
+
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.0						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.1						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.2						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.3						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.4						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.5						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].5;
+
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.6						:= CAN_READ_DATA_INPUT.Data_Frame[7,3].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.7						:= CAN_READ_DATA_INPUT.Data_Frame[7,3].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.8						:= CAN_READ_DATA_INPUT.Data_Frame[7,3].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.9						:= CAN_READ_DATA_INPUT.Data_Frame[7,3].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.10					:= CAN_READ_DATA_INPUT.Data_Frame[7,3].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.11					:= CAN_READ_DATA_INPUT.Data_Frame[7,3].5;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.12					:= CAN_READ_DATA_INPUT.Data_Frame[7,3].6;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.13					:= CAN_READ_DATA_INPUT.Data_Frame[7,3].7;
+
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.14					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.15					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.16					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.17					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.18					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.19					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].5;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.20					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].6;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.21					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].7;
+
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.23					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.24					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.25					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.26					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.27					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to28.28					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].5;
+
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[7,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[7,7],  // 28th module data Cell failure/ balance status
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[28]);
+
+// 1 to 27th module data Cell failure/ balance status
+FOR I[1]:=1 TO 27 DO
+	IF (I[1] = 1)  THEN
+		J[1] := 0;
+		K[1] := 0;
+	ELSIF (I[1] = 2) THEN 
+		J[1] := 0;
+		K[1] := 2;
+	ELSIF (I[1] = 3) THEN
+		J[1] := 0;
+		K[1] := 4; 
+	ELSIF (I[1] = 4)  THEN
+		J[1] := 1;
+		K[1] := 0;
+	ELSIF (I[1] = 5) THEN 
+		J[1] := 1;
+		K[1] := 2;
+	ELSIF (I[1] = 6) THEN
+		J[1] := 1;
+		K[1] := 4; 
+	ELSIF (I[1] = 7)  THEN
+		J[1] := 2;
+		K[1] := 0;
+	ELSIF (I[1] = 8) THEN 
+		J[1] := 2;
+		K[1] := 2;
+	ELSIF (I[1] = 9) THEN
+		J[1] := 2;
+		K[1] := 4;
+	ELSIF (I[1] = 10)  THEN
+		J[1] := 3;
+		K[1] := 0;
+	ELSIF (I[1] = 11) THEN 
+		J[1] := 3;
+		K[1] := 2;
+	ELSIF (I[1] = 12) THEN
+		J[1] := 3;
+		K[1] := 4;
+	ELSIF (I[1] = 13)  THEN
+		J[1] := 4;
+		K[1] := 0;
+	ELSIF (I[1] = 14) THEN 
+		J[1] := 4;
+		K[1] := 2;
+	ELSIF (I[1] = 15) THEN
+		J[1] := 4;
+		K[1] := 4; 	
+	ELSIF (I[1] = 16)  THEN
+		J[1] := 5;
+		K[1] := 0;
+	ELSIF (I[1] = 17) THEN 
+		J[1] := 5;
+		K[1] := 2;
+	ELSIF (I[1] = 18) THEN
+		J[1] := 5;
+		K[1] := 4;	
+	ELSIF (I[1] = 19)  THEN
+		J[1] := 6;
+		K[1] := 0;
+	ELSIF (I[1] = 20) THEN 
+		J[1] := 6;
+		K[1] := 2;
+	ELSIF (I[1] = 21) THEN
+		J[1] := 6;
+		K[1] := 4;	
+	ELSIF (I[1] = 22)  THEN
+		J[1] := 7;
+		K[1] := 0;
+	ELSIF (I[1] = 23) THEN 
+		J[1] := 7;
+		K[1] := 2;
+	ELSIF (I[1] = 24) THEN
+		J[1] := 7;
+		K[1] := 4;	
+	ELSIF (I[1] = 25)  THEN
+		J[1] := 8;
+		K[1] := 0;
+	ELSIF (I[1] = 26) THEN 
+		J[1] := 8;
+		K[1] := 2;
+	ELSIF (I[1] = 27) THEN
+		J[1] := 8;
+		K[1] := 4;	
+	END_IF
+	
+	FC_USINT_TO_UINT( BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[8+J[1],2+K[1]], BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[8+J[1],3+K[1]],
+					  UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[I[1]]);
+END_FOR
+
+	CAN_ORGANIZED_DATA_OUTPUT.Parallel_No_Of_Branch 								:= CAN_READ_DATA_INPUT.Data_Frame[8,8];
+	
+FOR I[2]:=1 TO 12 DO     //I[2] IS MODULE INDICATION
+	IF (I[2] = 1)  THEN
+		J[2] := 0;
+		K[2] := 0;
+	ELSIF (I[2] = 2) THEN 
+		J[2] := 0;
+		K[2] := 2;
+	ELSIF (I[2] = 3) THEN
+		J[2] := 0;
+		K[2] := 4; 
+	ELSIF (I[2] = 4)  THEN
+		J[2] := 1;
+		K[2] := 0;
+	ELSIF (I[2] = 5) THEN 
+		J[2] := 1;
+		K[2] := 2;
+	ELSIF (I[2] = 6) THEN
+		J[2] := 1;
+		K[2] := 4; 
+	ELSIF (I[2] = 7)  THEN
+		J[2] := 2;
+		K[2] := 0;
+	ELSIF (I[2] = 8) THEN 
+		J[2] := 2;
+		K[2] := 2;
+	ELSIF (I[2] = 9) THEN
+		J[2] := 2;
+		K[2] := 4;
+	ELSIF (I[2] = 10)  THEN
+		J[2] := 3;
+		K[2] := 0;
+	ELSIF (I[2] = 11) THEN 
+		J[2] := 3;
+		K[2] := 2;
+	ELSIF (I[2] = 12) THEN
+		J[2] := 3;
+		K[2] := 4;
+	END_IF
+	
+	FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[17+J[2],2+K[2]],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[17+J[2],3+K[2]],
+					 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Cell_Voltage[I[2]]);
+END_FOR
+
+	CAN_ORGANIZED_DATA_OUTPUT.Data_Aquisition_Location                             :=CAN_READ_DATA_INPUT.Data_Frame[17,8];
+
+FOR I[3]:=1 TO 6 DO     //I[3] IS MODULE INDICATION
+	IF (I[3] = 1)  THEN
+		J[3] := 0;
+		K[3] := 0;
+	ELSIF (I[3] = 2) THEN 
+		J[3] := 0;
+		K[3] := 1;
+	ELSIF (I[3] = 3) THEN
+		J[3] := 0;
+		K[3] := 2; 
+	ELSIF (I[3] = 4)  THEN
+		J[3] := 0;
+		K[3] := 3;
+	ELSIF (I[3] = 5) THEN 
+		J[3] := 0;
+		K[3] := 4;
+	ELSIF (I[3] = 6) THEN
+		J[3] := 0;
+		K[3] := 5; 	
+	END_IF	
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].0                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].0;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].1                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].1;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].2                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].2;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].3                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].3;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].4                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].4;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].5                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].5;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].6                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].6;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].7                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].7;
+END_FOR
+
+FOR I[4]:=1 TO 13 DO     //Ith IS MODULE INDICATION
+	IF (I[4] = 1)  THEN
+		J[4] := 0;
+		K[4] := 0;
+	ELSIF (I[4] = 2) THEN 
+		J[4] := 0;
+		K[4] := 1;
+	ELSIF (I[4] = 3) THEN
+		J[4] := 0;
+		K[4] := 2; 
+	ELSIF (I[4] = 4)  THEN
+		J[4] := 0;
+		K[4] := 3;
+	ELSIF (I[4] = 5) THEN 
+		J[4] := 0;
+		K[4] := 4;
+	ELSIF (I[4] = 6) THEN
+		J[4] := 0;
+		K[4] := 5; 
+	ELSIF (I[4] = 7) THEN
+		J[4] := 0;
+		K[4] := 6;	
+	ELSIF (I[4] = 8) THEN 
+		J[4] := 1;
+		K[4] := 0;
+	ELSIF (I[4] = 9) THEN
+		J[4] := 1;
+		K[4] := 1;
+	ELSIF (I[4] = 10)  THEN
+		J[4] := 1;
+		K[4] := 2;
+	ELSIF (I[4] = 11) THEN 
+		J[4] := 1;
+		K[4] := 3;
+	ELSIF (I[4] = 12) THEN
+		J[4] := 1;
+		K[4] := 4;
+	ELSIF (I[4] = 13)  THEN
+		J[4] := 1;
+		K[4] := 5;
+	END_IF	
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].0                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].0;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].1                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].1;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].2                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].2;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].3                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].3;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].4                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].4;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].5                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].5;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].6                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].6;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].7                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].7;
+	
+	CAN_ORGANIZED_DATA_OUTPUT.BMU_Abnormality_Detail_2_BYTE_2                           :=CAN_READ_DATA_INPUT.Data_Frame[31,2];
+	CAN_ORGANIZED_DATA_OUTPUT.BMU_Abnormality_Detail_2_BYTE_3                           :=CAN_READ_DATA_INPUT.Data_Frame[31,3];
+	CAN_ORGANIZED_DATA_OUTPUT.BMU_Abnormality_Detail_2_BYTE_4                           :=CAN_READ_DATA_INPUT.Data_Frame[31,4];
+	CAN_ORGANIZED_DATA_OUTPUT.BMU_Abnormality_Detail_2_BYTE_5                           :=CAN_READ_DATA_INPUT.Data_Frame[31,5];
+
+	//CAN_ORGANIZED_DATA_OUTPUT.CMU_ID
+
+END_FOR
+
+
+	ELSIF (I[1] = 3) THEN
+		J[1] := 0;
+		K[1] := 4; 
+	ELSIF (I[1] = 4)  THEN
+		J[1] := 1;
+		K[1] := 0;
+	ELSIF (I[1] = 5) THEN 
+		J[1] := 1;
+		K[1] := 2;
+	ELSIF (I[1] = 6) THEN
+		J[1] := 1;
+		K[1] := 4; 
+	ELSIF (I[1] = 7)  THEN
+		J[1] := 2;
+		K[1] := 0;
+	ELSIF (I[1] = 8) THEN 
+		J[1] := 2;
+		K[1] := 2;
+	ELSIF (I[1] = 9) THEN
+		J[1] := 2;
+		K[1] := 4;
+	ELSIF (I[1] = 10)  THEN
+		J[1] := 3;
+		K[1] := 0;
+	ELSIF (I[1] = 11) THEN 
+		J[1] := 3;
+		K[1] := 2;
+	ELSIF (I[1] = 12) THEN
+		J[1] := 3;
+		K[1] := 4;
+	ELSIF (I[1] = 13)  THEN
+		J[1] := 4;
+		K[1] := 0;
+	ELSIF (I[1] = 14) THEN 
+		J[1] := 4;
+		K[1] := 2;
+	ELSIF (I[1] = 15) THEN
+		J[1] := 4;
+		K[1] := 4; 	
+	ELSIF (I[1] = 16)  THEN
+		J[1] := 5;
+		K[1] := 0;
+	ELSIF (I[1] = 17) THEN 
+		J[1] := 5;
+		K[1] := 2;
+	ELSIF (I[1] = 18) THEN
+		J[1] := 5;
+		K[1] := 4;	
+	ELSIF (I[1] = 19)  THEN
+		J[1] := 6;
+		K[1] := 0;
+	ELSIF (I[1] = 20) THEN 
+		J[1] := 6;
+		K[1] := 2;
+	ELSIF (I[1] = 21) THEN
+		J[1] := 6;
+		K[1] := 4;	
+	ELSIF (I[1] = 22)  THEN
+		J[1] := 7;
+		K[1] := 0;
+	ELSIF (I[1] = 23) THEN 
+		J[1] := 7;
+		K[1] := 2;
+	ELSIF (I[1] = 24) THEN
+		J[1] := 7;
+		K[1] := 4;	
+	ELSIF (I[1] = 25)  THEN
+		J[1] := 8;
+		K[1] := 0;
+	ELSIF (I[1] = 26) THEN 
+		J[1] := 8;
+		K[1] := 2;
+	ELSIF (I[1] = 27) THEN
+		J[1] := 8;
+		K[1] := 4;	
+	END_IF
+	
+	FC_USINT_TO_UINT( BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[8+J[1],2+K[1]], BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[8+J[1],3+K[1]],
+					  UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[I[1]]);
+END_FOR
+
+	CAN_ORGANIZED_DATA_OUTPUT.Parallel_No_Of_Branch 								:= CAN_READ_DATA_INPUT.Data_Frame[8,8];
+	
+FOR I[2]:=1 TO 12 DO     //I[2] IS MODULE INDICATION
+	IF (I[2] = 1)  THEN
+		J[2] := 0;
+		K[2] := 0;
+	ELSIF (I[2] = 2) THEN 
+		J[2] := 0;
+		K[2] := 2;
+	ELSIF (I[2] = 3) THEN
+		J[2] := 0;
+		K[2] := 4; 
+	ELSIF (I[2] = 4)  THEN
+		J[2] := 1;
+		K[2] := 0;
+	ELSIF (I[2] = 5) THEN 
+		J[2] := 1;
+		K[2] := 2;
+	ELSIF (I[2] = 6) THEN
+		J[2] := 1;
+		K[2] := 4; 
+	ELSIF (I[2] = 7)  THEN
+		J[2] := 2;
+		K[2] := 0;
+	ELSIF (I[2] = 8) THEN 
+		J[2] := 2;
+		K[2] := 2;
+	ELSIF (I[2] = 9) THEN
+		J[2] := 2;
+		K[2] := 4;
+	ELSIF (I[2] = 10)  THEN
+		J[2] := 3;
+		K[2] := 0;
+	ELSIF (I[2] = 11) THEN 
+		J[2] := 3;
+		K[2] := 2;
+	ELSIF (I[2] = 12) THEN
+		J[2] := 3;
+		K[2] := 4;
+	END_IF
+	
+	FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[17+J[2],2+K[2]],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[17+J[2],3+K[2]],
+					 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Cell_Voltage[I[2]]);
+END_FOR
+
+	CAN_ORGANIZED_DATA_OUTPUT.Data_Aquisition_Location                             :=CAN_READ_DATA_INPUT.Data_Frame[17,8];
+
+FOR I[3]:=1 TO 6 DO     //I[3] IS MODULE INDICATION
+	IF (I[3] = 1)  THEN
+		J[3] := 0;
+		K[3] := 0;
+	ELSIF (I[3] = 2) THEN 
+		J[3] := 0;
+		K[3] := 1;
+	ELSIF (I[3] = 3) THEN
+		J[3] := 0;
+		K[3] := 2; 
+	ELSIF (I[3] = 4)  THEN
+		J[3] := 0;
+		K[3] := 3;
+	ELSIF (I[3] = 5) THEN 
+		J[3] := 0;
+		K[3] := 4;
+	ELSIF (I[3] = 6) THEN
+		J[3] := 0;
+		K[3] := 5; 	
+	END_IF	
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].0                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].0;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].1                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].1;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].2                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].2;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].3                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].3;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].4                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].4;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].5                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].5;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].6                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].6;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[I[3]].7                                   :=CAN_READ_DATA_INPUT.Data_Frame[21+J[3],2+K[3]].7;
+END_FOR
+
+FOR I[4]:=1 TO 13 DO     //Ith IS MODULE INDICATION
+	IF (I[4] = 1)  THEN
+		J[4] := 0;
+		K[4] := 0;
+	ELSIF (I[4] = 2) THEN 
+		J[4] := 0;
+		K[4] := 1;
+	ELSIF (I[4] = 3) THEN
+		J[4] := 0;
+		K[4] := 2; 
+	ELSIF (I[4] = 4)  THEN
+		J[4] := 0;
+		K[4] := 3;
+	ELSIF (I[4] = 5) THEN 
+		J[4] := 0;
+		K[4] := 4;
+	ELSIF (I[4] = 6) THEN
+		J[4] := 0;
+		K[4] := 5; 
+	ELSIF (I[4] = 7) THEN
+		J[4] := 0;
+		K[4] := 6;	
+	ELSIF (I[4] = 8) THEN 
+		J[4] := 1;
+		K[4] := 0;
+	ELSIF (I[4] = 9) THEN
+		J[4] := 1;
+		K[4] := 1;
+	ELSIF (I[4] = 10)  THEN
+		J[4] := 1;
+		K[4] := 2;
+	ELSIF (I[4] = 11) THEN 
+		J[4] := 1;
+		K[4] := 3;
+	ELSIF (I[4] = 12) THEN
+		J[4] := 1;
+		K[4] := 4;
+	ELSIF (I[4] = 13)  THEN
+		J[4] := 1;
+		K[4] := 5;
+	END_IF	
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].0                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].0;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].1                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].1;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].2                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].2;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].3                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].3;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].4                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].4;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].5                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].5;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].6                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].6;
+	CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[I[4]].7                                   :=CAN_READ_DATA_INPUT.Data_Frame[22+J[4],2+K[4]].7;
+	
+	CAN_ORGANIZED_DATA_OUTPUT.BMU_Abnormality_Detail_2_BYTE_2                           :=CAN_READ_DATA_INPUT.Data_Frame[31,2];
+	CAN_ORGANIZED_DATA_OUTPUT.BMU_Abnormality_Detail_2_BYTE_3                           :=CAN_READ_DATA_INPUT.Data_Frame[31,3];
+	CAN_ORGANIZED_DATA_OUTPUT.BMU_Abnormality_Detail_2_BYTE_4                           :=CAN_READ_DATA_INPUT.Data_Frame[31,4];
+	CAN_ORGANIZED_DATA_OUTPUT.BMU_Abnormality_Detail_2_BYTE_5                           :=CAN_READ_DATA_INPUT.Data_Frame[31,5];
+
+	//CAN_ORGANIZED_DATA_OUTPUT.CMU_ID
+
+END_FOR
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

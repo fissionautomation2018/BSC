@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FC_MAX_OR_MIN_IN_ARRAY" Id="{51ac0755-e191-4a83-9ecb-48ecab35b0cf}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION FC_MAX_OR_MIN_IN_ARRAY 
+VAR_INPUT
+	 MyArray	: ARRAY [1..MAX_NUMBER_OF_BMU] OF REAL;
+	 MIN_OR_MAX : BOOL;// MIN=0,MAX=1
+END_VAR
+VAR
+	I    	: INT ;
+    maxValue: REAL := 0;
+    maxIndex: INT := 1;
+	minValue: REAL := 100.0;
+    minIndex: INT := 1;
+END_VAR
+VAR_OUTPUT
+	VALUE 		:REAL;
+	VALUE_INDEX :INT;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF MIN_OR_MAX = 1 THEN
+	FOR I:=1 TO MAX_NUMBER_OF_BMU DO
+		IF BMU_READ_DATA_LOCAL_GVL[I].Main_contactor_closed_status_normal_operation = TRUE THEN
+			IF MyArray[I] > maxValue THEN
+				maxValue := myArray[I];
+				maxIndex := I;
+			END_IF
+		END_IF
+	END_FOR
+	IF BSC_READ_DATA_LOCAL_GVL.BSC_Online_Rack_Count <> 0 THEN
+		VALUE 		:=maxValue;
+	ELSE
+		VALUE := 0;
+	END_IF
+	VALUE_INDEX :=maxIndex;
+ELSE
+	minValue := 100.0;
+	FOR I:=1 TO MAX_NUMBER_OF_BMU DO
+		IF BMU_READ_DATA_LOCAL_GVL[I].Main_contactor_closed_status_normal_operation = TRUE THEN
+			IF MyArray[I] < minValue THEN
+				minValue := myArray[I];
+				minIndex := I;
+			END_IF
+		END_IF
+	END_FOR
+	IF BSC_READ_DATA_LOCAL_GVL.BSC_Online_Rack_Count <> 0 THEN
+		VALUE 		:=minValue;
+	ELSE
+		VALUE := 0;
+	END_IF
+	VALUE_INDEX :=minIndex;
+END_IF]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

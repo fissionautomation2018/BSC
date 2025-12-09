@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTA_003_CONFIG_FILE_READING" Id="{b6016c8e-71fc-44d9-8d8b-01961fc753d1}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTA_003_CONFIG_FILE_READING
+VAR
+	FLAG_CSV_READ           : ARRAY[1..10] OF BOOL := [10(FALSE)];
+	I: INT;
+	J: INT;
+	COLUMN_J: INT;
+	ROW_J: INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[/////////////////////////////////////////////////////////////////
+// Reding CSV files project data from SDCard/Internal location.//
+/////////////////////////////////////////////////////////////////
+
+// Reding CSV file which contains other CSV files Path information 
+FOR I:= 1 TO NUMBER_OF_CSV_FILES DO
+	IF FLAG_CSV_READ[I] = FALSE THEN
+		CSV_Reading[I].bRead:= TRUE;
+		CSV_Reading[I](sFileName :=CSV_FILE_PATH[I],CSV_Column=>,bBusy =>,bError =>, nErrId =>);
+		IF (CSV_Reading[I].reading_done OR CSV_Reading[I].bError) THEN
+			FLAG_CSV_READ[I] := TRUE;
+			CSV_Reading[I].bRead := FALSE;
+		END_IF
+	END_IF
+END_FOR
+
+// csv file reading error/ sucess check
+IF (FLAG_CSV_READ[1] AND FLAG_CSV_READ[2] AND FLAG_CSV_READ[3] AND FLAG_CSV_READ[4]) THEN
+	ALL_CSV_FILES_READING_DONE := TRUE;
+	CSV_FILE_READ_ERROR   := FALSE;
+ELSIF (CSV_Reading[1].bError OR CSV_Reading[2].bError OR CSV_Reading[3].bError OR CSV_Reading[4].bError) THEN			
+	ALL_CSV_FILES_READING_DONE := FALSE;
+	CSV_FILE_READ_ERROR   := TRUE;
+END_IF
+
+// Moving the data from CSV file reading buffer memeory to CSV_DATA global variables memory
+IF 	ALL_CSV_FILES_READING_DONE = TRUE THEN;
+	FOR J:= 1 TO NUMBER_OF_CSV_FILES DO
+		FOR ROW_J := 1 TO MAX_CSV_ROWS DO
+			FOR	COLUMN_J := 1 TO MAX_CSV_COLUMNS DO
+				CSV_DATA[J][ROW_J,COLUMN_J] := CSV_Reading[J].database[ROW_J,COLUMN_J];
+			END_FOR
+		END_FOR
+	END_FOR
+END_IF
+//////////////////////////////
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

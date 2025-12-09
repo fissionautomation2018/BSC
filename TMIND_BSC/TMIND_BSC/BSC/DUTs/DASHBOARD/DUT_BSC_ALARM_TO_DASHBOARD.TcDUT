@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="DUT_BSC_ALARM_TO_DASHBOARD" Id="{f118bc75-9866-411e-9a80-d93f860c756c}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE DUT_BSC_ALARM_TO_DASHBOARD :
+STRUCT
+	BSC_Hardware_Fault		 		: BOOL;
+	BSC_Initilization_Failure		: BOOL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

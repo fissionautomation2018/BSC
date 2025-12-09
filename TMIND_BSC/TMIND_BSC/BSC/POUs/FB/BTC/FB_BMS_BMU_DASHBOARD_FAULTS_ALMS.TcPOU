@@ -1,0 +1,160 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_BMS_BMU_DASHBOARD_FAULTS_ALMS" Id="{ee8dbafa-6dd9-485c-8033-f26003f54bc1}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_BMS_BMU_DASHBOARD_FAULTS_ALMS
+VAR_INPUT
+	BMU_NO : UINT;
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Nearly_Final_Charge_Detect     	:= BMU_SELF_Nearly_Final_Charge_Detect[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Final_Charge_Detect            	:= BMU_SELF_Final_Charge_Detect[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Over_Charge_Warning            	:= BMU_SELF_Over_Charge_Warning[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Over_Charge_Alert              	:= BMU_SELF_Over_Charge_Alert[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Over_Charge_Fault              	:= BMU_SELF_Over_Charge_Fault[BMU_NO];
+
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Nearly_Final_Charge_Detect     	:= BSC_SELF_Nearly_Final_Charge_Detect[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Final_Charge_Detect            	:= BSC_SELF_Final_Charge_Detect[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Over_Charge_Warning            	:= BSC_SELF_Over_Charge_Warning[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Over_Charge_Alert              	:= BSC_SELF_Over_Charge_Alert[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Over_Charge_Fault              	:= BSC_SELF_Over_Charge_Fault[BMU_NO];
+
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Nearly_Final_Discharge_Detect  	:= BMU_SELF_Nearly_Final_Discharge_Detect[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Final_Discharge_Detect  		 	:= BMU_SELF_Final_Discharge_Detect[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Over_Discharge_Warning         	:= BMU_SELF_Over_Discharge_Warning[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Over_Discharge_Alert           	:= BMU_SELF_Over_Discharge_Alert[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Over_Discharge_Fault           	:= BMU_SELF_Over_Discharge_Fault[BMU_NO];
+
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Nearly_Final_Discharge_Detect    	:= BSC_SELF_Nearly_Final_Discharge_Detect[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Final_Discharge_Detect           	:= BSC_SELF_Final_Discharge_Detect[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Over_Discharge_Warning           	:= BSC_SELF_Over_Discharge_Warning[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Over_Discharge_Alert             	:= BSC_SELF_Over_Discharge_Alert[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Over_Discharge_Fault             	:= BSC_SELF_Over_Discharge_Fault[BMU_NO];
+
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Cell_High_Temperature_Warning  	:= BMU_SELF_Cell_High_Temperature_Warning[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Cell_High_Temperature_Alert    	:= BMU_SELF_Cell_High_Temperature_Alert[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Module_High_Temperature_Warning	:= BMU_SELF_Module_High_Temperature_Warning[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Module_High_Temperature_Alert  	:= BMU_SELF_Module_High_Temperature_Alert[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Cell_High_Temperature_Warning  	:= BSC_SELF_Cell_High_Temperature_Warning[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Cell_High_Temperature_Alert    	:= BSC_SELF_Cell_High_Temperature_Alert[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Module_High_Temperature_Warning  	:= BSC_SELF_Module_High_Temperature_Warning[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Module_High_Temperature_Alert    	:= BSC_SELF_Module_High_Temperature_Alert[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Temperature_Deviation_Warning  	:= BMU_SELF_Temperature_Deviation_Warning[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Temperature_Deviation_Alert    	:= BMU_SELF_Temperature_Deviation_Alert[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Temperature_Deviation_Warning    	:= BSC_SELF_Temperature_Deviation_Warning[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BSC_SELF_Temperature_Deviation_Alert      	:= BSC_SELF_Temperature_Deviation_Alert[BMU_NO];
+
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_SELF_Current_Leak_Detection         	:= BMU_SELF_Current_Leak_Detection[BMU_NO];
+
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_Shutdown_Permission				 	:= BMU_READ_DATA_LOCAL_GVL[BMU_no].BMU_shutdown_permission;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Pre_charge_contactor_state				 	:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Pre_charge_contactor_state;
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_abnormality						 	:= BMU_READ_DATA_LOCAL_GVL[BMU_no].BMU_abnormality;
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_substrate_Other_Failure			 	:= BMU_READ_DATA_LOCAL_GVL[BMU_no].BMU_substrate_Other_Failure;
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_substrate_Power_Failure				:= BMU_READ_DATA_LOCAL_GVL[BMU_no].BMU_substrate_Power_Failure;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Low_power_mode				 				:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Low_power_mode;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Overcurrent				 				:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Overcurrent;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Leak_detection						 		:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Leak_detection;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Service_disconnector_state			 		:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Service_disconnector_state;
+FAULT_AND_PROTECTION_GVL[BMU_NO].CMU_Circuite_Failure						:= BMU_READ_DATA_LOCAL_GVL[BMU_no].CMU_Circuite_Failure;
+FAULT_AND_PROTECTION_GVL[BMU_NO].CMU_Communication_failure				 	:= BMU_READ_DATA_LOCAL_GVL[BMU_no].CMU_Communication_failure;
+FAULT_AND_PROTECTION_GVL[BMU_NO].CMU_Ground_fault				 			:= BMU_READ_DATA_LOCAL_GVL[BMU_no].CMU_Ground_fault;
+FAULT_AND_PROTECTION_GVL[BMU_NO].CMU_Other_Failure						 	:= BMU_READ_DATA_LOCAL_GVL[BMU_no].CMU_Other_Failure;
+FAULT_AND_PROTECTION_GVL[BMU_NO].CMU_Power_failure			 				:= BMU_READ_DATA_LOCAL_GVL[BMU_no].CMU_Power_failure;
+FAULT_AND_PROTECTION_GVL[BMU_NO].CMU_UART_communication_abnormality			:= BMU_READ_DATA_LOCAL_GVL[BMU_no].CMU_UART_communication_abnormality;
+FAULT_AND_PROTECTION_GVL[BMU_NO].CMU_abnormality				 			:= BMU_READ_DATA_LOCAL_GVL[BMU_no].CMU_abnormality;
+FAULT_AND_PROTECTION_GVL[BMU_NO].CMU_power_supply_abnormality				:= BMU_READ_DATA_LOCAL_GVL[BMU_no].CMU_power_supply_abnormality;
+FAULT_AND_PROTECTION_GVL[BMU_NO].CMU_power_supply_shutdown_abnormality		:= BMU_READ_DATA_LOCAL_GVL[BMU_no].CMU_power_supply_shutdown_abnormality;
+FAULT_AND_PROTECTION_GVL[BMU_NO].CMU_CAN_communication_abnormality			:= BMU_READ_DATA_LOCAL_GVL[BMU_no].CMU_CAN_communication_abnormality;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Current_leak_detection						:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Current_leak_detection;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Current_leak_sensor_power_supply_abnormality				 	:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Current_leak_sensor_power_supply_abnormality;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Current_leak_sensor_pre_check_circuit_abnormality				:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Current_leak_sensor_pre_check_circuit_abnormality;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Current_sensor_Circuite_Failure						 		:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Current_sensor_Circuite_Failure;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Current_sensor_Communication_failure			 				:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Current_sensor_Communication_failure;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Current_sensor_Power_failure									:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Current_sensor_Power_failure;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Current_sensor_abnormality_sensor_body				 			:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Current_sensor_abnormality_sensor_body;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Current_sensor_abnormality_power_supply				 		:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Current_sensor_abnormality_power_supply;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Current_sensor_abnormality_signal_line						 	:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Current_sensor_abnormality_signal_line;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Ground_control_relay_Ground_fault			 					:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Ground_control_relay_Ground_fault;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Ground_control_relay_Short_circuit								:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Ground_control_relay_Short_circuit;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Ground_control_relay_Welding				 					:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Ground_control_relay_Welding;
+FAULT_AND_PROTECTION_GVL[BMU_NO].GND_control_relay_welding				 						:= BMU_READ_DATA_LOCAL_GVL[BMU_no].GND_control_relay_welding;
+FAULT_AND_PROTECTION_GVL[BMU_NO].GND_control_relay_drive_circuit_short_circuit					:= BMU_READ_DATA_LOCAL_GVL[BMU_no].GND_control_relay_drive_circuit_short_circuit;
+FAULT_AND_PROTECTION_GVL[BMU_NO].GND_control_relay_drive_circuit_ground_fault			 		:= BMU_READ_DATA_LOCAL_GVL[BMU_no].GND_control_relay_drive_circuit_ground_fault;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Main_circuit_Open												:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Main_circuit_Open;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Main_circuit_Other_Failure				 						:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Main_circuit_Other_Failure;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Main_contactor_N_Ground_fault									:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Main_contactor_N_Ground_fault;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Main_contactor_N_Welding										:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Main_contactor_N_Welding;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Main_contactor_P_Ground_fault									:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Main_contactor_P_Ground_fault;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Main_contactor_P_Short_circuit									:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Main_contactor_P_Short_circuit;
+
+FAULT_AND_PROTECTION_GVL[BMU_NO].Main_contactor_P_Welding				 						:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Main_contactor_P_Welding;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Main_contactor_P_drive_circuit_short_circuit				 	:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Main_contactor_P_drive_circuit_short_circuit;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Main_contactor_P_drive_circuit_ground_fault					:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Main_contactor_P_drive_circuit_ground_fault;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Main_contactor_N_welding_1			 							:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Main_contactor_N_welding_1;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Main_contactor_N_drive_circuit_short_circuit					:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Main_contactor_N_drive_circuit_short_circuit;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Main_contactor_N_drive_circuit_ground_fault				 	:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Main_contactor_N_drive_circuit_ground_fault;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Main_contactor_P_welding_1				 						:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Main_contactor_P_welding_1;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Non_volatile_memory_Other_Failure						 		:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Non_volatile_memory_Other_Failure;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Non_volatile_storage_failure			 						:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Non_volatile_storage_failure;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Other_components_Circuite_Failure								:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Other_components_Circuite_Failure;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Other_components_Ground_fault				 					:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Other_components_Ground_fault;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Other_components_Power_failure				 					:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Other_components_Power_failure;
+FAULT_AND_PROTECTION_GVL[BMU_NO].SDC_failure_or_Fusing_or_Cable_error_between_modules_open_or_Contacto_open_failure 	:= BMU_READ_DATA_LOCAL_GVL[BMU_no].SDC_failure_or_Fusing_or_Cable_error_between_modules_open_or_Contacto_open_failure;
+FAULT_AND_PROTECTION_GVL[BMU_NO].SDC_open			 											:= BMU_READ_DATA_LOCAL_GVL[BMU_no].SDC_open;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Parallel_connection_configuration_abnormality					:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Parallel_connection_configuration_abnormality;
+FAULT_AND_PROTECTION_GVL[BMU_NO].AD_reference_voltage_abnormality				 				:= BMU_READ_DATA_LOCAL_GVL[BMU_no].AD_reference_voltage_abnormality;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Cable_error_between_modules_ground_fault_or_current_leak_detection		:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Cable_error_between_modules_ground_fault_or_current_leak_detection;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Backup_abnormality												:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Backup_abnormality;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Pre_charge_circuit_abnormality									:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Pre_charge_circuit_abnormality;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Pre_charge_contactor_Ground_fault								:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Pre_charge_contactor_Ground_fault;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Pre_charge_contactor_Short_circuit								:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Pre_charge_contactor_Short_circuit;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Pre_charge_contactor_drive_circuit_short_circuit				:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Pre_charge_contactor_drive_circuit_short_circuit;
+FAULT_AND_PROTECTION_GVL[BMU_NO].Pre_charge_contactor_drive_circuit_ground_fault				:= BMU_READ_DATA_LOCAL_GVL[BMU_no].Pre_charge_contactor_drive_circuit_ground_fault;
+
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_ALARM               										:= BMU_ALARM[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_FAULT               										:= BMU_FAULT[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].CMU_ALARM   													:= CMU_ALARM[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].CMU_FAULT   													:= CMU_FAULT[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].ANY_CMU_FAILURE_ALARM   										:= ANY_CMU_FAILURE_ALARM[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].ANY_CMU_FAILURE_FAULT   										:= ANY_CMU_FAILURE_FAULT[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].ANY_CELL_FAILURE_ALARM  										:= ANY_CELL_FAILURE_ALARM[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].ANY_CELL_FAILURE_FAULT  										:= ANY_CELL_FAILURE_FAULT[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].PRECHARGE_CIRCUIT_ALARM     									:= PRECHARGE_CIRCUIT_ALARM[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].PRECHARGE_CIRCUIT_FAULT     									:= PRECHARGE_CIRCUIT_FAULT[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].MAIN_CONTACTORS_ALARM       									:= MAIN_CONTACTORS_ALARM[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].MAIN_CONTACTORS_FAULT       									:= MAIN_CONTACTORS_FAULT[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].CURRENT_SENSOR_ALARM        									:= CURRENT_SENSOR_ALARM[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].CURRENT_SENSOR_FAULT        									:= CURRENT_SENSOR_FAULT[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].MAIN_CIRCUIT_ALARM          									:= MAIN_CIRCUIT_ALARM[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].MAIN_CIRCUIT_FAULT          									:= MAIN_CIRCUIT_FAULT[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].CURRENT_LEAK_SENSOR_ALARM   									:= CURRENT_LEAK_SENSOR_ALARM[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].CURRENT_LEAK_SENSOR_FAULT   									:= CURRENT_LEAK_SENSOR_FAULT[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].GROUND_CONTROL_RELAY_ALARM  									:= GROUND_CONTROL_RELAY_ALARM[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].GROUND_CONTROL_RELAY_FAULT  									:= GROUND_CONTROL_RELAY_FAULT[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].OTHER_ALARM                 									:= OTHER_ALARM[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].OTHER_FAULT                									:= OTHER_FAULT[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].SCENARIO_A0    			 									:= SCENARIO_A0[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].SCENARIO_A1     												:= SCENARIO_A1[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].SCENARIO_B      												:= SCENARIO_B[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].SCENARIO_C      												:= SCENARIO_C[BMU_NO];
+FAULT_AND_PROTECTION_GVL[BMU_NO].BMU_COMMUNICATION_ERROR 										:= BMU_COMMUNICATION_ERROR[BMU_NO];
+
+
+
+
+
+
+
+
+
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

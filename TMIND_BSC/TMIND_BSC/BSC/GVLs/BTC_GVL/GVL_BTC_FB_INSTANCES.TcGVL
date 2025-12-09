@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_BTC_FB_INSTANCES" Id="{d3de5caf-74c5-42fe-a884-c4bbbc826510}">
+    <Declaration><![CDATA[VAR_GLOBAL
+	BMS_BMU_DASHBOARD_FAULTS_ALMS_FB : ARRAY[1..MAX_NUMBER_OF_BMU] OF FB_BMS_BMU_DASHBOARD_FAULTS_ALMS;
+	BMU_DATA_TO_DASHBOARD_FB	: FB_BMU_DATA_TO_DASHBOARD;
+	BSC_DATA_TO_DASHBOARD_FB	: FB_BSC_DATA_TO_DASHBOARD;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

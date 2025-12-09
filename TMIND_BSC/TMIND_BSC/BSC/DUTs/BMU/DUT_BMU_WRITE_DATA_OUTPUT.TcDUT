@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="DUT_BMU_WRITE_DATA_OUTPUT" Id="{5390a0be-7d4e-4676-a2ed-ea68d3de1ede}">
+    <Declaration><![CDATA[TYPE DUT_BMU_WRITE_DATA_OUTPUT :
+STRUCT
+	Sync_Counter				: USINT; 
+	Status						: USINT;
+	Main_Circuit_Voltage		: UINT ; 
+	Reserved_Byte_3     		: USINT;
+	Reserved_Byte_4     		: USINT;
+	Reserved_Byte_5     		: USINT;
+	Reserved_Byte_6     		: USINT;
+	Time_Lower_32_bits  		: UDINT;
+	Time_Higher_32_bits 		: UDINT;
+	Data_Aquisition_Location 	: USINT;	
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

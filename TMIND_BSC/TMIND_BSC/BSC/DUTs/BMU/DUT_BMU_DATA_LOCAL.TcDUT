@@ -1,0 +1,157 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="DUT_BMU_DATA_LOCAL" Id="{aef5a7f8-b75c-4770-b9dc-4d3d46bd92e5}">
+    <Declaration><![CDATA[TYPE DUT_BMU_DATA_LOCAL :
+STRUCT
+	
+	
+
+	// Status Si
+	Main_contactor_closed_status_normal_operation   : BOOL;  // bit0 // 0: Open/1: close
+	Main_contactor_closing_waiting_status 			: BOOL;  // bit1 // 0: Not wait/1: wait for close
+	Current_leak_detection_completed 				: BOOL;	 // bit2 // 0: NOT finished detection/1: waiting TO RETURN from leak detection finished
+	Unit_preparation 								: BOOL;  // bit3 // 0: Not prepared/1: prepared
+	BMU_abnormality 								: BOOL;  // bit4 // 0: Normal/1: Abnormal
+	Pre_charge_circuit_abnormality  				: BOOL;  // bit5 // 0: Normal/1: Abnormal
+	Current_leak_detection 							: BOOL;  // bit6 // 0: Normal/1: Abnormal
+	BMU_life_signal_toggled_at_interval_of_960_ms 	: BOOL;  // bit7 // 0/1 (inverse value is set AT interval OF 960 ms)
+	/////////////
+	//Final_Charge_or_Discharge_info 
+	Nearly_final_charge 							: BOOL;  // bit0 // 0: Cell voltage is smaller than the nearly FINAL charge/1: Cell voltage is equal to or greater than the nearly final charge.
+	Final_charge 									: BOOL; // bit1 // 0: Cell voltage is smaller than the final charge/1: Cell voltage is equal to or greater than the final charge.
+	Reserved_bit_01									: BOOL;
+	Reserved_bit_02									: BOOL;
+	Final_discharge 								: BOOL; // 0: Cell voltage is greater than the final discharge/1: Cell voltage is equal TO OR smaller than the FINAL discharge.
+	Overdischarge_warning 							: BOOL; // 0: Cell voltage is greater than the overdischarge recovery/1: Cell voltage is equal to or smaller than the overdischarge warning.
+	Nearly_final_discharge 							: BOOL; // 0: Cell voltage is greater than the nearly final discharge/1: Cell voltage is equal to or smaller than the nearly final discharge.
+	reserved_bit_03									: BOOL;	
+	/////////////
+	// Overcharge_or_Overdischarge_or_Overtemperature
+	Overcharge_alert								: BOOL; //bit0 // 0: Normal/1: Abnormal
+	Overcharge_fault								: BOOL; //bit1 // 0: Normal/1: Abnormal
+	Overdischarge_alert 							: BOOL; //bit2 // 0: Normal/1: Abnormal
+	Overdischarge_fault								: BOOL; //bit3 // 0: Normal/1: Abnormal
+	High_temperature_protection 					: BOOL; //bit4 // 0: Normal/1: Abnormal
+	Over_temperature_alert 							: BOOL; //bit5 // 0: Normal/1: Abnormal
+	Reserved_bit_04									: BOOL;
+	Reserved_bit_05									: BOOL;
+	/////////////
+	Unit_SOC_Ah										: REAL; //State of charge of unit in Ah
+	Unit_SOH_Ah										: REAL; //Battery capacity deterioration status of unit
+	Max_Cell_Voltage								: REAL; //Max. voltage value of all cells in unit
+	Min_Cell_Voltage								: REAL; //Min. voltage value of all cells in unit
+	Max_Cell_Temperature							: REAL; //Max. temp. value of all cells in unit
+	//Max_Cell_Temperature							: SINT;
+	Avg_Cell_Temperature							: REAL; //Average temp. value of all cells in unit Note
+	Min_Cell_Temperature							: REAL; //Min. temp. value of all cells in unit
+	Max_Cell_Voltage_Module_No 						: USINT; //Module No. containing max. cell voltage
+	Min_Cell_Voltage_Module_No 						: USINT; //Module No. containing min. cell voltage
+	Max_Cell_Temperature_Module_No 					: USINT; //Module No. containing max. cell temp.
+	Min_Cell_Temperature_Module_No 					: USINT; //Module No. containing min. cell temp.
+	Unit_Charge_Current			   					: REAL; //Charge current value of unit
+	Unit_Discharge_Current							: REAL; //Discharge current value of unit
+	Unit_Voltage									: REAL; //Unit voltage (total voltage value of all cells)
+	
+	//BMU_Status_Supplemental_Information
+	Low_power_mode 									:BOOL;  //bit0 //BOOL;  // 0: NOT low power mode/1:Low power mode (CMU power off)
+	Overcurrent 									:BOOL;  //bit1 //BOOL; //  0: Normal/1:Overcurrent detected
+	BMU_shutdown_permission 						:BOOL;  //bit2 //BOOL; //  0: NOT shutdown/1: Waiting FOR shutdown
+	Pre_charge_contactor_state 						:BOOL;  //bit3 //BOOL; //  0: Open/1: Close
+	Leak_detection 									:BOOL;  //bit4 //BOOL; //  0: Not detecting/1: Detecting
+	Reserved_bit_06									:BOOL;
+	Service_disconnector_state 						:BOOL;  //bit6 //BOOL; // 0:Close/1:Open
+	Non_volatile_storage_failure 					:BOOL;  //bit0 //BOOL; // 0:Normal/1:Failure (initialized)
+	////////////////
+	Max_Cell_Temperature_2							:REAL; //Max. temp. value of all cells in unit
+	Average_Cell_Temperature_2						:REAL; //Average. temp. value of all cells in unit
+	Min_Cell_Temperature_2							:REAL; //Min. temp. value of all cells in unit
+	
+	//BMU_Abnormality_Detail
+	CMU_Communication_failure						:BOOL; // Communication Abnormality 2201
+	CMU_Power_failure								:BOOL; // Power_abnormality_3101
+	CMU_Ground_fault								:BOOL; // CMU_Power_ground_fault_3203
+	CMU_Circuite_Failure							:BOOL; // CMU abnormality (SNA)*2 3204
+	CMU_Other_Failure								:BOOL; // Automatic numbering abnormality 3103
+	
+	Current_sensor_Communication_failure			:BOOL; // Signal line abnormality 3207
+	Current_sensor_Power_failure					:BOOL; // Power abnormality 3206
+	Current_sensor_Circuite_Failure					:BOOL; // Sensor body 3208/3210
+	
+	Main_circuit_Open								:BOOL; // SDC open*2 4301
+	Main_circuit_Other_Failure						:BOOL; // SDC abnormality (main circuit voltage difference abnormality) 3209
+	
+	Ground_control_relay_Ground_fault				:BOOL; // Ground fault 4108
+	Ground_control_relay_Short_circuit				:BOOL; // Short circuit 4101
+	Ground_control_relay_Welding					:BOOL; // Welding4201
+
+	Main_contactor_P_Ground_fault					:BOOL; // Ground fault 4105
+	Main_contactor_P_Short_circuit					:BOOL; // Short circuit 4104
+	Main_contactor_P_Welding						:BOOL; // Welding 4203
+	
+	Main_contactor_N_Ground_fault					:BOOL; // Ground fault 4107
+	Main_contactor_N_Short_circuit					:BOOL; // Short circuit 4107
+	Main_contactor_N_Welding						:BOOL; // Welding 4202
+	
+	Pre_charge_contactor_Ground_fault				:BOOL; // Ground fault 4103
+	Pre_charge_contactor_Short_circuit				:BOOL; // Short circuit 4102
+	
+	BMU_substrate_Power_Failure						:BOOL; // Reference voltage abnormality*2 3305
+	BMU_substrate_Other_Failure						:BOOL; // Parameter abnormality 3402
+	
+	Non_volatile_memory_Other_Failure				:BOOL; // Backup abnormality*2
+	
+	Other_components_Power_failure					:BOOL; // Leak detection sensor power supply*2 3201
+	Other_components_Ground_fault					:BOOL; // Current leak*2 3205
+	Other_components_Circuite_Failure				:BOOL; // Current leak pre-check*2 3202
+	
+	Unit_SOC_Percentage								: REAL; //Percentage of state of charge of unit
+	
+	// CMU_Failure_Status_Module_1to28	
+	CMU_Failure_Flag								: ARRAY[1..MAX_MODULES_PER_BMU] OF BOOL;
+	Cell_Failure_Flag								: ARRAY[1..MAX_MODULES_PER_BMU, 1..12] OF BOOL;
+	Cell_Balance_Status								: ARRAY[1..MAX_MODULES_PER_BMU] OF BOOL;
+	Parallel_No_Of_Branch							: USINT; //Parallel no. of modules connected in parallel
+	Data_Aquisition_Location						: USINT; //Module No. of cell voltage/temp. acquisition location
+	Cell_Voltage									: ARRAY[1..MAX_MODULES_PER_BMU,1..12] OF REAL; //Voltage of cell “n”
+	Cell_Temperature								: ARRAY[1..MAX_MODULES_PER_BMU,1..6] OF REAL; //Temp. value (6 points) of thermistor “m”
+	Cell_Temperature_1								: ARRAY[1..MAX_MODULES_PER_BMU,1..13] OF REAL; //Temp. value (13 points) of thermistor “p”
+	
+	// Below data is only used if the No of modules are morethen 28
+	// BMU abnormality detail 2
+	(*Current_sensor_abnormality_sensor_body			: BOOL;
+	Current_sensor_abnormality_power_supply			: BOOL;
+	Current_sensor_abnormality_signal_line			: BOOL;
+	CMU_UART_communication_abnormality				: BOOL;
+	CMU_abnormality									: BOOL;
+	CMU_power_supply_abnormality					: BOOL;
+	CMU_power_supply_shutdown_abnormality			: BOOL;
+	CMU_CAN_communication_abnormality				: BOOL;
+	Main_contactor_P_drive_circuit_short_circuit	: BOOL;
+	Main_contactor_P_drive_circuit_ground_fault		: BOOL;
+	GND_control_relay_welding						: BOOL;
+	GND_control_relay_drive_circuit_short_circuit	: BOOL;
+	GND_control_relay_drive_circuit_ground_fault	: BOOL;
+	SDC_failure_or_Fusing_or_Cable_error_between_modules_open_or_Contacto_open_failure	: BOOL;
+	Reserved_bit_07									: BOOL;
+	SDC_open										: BOOL;
+	Parallel_connection_configuration_abnormality	: BOOL;
+	AD_reference_voltage_abnormality				: BOOL;
+	Pre_charge_contactor_drive_circuit_short_circuit : BOOL;
+	Pre_charge_contactor_drive_circuit_ground_fault	 : BOOL;
+	Main_contactor_N_welding_1						 : BOOL;
+	Main_contactor_N_drive_circuit_short_circuit	 : BOOL;
+	Main_contactor_N_drive_circuit_ground_fault		 : BOOL;
+	Main_contactor_P_welding_1						 : BOOL;
+	Reserved_8										 : BOOL;
+	Current_leak_sensor_pre_check_circuit_abnormality : BOOL;
+	Cable_error_between_modules_ground_fault_or_current_leak_detection : BOOL;
+	Current_leak_sensor_power_supply_abnormality	 : BOOL;
+	Backup_abnormality								 : BOOL;
+	Reserved_9										 : BOOL; *)
+	
+	// LOCAL CALCULATED DATA
+	BMU_Cell_Balance_Status							 : BOOL; // 0: normal 1: Cell_Balance_active
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>

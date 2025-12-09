@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTA_006_BMU_DATA_ORGANIZING" Id="{c98163e8-fc13-4440-8e17-c480fa85b713}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTA_006_BMU_DATA_ORGANIZING
+VAR
+	
+	BMU_J: INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[/////////////////////////////////////////////////////////////////
+//BMU CAN FRAMES DATA Orginizing into particular data variables.//
+//////////////////////////////////////////////////////////////////
+
+FOR BMU_J := 1 TO MAX_NUMBER_OF_BMU DO
+	BTA_006_CAN_DATA_ORGANIZING_FB[BMU_J](CAN_READ_DATA_INPUT :=BMU_CAN_DATA_GVL[BMU_J] , 
+						   CAN_ORGANIZED_DATA_OUTPUT =>BMU_DATA_INPUT_GVL[BMU_J]);
+END_FOR
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

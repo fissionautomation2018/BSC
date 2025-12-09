@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_009_ANY_CMU_FAILURE" Id="{e1809b1e-a850-4687-a1bd-c0bee096a1ea}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_009_ANY_CMU_FAILURE
+VAR_INPUT
+	BMU_NO					: UINT;
+END_VAR
+VAR_OUTPUT
+	Any_CMU_Failure_Flag		: BOOL ;
+END_VAR
+VAR
+	I: INT;
+	NO_OF_CMU_FAILURE: INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[NO_OF_CMU_FAILURE := 0;
+
+// IF Any CMU failure heppens in respective BMU then Any_CMU_Failure_Flag will high
+FOR I:= 1 TO MAX_MODULES_PER_BMU DO
+	IF BMU_READ_DATA_LOCAL_GVL[BMU_NO].CMU_Failure_Flag[I] = TRUE THEN
+		NO_OF_CMU_FAILURE := NO_OF_CMU_FAILURE + 1;
+	END_IF
+END_FOR
+ 
+IF NO_OF_CMU_FAILURE > 0 THEN
+	Any_CMU_Failure_Flag := TRUE;
+ELSE
+	Any_CMU_Failure_Flag := FALSE;
+END_IF
+
+ANY_CMU_FAILURE_FAULT[BMU_NO] := Any_CMU_Failure_Flag;]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

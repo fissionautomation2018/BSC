@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_002_DIGITAL_IO_DIAGNOSTICS" Id="{05f4955b-b0b2-4d0d-bdf6-cc04a1971d1e}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_002_DIGITAL_IO_DIAGNOSTICS
+VAR_INPUT
+	STATUS_BYTE : UINT;
+END_VAR
+VAR_OUTPUT
+	IO_STATE : BOOL;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF STATUS_BYTE = 8 THEN // 8 represents operation state
+	IO_STATE := FALSE; // FALSE IS MODULE HEALTHY 
+ELSE
+	IO_STATE := TRUE; // TRUE IS MODULE FAULT
+END_IF]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

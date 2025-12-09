@@ -1,0 +1,453 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_007_BMU_READ_DATA_SCALING" Id="{a1b0f170-e4e3-4ac9-a598-25ae19c8b6ad}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_007_BMU_READ_DATA_SCALING
+VAR_INPUT
+	BMU_DATA_INPUT 		: DUT_BMU_READ_DATA_INPUT;
+END_VAR
+VAR_OUTPUT
+	BMU_DATA_LOCAL 		: DUT_BMU_READ_DATA_LOCAL;
+END_VAR
+VAR
+	MODULE_I :INT;
+	CELL_J	 :INT;
+	MODULE_J: INT;
+	MODULE_K: INT;
+	CELL_K: INT;
+	MODULE_L: USINT;
+	MODULE_M: INT;
+	ABNORMAL_FLAG :USINT;
+	CELL_N: UINT;
+	MODULE_N: USINT;
+	MODULE_O: INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+BMU_DATA_LOCAL.Main_contactor_closed_status_normal_operation 			:= BMU_DATA_INPUT.Status.0;
+BMU_DATA_LOCAL.Main_contactor_closing_waiting_status 					:= BMU_DATA_INPUT.Status.1;
+BMU_DATA_LOCAL.Current_leak_detection_completed				 			:= BMU_DATA_INPUT.Status.2;
+BMU_DATA_LOCAL.Unit_preparation						 					:= BMU_DATA_INPUT.Status.3;
+BMU_DATA_LOCAL.BMU_abnormality								 			:= BMU_DATA_INPUT.Status.4;
+BMU_DATA_LOCAL.Pre_charge_circuit_abnormality 							:= BMU_DATA_INPUT.Status.5;
+BMU_DATA_LOCAL.Current_leak_detection						 			:= BMU_DATA_INPUT.Status.6;
+BMU_DATA_LOCAL.BMU_life_signal_toggled_at_interval_of_960_ms			:= BMU_DATA_INPUT.Status.7;
+
+BMU_DATA_LOCAL.Nearly_final_charge  									:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.0;
+BMU_DATA_LOCAL.Final_charge 											:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.1;
+BMU_DATA_LOCAL.Reserved_bit_01			 								:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.2;
+BMU_DATA_LOCAL.Reserved_bit_02						 					:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.3;
+BMU_DATA_LOCAL.Final_discharge								 			:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.4;
+BMU_DATA_LOCAL.Overdischarge_warning 									:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.5;
+BMU_DATA_LOCAL.Nearly_final_discharge						 			:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.6;
+BMU_DATA_LOCAL.reserved_bit_03											:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.7;
+
+BMU_DATA_LOCAL.Overcharge_alert  										:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.0;
+BMU_DATA_LOCAL.Overcharge_fault 										:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.1;
+BMU_DATA_LOCAL.Overdischarge_alert			 							:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.2;
+BMU_DATA_LOCAL.Overdischarge_fault						 				:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.3;
+BMU_DATA_LOCAL.High_temperature_protection								:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.4;
+BMU_DATA_LOCAL.Over_temperature_alert									:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.5;
+BMU_DATA_LOCAL.Reserved_bit_04											:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.6;
+BMU_DATA_LOCAL.Reserved_bit_05											:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.7;
+// Code updated to solve garbage value
+IF BMU_DATA_INPUT.Unit_SOC >= 65535 THEN
+	BMU_DATA_LOCAL.Unit_SOC_Ah := 0.0;
+ELSE
+	BMU_DATA_LOCAL.Unit_SOC_Ah			  									:= UINT_TO_REAL(BMU_DATA_INPUT.Unit_SOC)/1000.0;
+END_IF
+// Code updated to solve garbage value
+IF BMU_DATA_INPUT.Unit_SOH >= 65535 THEN
+	BMU_DATA_LOCAL.Unit_SOH_Ah := 0.0;
+ELSE
+	BMU_DATA_LOCAL.Unit_SOH_Ah 												:= UINT_TO_REAL(BMU_DATA_INPUT.Unit_SOH)/1000.0;
+END_IF
+// Code updated to solve garbage value
+IF BMU_DATA_INPUT.Max_Cell_Voltage >= 65534 THEN
+	BMU_DATA_LOCAL.Max_Cell_Voltage := 0.0;
+ELSE
+	BMU_DATA_LOCAL.Max_Cell_Voltage				 							:= UINT_TO_REAL(BMU_DATA_INPUT.Max_Cell_Voltage)/1000.0;
+END_IF
+
+BMU_DATA_LOCAL.Min_Cell_Voltage						 					:= UINT_TO_REAL(BMU_DATA_INPUT.Min_Cell_Voltage)/1000.0;
+
+// Code updated to solve garbage value
+IF BMU_DATA_INPUT.Max_Cell_Temperature >= 127 THEN
+	BMU_DATA_LOCAL.Max_Cell_Temperature := 0.0;
+ELSE
+	BMU_DATA_LOCAL.Max_Cell_Temperature								 		:= SINT_TO_REAL(USINT_TO_SINT(BMU_DATA_INPUT.Max_Cell_Temperature));
+END_IF
+// Code updated to solve garbage value
+IF BMU_DATA_INPUT.Avg_Cell_Temperature >= 127 THEN
+	BMU_DATA_LOCAL.Avg_Cell_Temperature := 0.0;
+ELSE
+	BMU_DATA_LOCAL.Avg_Cell_Temperature										:= SINT_TO_REAL(USINT_TO_SINT(BMU_DATA_INPUT.Avg_Cell_Temperature));
+END_IF
+
+BMU_DATA_LOCAL.Min_Cell_Temperature										:= SINT_TO_REAL(USINT_TO_SINT(BMU_DATA_INPUT.Min_Cell_Temperature));
+
+
+BMU_DATA_LOCAL.Max_Cell_Voltage_Module_No								:= BMU_DATA_INPUT.Max_Cell_Voltage_Module_No;
+BMU_DATA_LOCAL.Min_Cell_Voltage_Module_No			  					:= BMU_DATA_INPUT.Min_Cell_Voltage_Module_No;
+BMU_DATA_LOCAL.Max_Cell_Temperature_Module_No 							:= BMU_DATA_INPUT.Max_Cell_Temperature_Module_No;
+BMU_DATA_LOCAL.Min_Cell_Temperature_Module_No				 			:= BMU_DATA_INPUT.Min_Cell_Temperature_Module_No;
+BMU_DATA_LOCAL.Unit_Charge_Current						 				:= UINT_TO_REAL(BMU_DATA_INPUT.Unit_Charge_Current)/100;
+BMU_DATA_LOCAL.Unit_Discharge_Current								 	:= UINT_TO_REAL(BMU_DATA_INPUT.Unit_Discharge_Current)/100;
+BMU_DATA_LOCAL.Unit_Voltage												:= UINT_TO_REAL(BMU_DATA_INPUT.Unit_Voltage)/10;
+
+BMU_DATA_LOCAL.Low_power_mode			  								:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.0;
+BMU_DATA_LOCAL.Overcurrent 												:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.1;
+BMU_DATA_LOCAL.BMU_shutdown_permission			 						:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.2;
+BMU_DATA_LOCAL.Pre_charge_contactor_state						 		:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.3;
+BMU_DATA_LOCAL.Leak_detection									 		:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.4;
+BMU_DATA_LOCAL.Reserved_bit_06											:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.5;
+BMU_DATA_LOCAL.Service_disconnector_state								:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.6;
+BMU_DATA_LOCAL.Non_volatile_storage_failure								:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.7;
+
+// Code updated to solve garbage value
+IF BMU_DATA_INPUT.Max_Cell_Temperature_2 >= 32767 THEN
+	BMU_DATA_LOCAL.Max_Cell_Temperature_2 := 0.0;
+ELSE
+	BMU_DATA_LOCAL.Max_Cell_Temperature_2			  						:= DINT_TO_REAL(INT_TO_DINT(BMU_DATA_INPUT.Max_Cell_Temperature_2)/10);
+END_IF
+// Code updated to solve garbage value
+IF BMU_DATA_INPUT.Average_Cell_Temperature_2 >= 32767 THEN
+	BMU_DATA_LOCAL.Average_Cell_Temperature_2 := 0.0;
+ELSE
+	BMU_DATA_LOCAL.Average_Cell_Temperature_2 								:= DINT_TO_REAL(INT_TO_DINT(BMU_DATA_INPUT.Average_Cell_Temperature_2)/10);
+END_IF
+
+BMU_DATA_LOCAL.Min_Cell_Temperature_2				 					:= DINT_TO_REAL(INT_TO_DINT(BMU_DATA_INPUT.Min_Cell_Temperature_2)/10);
+
+////BMU_Abnormality_Detail
+BMU_DATA_LOCAL.BMU_substrate_Power_Failure:=FALSE;
+BMU_DATA_LOCAL.BMU_substrate_Other_Failure:=FALSE;
+BMU_DATA_LOCAL.CMU_Communication_failure:=FALSE;
+BMU_DATA_LOCAL.CMU_Power_failure:=FALSE;
+BMU_DATA_LOCAL.CMU_Ground_fault:=FALSE;
+BMU_DATA_LOCAL.CMU_Circuite_Failure:=FALSE;
+BMU_DATA_LOCAL.CMU_Other_Failure:=FALSE;
+BMU_DATA_LOCAL.Current_sensor_Communication_failure:=FALSE;
+BMU_DATA_LOCAL.Current_sensor_Power_failure:=FALSE;
+BMU_DATA_LOCAL.Current_sensor_Circuite_Failure:=FALSE;
+BMU_DATA_LOCAL.Ground_control_relay_Ground_fault:=FALSE;
+BMU_DATA_LOCAL.Ground_control_relay_Short_circuit:=FALSE;
+BMU_DATA_LOCAL.Ground_control_relay_Welding:=FALSE;
+BMU_DATA_LOCAL.Main_contactor_P_Ground_fault:=FALSE;
+BMU_DATA_LOCAL.Main_contactor_P_Welding:=FALSE;
+BMU_DATA_LOCAL.Main_contactor_P_Short_circuit:=FALSE;
+BMU_DATA_LOCAL.Main_contactor_N_Ground_fault:=FALSE;
+BMU_DATA_LOCAL.Main_contactor_N_Short_circuit:=FALSE;
+BMU_DATA_LOCAL.Main_contactor_N_Welding:=FALSE;
+
+BMU_DATA_LOCAL.Non_volatile_memory_Other_Failure:=FALSE;
+BMU_DATA_LOCAL.Other_components_Power_failure:=FALSE;
+BMU_DATA_LOCAL.Other_components_Ground_fault:=FALSE;
+BMU_DATA_LOCAL.Other_components_Circuite_Failure:=FALSE;
+
+BMU_DATA_LOCAL.Pre_charge_contactor_Ground_fault:=FALSE;
+BMU_DATA_LOCAL.Pre_charge_contactor_Short_circuit:=FALSE;
+BMU_DATA_LOCAL.Main_circuit_Open:=FALSE;
+BMU_DATA_LOCAL.Main_circuit_Other_Failure:=FALSE;
+// Calling Method
+MT_BMU_ABNORMALITY_DETAIL(nInByte:=BMU_DATA_INPUT.BMU_Abnormality_Detail,nibble_code=>ABNORMAL_FLAG);
+CASE ABNORMAL_FLAG OF
+
+		130:    BMU_DATA_LOCAL.BMU_substrate_Power_Failure:=TRUE;
+		143:    BMU_DATA_LOCAL.BMU_substrate_Other_Failure:=TRUE;
+		
+		17:     BMU_DATA_LOCAL.CMU_Communication_failure:=TRUE;
+		18:     BMU_DATA_LOCAL.CMU_Power_failure:=TRUE;
+		19:     BMU_DATA_LOCAL.CMU_Ground_fault:=TRUE;
+		23:     BMU_DATA_LOCAL.CMU_Circuite_Failure:=TRUE;
+		31:     BMU_DATA_LOCAL.CMU_Other_Failure:=TRUE;
+		
+		33:     BMU_DATA_LOCAL.Current_sensor_Communication_failure:=TRUE;
+		34:     BMU_DATA_LOCAL.Current_sensor_Power_failure:=TRUE;
+		39:     BMU_DATA_LOCAL.Current_sensor_Circuite_Failure:=TRUE;
+		
+		67:     BMU_DATA_LOCAL.Ground_control_relay_Ground_fault:=TRUE;
+		68:     BMU_DATA_LOCAL.Ground_control_relay_Short_circuit:=TRUE;
+		69:     BMU_DATA_LOCAL.Ground_control_relay_Welding:=TRUE;
+		
+		83:     BMU_DATA_LOCAL.Main_contactor_P_Ground_fault:=TRUE;
+		85:     BMU_DATA_LOCAL.Main_contactor_P_Welding:=TRUE;
+		84:     BMU_DATA_LOCAL.Main_contactor_P_Short_circuit:=TRUE;
+		
+		99:     BMU_DATA_LOCAL.Main_contactor_N_Ground_fault:=TRUE;
+		100:     BMU_DATA_LOCAL.Main_contactor_N_Short_circuit:=TRUE;
+		101:    BMU_DATA_LOCAL.Main_contactor_N_Welding:=TRUE;
+		
+		159:    BMU_DATA_LOCAL.Non_volatile_memory_Other_Failure:=TRUE;
+		242:    BMU_DATA_LOCAL.Other_components_Power_failure:=TRUE;
+		243:    BMU_DATA_LOCAL.Other_components_Ground_fault:=TRUE;
+		247:    BMU_DATA_LOCAL.Other_components_Circuite_Failure:=TRUE;
+			   
+		115:   BMU_DATA_LOCAL.Pre_charge_contactor_Ground_fault:=TRUE;
+		116:   BMU_DATA_LOCAL.Pre_charge_contactor_Short_circuit:=TRUE;
+		
+		54:    BMU_DATA_LOCAL.Main_circuit_Open:=TRUE;
+		63:    BMU_DATA_LOCAL.Main_circuit_Other_Failure:=TRUE;
+	ELSE 
+		BMU_DATA_LOCAL.BMU_substrate_Power_Failure			:=FALSE;
+		BMU_DATA_LOCAL.BMU_substrate_Other_Failure			:=FALSE;
+		BMU_DATA_LOCAL.CMU_Communication_failure			:=FALSE;
+		BMU_DATA_LOCAL.CMU_Power_failure					:=FALSE;
+		BMU_DATA_LOCAL.CMU_Ground_fault						:=FALSE;
+		BMU_DATA_LOCAL.CMU_Circuite_Failure					:=FALSE;
+		BMU_DATA_LOCAL.CMU_Other_Failure					:=FALSE;
+		BMU_DATA_LOCAL.Current_sensor_Communication_failure	:=FALSE;
+		BMU_DATA_LOCAL.Current_sensor_Power_failure			:=FALSE;
+		BMU_DATA_LOCAL.Current_sensor_Circuite_Failure		:=FALSE;
+		BMU_DATA_LOCAL.Ground_control_relay_Ground_fault	:=FALSE;
+		BMU_DATA_LOCAL.Ground_control_relay_Short_circuit	:=FALSE;
+		BMU_DATA_LOCAL.Ground_control_relay_Welding			:=FALSE;
+		BMU_DATA_LOCAL.Main_contactor_P_Ground_fault		:=FALSE;
+		BMU_DATA_LOCAL.Main_contactor_P_Welding				:=FALSE;
+		BMU_DATA_LOCAL.Main_contactor_P_Short_circuit		:=FALSE;
+		BMU_DATA_LOCAL.Main_contactor_N_Ground_fault		:=FALSE;
+		BMU_DATA_LOCAL.Main_contactor_N_Short_circuit		:=FALSE;
+		BMU_DATA_LOCAL.Main_contactor_N_Welding				:=FALSE;
+		BMU_DATA_LOCAL.Non_volatile_memory_Other_Failure	:=FALSE;
+		BMU_DATA_LOCAL.Other_components_Power_failure		:=FALSE;
+		BMU_DATA_LOCAL.Other_components_Ground_fault		:=FALSE;
+		BMU_DATA_LOCAL.Other_components_Circuite_Failure	:=FALSE;
+		BMU_DATA_LOCAL.Pre_charge_contactor_Ground_fault	:=FALSE;
+		BMU_DATA_LOCAL.Pre_charge_contactor_Short_circuit	:=FALSE;
+		BMU_DATA_LOCAL.Main_circuit_Open					:=FALSE;
+		BMU_DATA_LOCAL.Main_circuit_Other_Failure			:=FALSE;
+END_CASE
+
+// Unit SOC
+// Code updated to solve garbage value
+IF BMU_DATA_INPUT.Unit_SOC_Percentage >= 255 THEN
+	BMU_DATA_LOCAL.Unit_SOC_Percentage := 0.0;
+ELSE
+	BMU_DATA_LOCAL.Unit_SOC_Percentage										:= UINT_TO_REAL(USINT_TO_UINT(BMU_DATA_INPUT.Unit_SOC_Percentage));
+END_IF
+
+
+// CMU_Failure_Status_Module_1to56
+BMU_DATA_LOCAL.CMU_Failure_Flag[1]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.0;
+BMU_DATA_LOCAL.CMU_Failure_Flag[2]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.1;
+BMU_DATA_LOCAL.CMU_Failure_Flag[3]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.2;
+BMU_DATA_LOCAL.CMU_Failure_Flag[4]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.3;
+BMU_DATA_LOCAL.CMU_Failure_Flag[5]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.4;
+BMU_DATA_LOCAL.CMU_Failure_Flag[6]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.5;
+BMU_DATA_LOCAL.CMU_Failure_Flag[7]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.6;
+BMU_DATA_LOCAL.CMU_Failure_Flag[8]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.7;
+BMU_DATA_LOCAL.CMU_Failure_Flag[9]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.8;
+BMU_DATA_LOCAL.CMU_Failure_Flag[10]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.9;
+BMU_DATA_LOCAL.CMU_Failure_Flag[11]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.10;
+BMU_DATA_LOCAL.CMU_Failure_Flag[12]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.11;
+BMU_DATA_LOCAL.CMU_Failure_Flag[13]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.12;
+BMU_DATA_LOCAL.CMU_Failure_Flag[14]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.13;
+BMU_DATA_LOCAL.CMU_Failure_Flag[15]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.14;
+BMU_DATA_LOCAL.CMU_Failure_Flag[16]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.15;
+BMU_DATA_LOCAL.CMU_Failure_Flag[17]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.16;
+BMU_DATA_LOCAL.CMU_Failure_Flag[18]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.17;
+BMU_DATA_LOCAL.CMU_Failure_Flag[19]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.18;
+BMU_DATA_LOCAL.CMU_Failure_Flag[20]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.19;
+BMU_DATA_LOCAL.CMU_Failure_Flag[21]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.20;
+BMU_DATA_LOCAL.CMU_Failure_Flag[22]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to22.21;
+BMU_DATA_LOCAL.CMU_Failure_Flag[23]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_23to28.0;
+BMU_DATA_LOCAL.CMU_Failure_Flag[24]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_23to28.1;
+BMU_DATA_LOCAL.CMU_Failure_Flag[25]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_23to28.2;
+BMU_DATA_LOCAL.CMU_Failure_Flag[26]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_23to28.3;
+BMU_DATA_LOCAL.CMU_Failure_Flag[27]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_23to28.4;
+BMU_DATA_LOCAL.CMU_Failure_Flag[28]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_23to28.5;
+(* enable this code when no of modules per bmu is more than 28
+BMU_DATA_LOCAL.CMU_Failure_Flag[29]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.0;
+BMU_DATA_LOCAL.CMU_Failure_Flag[30]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.1;
+BMU_DATA_LOCAL.CMU_Failure_Flag[31]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.2;
+BMU_DATA_LOCAL.CMU_Failure_Flag[32]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.3;
+BMU_DATA_LOCAL.CMU_Failure_Flag[33]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.4;
+BMU_DATA_LOCAL.CMU_Failure_Flag[34]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.5;
+BMU_DATA_LOCAL.CMU_Failure_Flag[35]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.6;
+BMU_DATA_LOCAL.CMU_Failure_Flag[36]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.7;
+BMU_DATA_LOCAL.CMU_Failure_Flag[37]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.8;
+BMU_DATA_LOCAL.CMU_Failure_Flag[38]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.9;
+BMU_DATA_LOCAL.CMU_Failure_Flag[39]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.10;
+BMU_DATA_LOCAL.CMU_Failure_Flag[40]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.11;
+BMU_DATA_LOCAL.CMU_Failure_Flag[41]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.12;
+BMU_DATA_LOCAL.CMU_Failure_Flag[42]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.13;
+BMU_DATA_LOCAL.CMU_Failure_Flag[43]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.14;
+BMU_DATA_LOCAL.CMU_Failure_Flag[44]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.15;
+BMU_DATA_LOCAL.CMU_Failure_Flag[45]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.16;
+BMU_DATA_LOCAL.CMU_Failure_Flag[46]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.17;
+BMU_DATA_LOCAL.CMU_Failure_Flag[47]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.18;
+BMU_DATA_LOCAL.CMU_Failure_Flag[48]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.19;
+BMU_DATA_LOCAL.CMU_Failure_Flag[49]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.20;
+BMU_DATA_LOCAL.CMU_Failure_Flag[50]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_29to50.21;
+BMU_DATA_LOCAL.CMU_Failure_Flag[51]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_51to56.0;
+BMU_DATA_LOCAL.CMU_Failure_Flag[52]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_51to56.1;
+BMU_DATA_LOCAL.CMU_Failure_Flag[53]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_51to56.2;
+BMU_DATA_LOCAL.CMU_Failure_Flag[54]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_51to56.3;
+BMU_DATA_LOCAL.CMU_Failure_Flag[55]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_51to56.4;
+BMU_DATA_LOCAL.CMU_Failure_Flag[56]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_51to56.5;
+*)
+// Cell Failure Flag
+FOR MODULE_I := 1 TO MAX_MODULES_PER_BMU DO
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,1]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].0; // CELL 1
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,2]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].1; // CELL 2
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,3]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].2; // CELL 3
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,4]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].3; // CELL 4
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,5]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].4; // CELL 5
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,6]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].5; // CELL 6
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,7]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].6; // CELL 7
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,8]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].7; // CELL 8
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,9]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].8; // CELL 9
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,10]                     := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].9; // CELL 10
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,11]                     := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].10; // CELL 11
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,12]                     := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].11; // CELL 12
+	// Cell Balance Status
+	BMU_DATA_LOCAL.Cell_Balance_Status[MODULE_I]					   := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].15;	
+	// Data Aquisition Location
+	BMU_DATA_LOCAL.Data_Aquisition_Location 						   := BMU_DATA_INPUT.Data_Aquisition_Location;
+	// CELL VOLTAGES DATA IN PARTICULAR MODULE //
+	(*IF DATA AQUISITION LOCATION MATCHES WITH MODULE NUMBER WRITE CELL VOLATES TO PARTICULAR MODULE
+		OTHER MODULES GETS 0 VOLTAGE *)
+	FOR CELL_J := 1 TO 12 DO
+		IF BMU_DATA_LOCAL.Data_Aquisition_Location = MODULE_I  AND BMU_DATA_LOCAL.Data_Aquisition_Location <= MAX_MODULES_PER_BMU THEN
+			// Code updated to solve garbage value
+			IF BMU_DATA_INPUT.Cell_Voltage[CELL_J] >= 65535 THEN
+				BMU_DATA_LOCAL.Cell_Voltage[MODULE_I,CELL_J] := 0.0;
+			ELSE
+				BMU_DATA_LOCAL.Cell_Voltage[MODULE_I,CELL_J]						   := UINT_TO_REAL(BMU_DATA_INPUT.Cell_Voltage[CELL_J])/1000.0;
+			END_IF
+			MODULE_J := BMU_DATA_LOCAL.Data_Aquisition_Location;
+			// Commented by suresh.k on 05/07/2024
+				// Commented bcz need all modules cell voltages data
+			(*FOR MODULE_K := 1 TO MAX_MODULES_PER_BMU DO
+				IF MODULE_K <> MODULE_J THEN
+			BMU_DATA_LOCAL.Cell_Voltage[MODULE_K,CELL_J]			   := 0.0;
+				END_IF
+			END_FOR*)
+			
+		END_IF
+	END_FOR
+	// END--CELL VOLTAGES DATA IN PARTICULAR MODULE //
+	
+	// CELL TEMPERATUE DATA IN PARTICULAR MODULE //
+	(*IF DATA AQUISITION LOCATION MATCHES WITH MODULE NUMBER THEN WRITE CELL TEMPERATURE TO PARTICULAR MODULE
+		OTHER MODULES GETS 0 TEMPERATURE*)
+	FOR CELL_K := 1 TO 6 DO
+		IF BMU_DATA_LOCAL.Data_Aquisition_Location = MODULE_I  AND BMU_DATA_LOCAL.Data_Aquisition_Location <= MAX_MODULES_PER_BMU THEN
+			// Code updated to solve garbage value
+			IF BMU_DATA_INPUT.Cell_Temperature[CELL_K] >= 127 THEN
+				BMU_DATA_LOCAL.Cell_Temperature[MODULE_I,CELL_K] := 0.0;
+			ELSE
+				BMU_DATA_LOCAL.Cell_Temperature[MODULE_I,CELL_K] := SINT_TO_REAL(BMU_DATA_INPUT.Cell_Temperature[CELL_K]);
+			END_IF
+			MODULE_L := BMU_DATA_LOCAL.Data_Aquisition_Location;
+			// Commented by suresh.k on 05/07/2024
+				// Commented bcz need all modules cell temperaturs data
+			(*FOR MODULE_M := 1 TO MAX_MODULES_PER_BMU DO
+				IF MODULE_M <> MODULE_L THEN
+				BMU_DATA_LOCAL.Cell_Temperature[MODULE_M,CELL_K]			   := 0.0;
+				END_IF
+			END_FOR*)
+			
+		END_IF
+	END_FOR
+	
+	FOR CELL_N := 1 TO 13 DO
+		IF BMU_DATA_LOCAL.Data_Aquisition_Location = MODULE_I  AND BMU_DATA_LOCAL.Data_Aquisition_Location <= MAX_MODULES_PER_BMU THEN
+			IF BMU_DATA_INPUT.Cell_Temperature_1[CELL_N] >= 127 THEN
+				BMU_DATA_LOCAL.Cell_Temperature_1[MODULE_I,CELL_N] := 0.0;
+			ELSE
+				BMU_DATA_LOCAL.Cell_Temperature_1[MODULE_I,CELL_N] := SINT_TO_REAL(BMU_DATA_INPUT.Cell_Temperature_1[CELL_N]);
+			END_IF
+			MODULE_N := BMU_DATA_LOCAL.Data_Aquisition_Location;
+			// Commented by suresh.k on 05/07/2024
+				// Commented bcz need all modules cell temperaturs data
+			(*FOR MODULE_O := 1 TO MAX_MODULES_PER_BMU DO
+				IF MODULE_O <> MODULE_N THEN
+				BMU_DATA_LOCAL.Cell_Temperature_1[MODULE_O,CELL_N]			   := 0.0;
+				END_IF
+			END_FOR*)
+			
+		END_IF
+	END_FOR
+	// END--CELL TEMPERATURE DATA IN PARTICULAR MODULE //
+END_FOR
+
+// BMU abnormality detail 2
+	BMU_DATA_LOCAL.Current_sensor_abnormality_sensor_body			:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_2.7;
+	BMU_DATA_LOCAL.Current_sensor_abnormality_power_supply			:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_2.6;
+	BMU_DATA_LOCAL.Current_sensor_abnormality_signal_line			:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_2.5;
+	BMU_DATA_LOCAL.CMU_UART_communication_abnormality				:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_2.4;
+	BMU_DATA_LOCAL.CMU_abnormality									:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_2.3;
+	BMU_DATA_LOCAL.CMU_power_supply_abnormality						:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_2.2;
+	BMU_DATA_LOCAL.CMU_power_supply_shutdown_abnormality			:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_2.1;
+	BMU_DATA_LOCAL.CMU_CAN_communication_abnormality				:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_2.0;
+	
+	BMU_DATA_LOCAL.Main_contactor_P_drive_circuit_short_circuit		:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_3.7;
+	BMU_DATA_LOCAL.Main_contactor_P_drive_circuit_ground_fault		:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_3.6;
+	BMU_DATA_LOCAL.GND_control_relay_welding						:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_3.5;
+	BMU_DATA_LOCAL.GND_control_relay_drive_circuit_short_circuit	:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_3.4;
+	BMU_DATA_LOCAL.GND_control_relay_drive_circuit_ground_fault		:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_3.3;
+	BMU_DATA_LOCAL.SDC_failure_or_Fusing_or_Cable_error_between_modules_open_or_Contacto_open_failure	:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_3.2;
+	BMU_DATA_LOCAL.Reserved_bit_07									:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_3.1;
+	BMU_DATA_LOCAL.SDC_open											:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_3.0;
+	
+	BMU_DATA_LOCAL.Parallel_connection_configuration_abnormality	:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_4.7;
+	BMU_DATA_LOCAL.AD_reference_voltage_abnormality					:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_4.6;
+	BMU_DATA_LOCAL.Pre_charge_contactor_drive_circuit_short_circuit := BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_4.5;
+	BMU_DATA_LOCAL.Pre_charge_contactor_drive_circuit_ground_fault	:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_4.4;
+	BMU_DATA_LOCAL.Main_contactor_N_welding_1						:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_4.3;
+	BMU_DATA_LOCAL.Main_contactor_N_drive_circuit_short_circuit	 	:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_4.2;
+	BMU_DATA_LOCAL.Main_contactor_N_drive_circuit_ground_fault		:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_4.1;
+	BMU_DATA_LOCAL.Main_contactor_P_welding_1						:= BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_4.0;
+	
+	BMU_DATA_LOCAL.Reserved_8										:= FALSE;
+	BMU_DATA_LOCAL.Current_leak_sensor_pre_check_circuit_abnormality := BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_5.3;
+	BMU_DATA_LOCAL.Cable_error_between_modules_ground_fault_or_current_leak_detection := BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_5.2;
+	BMU_DATA_LOCAL.Current_leak_sensor_power_supply_abnormality	 := BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_5.1;
+	BMU_DATA_LOCAL.Backup_abnormality							 := BMU_DATA_INPUT.BMU_Abnormality_Detail_2_BYTE_5.0;
+	BMU_DATA_LOCAL.Reserved_9									 := FALSE;
+	// CMU ID
+	BMU_DATA_LOCAL.CMU_ID							 			 := BMU_DATA_INPUT.CMU_ID;
+	// CMU_Serial_No
+	BMU_DATA_LOCAL.CMU_Serial_No							 	 := BMU_DATA_INPUT.CMU_Serial_No;
+	// CMU_Lot_No
+	BMU_DATA_LOCAL.CMU_Lot_No								 	 := BMU_DATA_INPUT.CMU_Lot_No;]]></ST>
+    </Implementation>
+    <Method Name="MT_BMU_ABNORMALITY_DETAIL" Id="{3ac37edd-7275-4d41-bbca-f187eb04bcd6}">
+      <Declaration><![CDATA[METHOD MT_BMU_ABNORMALITY_DETAIL:USINT
+VAR_INPUT
+	 nInByte  :  BYTE; (*2#01000101*)
+
+END_VAR
+VAR
+		LEFT:BYTE;
+	RIGHT:BYTE;
+END_VAR
+VAR_OUTPUT
+	nibble_code  : USINT;
+END_VAR]]></Declaration>
+      <Implementation>
+        <ST><![CDATA[RIGHT.0:=nInByte.0;
+RIGHT.1:=nInByte.1;
+RIGHT.2:=nInByte.2;
+RIGHT.3:=nInByte.3;
+RIGHT.4:=0;
+RIGHT.5:=0;
+RIGHT.6:=0;
+RIGHT.7:=0;
+
+LEFT.4:=nInByte.4;
+LEFT.5:=nInByte.5;
+LEFT.6:=nInByte.6;
+LEFT.7:=nInByte.7;
+LEFT.0:=0;
+LEFT.1:=0;
+LEFT.2:=0;
+LEFT.3:=0;
+
+nibble_code:=left + right;
+]]></ST>
+      </Implementation>
+    </Method>
+  </POU>
+</TcPlcObject>

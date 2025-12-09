@@ -1,0 +1,167 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_008_RACK_COUNT" Id="{73d22bbd-af03-43d1-af68-597f7637f8cb}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_008_RACK_COUNT
+VAR_INPUT
+
+END_VAR
+VAR_OUTPUT
+	Total_Rack_Count				: UINT;  // Total Number of Racks in System
+	Online_Rack_Count				: UINT;  // Total Number of Racks healthy and connected to system
+	Alarm_Rack_Count				: UINT;  // Total Number of alarm Racks in System
+	Warning_Rack_Count				: UINT;  // Total Number of warning Racks in System
+	Alert_Rack_Count				: UINT;  // Total Number of alert Racks in System
+	Fault_Rack_Count				: UINT;  // Total Number of Faulty Racks in System 
+	Normal_Rack_Count				: UINT;  // Total Number of Normal racks in System
+	Cell_Balance_Rack_Count			: UINT;  // Total Number of Racks in Cell Balancing is active 
+END_VAR
+VAR
+	BMU_J							: ARRAY[1..10] OF UINT;
+	MODULE_J						: ARRAY[1..10] OF UINT;	
+	Online_Rack_Count_Flag			: UINT;
+	Alarm_Rack_Count_Flag			: UINT;
+	Warning_Rack_Count_Flag			: UINT;
+	Fault_Rack_Count_Flag			: UINT;
+	Alert_Rack_Count_Flag           : UINT;
+	Normal_Rack_Count_Flag			: UINT;
+	Cell_Balance_Rack_Count_Flag	: UINT;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+// TOTAL RACK COUNT ///
+
+Total_Rack_Count := NUMBER_OF_BMU;
+
+///////////////////////
+
+// ONLINE RACK COUNT //
+Online_Rack_Count_Flag := 0;
+
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[1] := 1 TO NUMBER_OF_BMU DO
+		IF BMU_READ_DATA_LOCAL_GVL[BMU_J[1]].Main_contactor_closed_status_normal_operation = TRUE  AND 
+			BMU_READ_DATA_LOCAL_GVL[BMU_J[1]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[1]] = FALSE THEN
+			Online_Rack_Count_Flag := Online_Rack_Count_Flag + 1;
+		END_IF
+	END_FOR
+END_IF
+Online_Rack_Count := Online_Rack_Count_Flag;
+////////////////////////
+
+// Alarm RACK COUNT //
+Alarm_Rack_Count_Flag := 0;
+
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[2] := 1 TO NUMBER_OF_BMU DO
+		IF (BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].Final_charge = TRUE OR
+			BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].Nearly_final_charge = TRUE OR
+			BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].Final_discharge = TRUE)AND BMU_COMMUNICATION_ERROR[BMU_J[2]] = FALSE THEN
+			Alarm_Rack_Count_Flag := Alarm_Rack_Count_Flag + 1;
+		END_IF
+	END_FOR
+END_IF
+Alarm_Rack_Count := Alarm_Rack_Count_Flag;
+////////////////////////
+
+// Warning RACK COUNT //
+Warning_Rack_Count_Flag := 0;
+
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[3] := 1 TO NUMBER_OF_BMU DO
+		IF (BMU_READ_DATA_LOCAL_GVL[BMU_J[3]].Overcurrent OR	
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[3]].High_temperature_protection= TRUE	OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[3]].Overdischarge_warning = TRUE)AND BMU_COMMUNICATION_ERROR[BMU_J[3]] = FALSE  THEN	
+			Warning_Rack_Count_Flag := Warning_Rack_Count_Flag + 1;
+		END_IF
+	END_FOR
+END_IF
+Warning_Rack_Count := Warning_Rack_Count_Flag;
+////////////////////////
+
+// Alert RACK COUNT //
+Alert_Rack_Count_Flag := 0;
+
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[4] := 1 TO NUMBER_OF_BMU DO
+		IF (BMU_READ_DATA_LOCAL_GVL[BMU_J[4]].Overcharge_alert = TRUE OR
+			BMU_READ_DATA_LOCAL_GVL[BMU_J[4]].Overdischarge_alert = TRUE	OR
+			BMU_READ_DATA_LOCAL_GVL[BMU_J[4]].Over_temperature_alert = TRUE )AND BMU_COMMUNICATION_ERROR[BMU_J[4]] = FALSE THEN
+			Alert_Rack_Count_Flag := Alert_Rack_Count_Flag + 1;
+		END_IF
+	END_FOR
+END_IF
+Alert_Rack_Count := Alert_Rack_Count_Flag;
+
+//Fault RACK COUNT //
+Fault_Rack_Count_Flag := 0;
+
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[5] := 1 TO NUMBER_OF_BMU DO
+		IF (BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].BMU_abnormality = TRUE OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Pre_charge_circuit_abnormality = TRUE	OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Current_leak_detection = TRUE	OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Overcharge_fault = TRUE OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Overdischarge_fault= TRUE OR
+			BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Leak_detection = TRUE OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Non_volatile_storage_failure = TRUE	OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].CMU_Communication_failure = TRUE	OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].CMU_Ground_fault = TRUE OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].CMU_Circuite_Failure= TRUE OR
+			BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].CMU_Other_Failure = TRUE OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Current_sensor_Communication_failure = TRUE	OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Current_sensor_Power_failure = TRUE	OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Current_sensor_Circuite_Failure = TRUE OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Main_circuit_Open= TRUE OR
+			BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Main_circuit_Other_Failure = TRUE OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Ground_control_relay_Ground_fault = TRUE	OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Ground_control_relay_Short_circuit = TRUE	OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Ground_control_relay_Welding = TRUE OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Main_contactor_P_Ground_fault= TRUE OR
+			BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Main_contactor_P_Short_circuit = TRUE	OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Main_contactor_P_Welding = TRUE	OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Main_contactor_N_Ground_fault = TRUE OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Main_contactor_N_Short_circuit = TRUE OR
+			BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Main_contactor_N_Welding = TRUE OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Pre_charge_contactor_Ground_fault = TRUE	OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Pre_charge_contactor_Short_circuit = TRUE	OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].BMU_substrate_Power_Failure = TRUE OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].BMU_substrate_Other_Failure = TRUE OR
+			BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Non_volatile_memory_Other_Failure = TRUE OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Other_components_Power_failure = TRUE	OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Other_components_Ground_fault = TRUE	OR
+		    BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Other_components_Circuite_Failure = TRUE)AND BMU_COMMUNICATION_ERROR[BMU_J[5]] = FALSE THEN	
+			Fault_Rack_Count_Flag := Fault_Rack_Count_Flag + 1;
+		END_IF
+	END_FOR
+END_IF
+Fault_Rack_Count := Fault_Rack_Count_Flag;
+////////////////////////
+
+// Normal Rack Count ///
+Normal_Rack_Count_Flag := 0;
+
+IF NUMBER_OF_BMU > 0 THEN
+	Normal_Rack_Count_Flag := MIN((Total_Rack_Count - Alarm_Rack_Count), (Total_Rack_Count -  Warning_Rack_Count) ,(Total_Rack_Count -  Fault_Rack_Count));
+END_IF
+Normal_Rack_Count := Normal_Rack_Count_Flag;
+///////////////////////
+
+// Cell balance Rack count //
+Cell_Balance_Rack_Count_Flag := 0;
+
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[6] := 1 TO NUMBER_OF_BMU DO
+		FOR MODULE_J[1] := 1 TO NUMBER_OF_MODULES_PER_BMU DO
+			IF BMU_READ_DATA_LOCAL_GVL[BMU_J[6]].Cell_Balance_Status[MODULE_J[1]] = TRUE AND NOT BMU_COMMUNICATION_ERROR[BMU_J[6]]THEN
+				BMU_READ_DATA_LOCAL_GVL[BMU_J[6]].BMU_Cell_Balance_Status := TRUE;
+			END_IF
+		END_FOR
+		IF BMU_READ_DATA_LOCAL_GVL[BMU_J[6]].BMU_Cell_Balance_Status = TRUE THEN
+			Cell_Balance_Rack_Count_Flag := Cell_Balance_Rack_Count_Flag + 1;
+		END_IF
+	END_FOR
+END_IF
+Cell_Balance_Rack_Count := Cell_Balance_Rack_Count_Flag;]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTB_002_1_MODBUS_Input_Coils" Id="{0f5e9974-29bf-42f4-98ef-0514baaf6e73}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTB_002_1_MODBUS_Input_Coils
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+//Linking Input_Coils_Data to Local_Modbus_data]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="DUT_BSC_DATA_TO_DASHBOARD" Id="{c3630350-bf57-4875-a0e5-b13d15424a69}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE DUT_BSC_DATA_TO_DASHBOARD :
+STRUCT
+	BSC_Heartbeat						: UINT;  // increments by 1 each sec ( Min 1, max 255 )
+	BSC_Mode							: UINT;  // BSC state		( 0: No Operation 1:Ideal, 2:Normal Operation, 3:Fault )	
+	BSC_Contactor_Control				: UINT;  // Contactors state ( 0:No Operation 1:Open, 2:Close)
+	BSC_Charge_State					: UINT;  // ( 0:No Operation, 1:Charging, 2:Discharging )
+	BSC_Total_Rack_Count				: UINT;  // Total Number of Racks in System
+	BSC_Online_Rack_Count				: UINT;  // Total Number of Racks healthy and connected to system
+	BSC_Alarm_Rack_Count				: UINT;  // Total Number of alarm Racks in System
+	BSC_Warning_Rack_Count				: UINT;  // Total Number of warning Racks in System
+	BSC_Alert_Rack_Count				: UINT;  // Total Number of alert Racks in System
+	BSC_Fault_Rack_Count				: UINT;  // Total Number of Faulty Racks in System 
+	BSC_Normal_Rack_Count				: UINT;  // Total Number of Normal racks in System
+	BSC_Cell_Balance_Rack_Count			: UINT;  // Total Number of Racks in Cell Balancing is active 
+	BSC_SOC  							: REAL;  // SOC total of Number of online BMU Ah
+	BSC_Min_SOC							: REAL;  // Min SOC in System Ah(on)
+	BSC_Min_SOC_Rack_ID					: UINT;  // Rack Number which is having Min SOC in System (on)
+	BSC_Max_SOC							: REAL;  // Max SOC in System Ah(on)
+	BSC_Max_SOC_Rack_ID					: UINT;  // Rack Number which is having Max SOC in System (on)
+	BSC_SOH								: REAL;  // SOH total of Number of online BMU Ah(on)
+	BSC_Min_SOH							: REAL;  // Min SOH in System Ah(on)
+	BSC_Min_SOH_Rack_ID					: UINT;  // Rack Number which is having Min SOH in System (on)
+	BSC_Max_SOH							: REAL;  // Max SOH in System Ah(on)
+	BSC_Max_SOH_Rack_ID					: UINT;  // Rack Number which is having Max SOH in System (on)
+	BSC_System_SOC						: REAL;  // System SOC = (SOC/SOH)* 100  (on) 
+	BSC_Voltage							: REAL;  // System Voltage(on)
+	BSC_Charge_Current					: REAL;  // System Charge Current
+	BSC_Discharge_Current				: REAL;  // System Discharge Current
+	BSC_Power_KW						: REAL;  // System Power(on)
+	BSC_Charge_Power_Limit_KW			: REAL;  // System Charge power Limit(on)
+	BSC_Charge_Power_Deration_State 	: UINT;  // System Charge power Deration State(on)
+	BSC_Discharge_Power_Limit_KW			: REAL;  // System Discharge power Limit(on)
+	BSC_Discharge_Power_Deration_State 	: UINT;  // System Discharge Power Deration state(on)
+	BSC_Min_Cell_Voltage				: REAL;  // Minimum Cell Voltage in the System(on)
+	BSC_Min_Cell_Voltage_Rack_No		: UINT;  // Minimum Cell Volage Consisting Rack Number in system(on)
+	BSC_Min_Cell_Voltage_Module_No		: UINT;  // Minimum Cell Volage Consisting Module Number in Rack(on)
+	BSC_Max_Cell_Voltage				: REAL;  // Maximum Cell Voltage in the System(on)
+	BSC_Max_Cell_Voltage_Rack_No		: UINT;  // Maximum Cell Volage Consisting Rack Number in system(on)
+	BSC_Max_Cell_Voltage_Module_No		: UINT;  // Maximum Cell Volage Consisting Module Number in Rack(on)
+	BSC_Avg_Cell_Voltage				: REAL;  // Avg Cell Voltage of the system(on)
+	BSC_Min_Cell_Temperature			: REAL;  // Minimum Cell Temperature in the system(on)
+	BSC_Min_Cell_Temperature_Rack_No	: UINT;  // Minimum Cell Temperature Consisting Rack Number in system(on)
+	BSC_Min_Cell_Temperature_Module_No  : UINT;  // Minimum Cell Temperature Consisting Module Number in Rack(on)
+	BSC_Max_Cell_Temperature			: REAL;  // Maximum Cell Temperature in the System(on)
+	BSC_Max_Cell_Temperature_Rack_No	: UINT;  // Maximum Cell Temperature Consisting Rack Number in system(on)
+	BSC_Max_Cell_Temperature_Module_No  : UINT;  // Maximum Cell Temperature Consisting Module Number in Rack(on)
+	BSC_Avg_Cell_Temperature			: REAL;  // Avg Cell temperature in system(on)
+	Average_SOC							: REAL;  // Avg SOC of all racks(on/off)
+	Average_SOH							: REAL;  // Avg SOH of all racks(on/off)
+	Average_DC_Voltage					: REAL;  // avg DC voltage of all racks(on/off)
+	Min_Cell_Voltage					: REAL;  // Minimum Cell Voltage in the System(on/off)
+	Min_Cell_Voltage_Rack_No			: UINT;  // Minimum Cell Volage Consisting Rack Number in system(on/off)
+	Min_Cell_Voltage_Module_No			: UINT;  // Minimum Cell Volage Consisting Module Number in Rack(on/off)
+	Max_Cell_Voltage					: REAL;  // Maximum Cell Voltage in the System(on/off)
+	Max_Cell_Voltage_Rack_No			: UINT;  // Maximum Cell Volage Consisting Rack Number in system(on/off)
+	Max_Cell_Voltage_Module_No			: UINT;  // Maximum Cell Volage Consisting Module Number in Rack(on/off)
+	Min_Cell_Temperature				: REAL;  // Minimum Cell Temperature in the system(on/off)
+	Min_Cell_Temperature_Rack_No		: UINT;  // Minimum Cell Temperature Consisting Rack Number in system(on/off)
+	Min_Cell_Temperature_Module_No  	: UINT;  // Minimum Cell Temperature Consisting Module Number in Rack(on/off)
+	Max_Cell_Temperature				: REAL;  // Maximum Cell Temperature in the System(on/off)
+	Max_Cell_Temperature_Rack_No		: UINT;  // Maximum Cell Temperature Consisting Rack Number in system(on/off)
+	Max_Cell_Temperature_Module_No  	: UINT;  // Maximum Cell Temperature Consisting Module Number in Rack(on/off)
+	
+	// below are the bmu parameters
+	Main_contactor_closed_status_normal_operation      :ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	SCENARIO_A0 									   :ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // NORMAL
+	SCENARIO_A1										   :ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // WARNING
+	SCENARIO_B  									   :ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // ALERT
+	SCENARIO_C										   :ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // FAULT
+	
+	
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

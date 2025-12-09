@@ -1,0 +1,138 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_008_CELL_TEMPERATURE_CALCULATION" Id="{5ffc627f-7609-49bc-9179-cc96a579d774}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_008_CELL_TEMPERATURE_CALCULATION
+VAR_INPUT
+
+END_VAR
+VAR_OUTPUT
+	BSC_Min_Cell_Temperature			: REAL;  // Minimum Cell Temperature in the system
+	BSC_Min_cell_Temperature_Rack_No	: UINT;  // Minimum Cell Temperature Consisting Rack Number in system
+	BSC_Min_cell_Temperature_Module_No  : UINT;  // Minimum Cell Temperature Consisting Module Number in Rack
+	BSC_Max_Cell_Temperature			: REAL;  // Maximum Cell Temperature in the System
+	BSC_Max_cell_Temperature_Rack_No	: UINT;  // Maximum Cell Temperature Consisting Rack Number in system
+	BSC_Max_cell_Temperature_Module_No  : UINT;  // Maximum Cell Temperature Consisting Module Number in Rack
+	BSC_Avg_Cell_Temperature			: REAL;  // Avg Cell temperature in system
+	
+	Min_Cell_Temperature				: REAL;  // Minimum Cell Temperature in the system(on/off)
+	Min_cell_Temperature_Rack_No		: UINT;  // Minimum Cell Temperature Consisting Rack Number in system(on/off)
+	Min_cell_Temperature_Module_No  	: UINT;  // Minimum Cell Temperature Consisting Module Number in Rack(on/off)
+	Max_Cell_Temperature				: REAL;  // Maximum Cell Temperature in the System(on/off)
+	Max_cell_Temperature_Rack_No		: UINT;  // Maximum Cell Temperature Consisting Rack Number in system(on/off)
+	Max_cell_Temperature_Module_No  	: UINT;
+END_VAR
+VAR
+	BMU_J									:ARRAY[1..MAX_NUMBER_OF_BMU] OF UINT;
+	BSC_Max_Cell_Temperature_FLAG	    	:ARRAY[1..MAX_NUMBER_OF_BMU] OF REAL; 
+	BSC_Max_Cell_Temperature_Module_No_FLAG	:ARRAY[1..MAX_NUMBER_OF_BMU] OF USINT; 
+	BSC_Min_Cell_Temperature_FLAG	    	:ARRAY[1..MAX_NUMBER_OF_BMU] OF REAL; 
+	BSC_Min_Cell_Temperature_Module_No_FLAG	:ARRAY[1..MAX_NUMBER_OF_BMU] OF USINT; 
+	BSC_Max_Cell_Temperature_BMU_No 		:INT;
+	BSC_Min_Cell_Temperature_BMU_No 		:INT;
+	BSC_Cell_Avg_Temperature_FLAG    		:REAL;
+	Max_Cell_Temperature_FLAG	    		:ARRAY[1..MAX_NUMBER_OF_BMU] OF REAL; 
+	Max_Cell_Temperature_Module_No_FLAG		:ARRAY[1..MAX_NUMBER_OF_BMU] OF USINT; 
+	Min_Cell_Temperature_FLAG	    		:ARRAY[1..MAX_NUMBER_OF_BMU] OF REAL; 
+	Min_Cell_Temperature_Module_No_FLAG		:ARRAY[1..MAX_NUMBER_OF_BMU] OF USINT; 
+	Max_Cell_Temperature_BMU_No 			:INT;
+	Min_Cell_Temperature_BMU_No 			:INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// BSC Max Cell Temperature, BSC Max Cell Temperature Rack Number, BSC Max Cell Temperature Module Number in online Racks Calculation
+IF NUMBER_OF_BMU > 0 THEN
+	BSC_Max_Cell_Temperature_BMU_No:=0;
+	FOR BMU_J[1] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[1]].Main_contactor_closed_status_normal_operation = TRUE AND
+		BMU_READ_DATA_LOCAL_GVL[BMU_J[1]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[1]] = FALSE) THEN
+			BSC_Max_Cell_Temperature_FLAG[BMU_J[1]]   		  := BMU_READ_DATA_LOCAL_GVL[BMU_J[1]].Max_Cell_Temperature;
+			BSC_Max_Cell_Temperature_Module_No_FLAG[BMU_J[1]] := BMU_READ_DATA_LOCAL_GVL[BMU_J[1]].Max_Cell_Temperature_Module_No;
+		END_IF
+	END_FOR
+	FC_MAX_OR_MIN_IN_ARRAY(
+				MyArray:=BSC_Max_Cell_Temperature_FLAG,
+				MIN_OR_MAX:=1,
+				VALUE=>BSC_Max_Cell_Temperature,
+				VALUE_INDEX=>BSC_Max_Cell_Temperature_BMU_No);
+				
+	BSC_Max_Cell_Temperature_Module_No   := BSC_Max_Cell_Temperature_Module_No_FLAG[BSC_Max_Cell_Temperature_BMU_No];
+	BSC_Max_cell_Temperature_Rack_No     := INT_TO_UINT(BSC_Max_Cell_Temperature_BMU_No);
+END_IF
+////////////////////////////////////////////
+
+// BSC Min Cell Temperature, BSC Min Cell Temperature Rack Number, BSC Min Cell Temperature Module Number in online Racks Calculation
+IF NUMBER_OF_BMU > 0 THEN
+		BSC_Min_Cell_Temperature_BMU_No:=0;
+	FOR BMU_J[2] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].Main_contactor_closed_status_normal_operation = TRUE AND
+		BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[2]] = FALSE) THEN
+			BSC_Min_Cell_Temperature_FLAG[BMU_J[2]]   := BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].Min_Cell_Temperature;
+			BSC_Min_Cell_Temperature_Module_No_FLAG[BMU_J[2]] := BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].Min_Cell_Temperature_Module_No;
+		END_IF
+	END_FOR
+	FC_MAX_OR_MIN_IN_ARRAY(
+				MyArray:=BSC_Min_Cell_Temperature_FLAG,
+				MIN_OR_MAX:=0,
+				VALUE=>BSC_Min_Cell_Temperature,
+				VALUE_INDEX=>BSC_Min_Cell_Temperature_BMU_No);
+				
+	BSC_Min_Cell_Temperature_Module_No:= BSC_Min_Cell_Temperature_Module_No_FLAG[BSC_Min_Cell_Temperature_BMU_No];
+	BSC_Min_cell_Temperature_Rack_No  := INT_TO_UINT(BSC_Min_Cell_Temperature_BMU_No);
+END_IF
+///////////////////////////////////////////////////
+
+// BSC Cell average Temperature Calculation
+BSC_Cell_Avg_Temperature_FLAG :=0;
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[3] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[3]].Main_contactor_closed_status_normal_operation = TRUE AND
+			BMU_READ_DATA_LOCAL_GVL[BMU_J[3]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[3]] = FALSE) THEN
+			BSC_Cell_Avg_Temperature_FLAG:= BSC_Cell_Avg_Temperature_FLAG + BMU_READ_DATA_LOCAL_GVL[BMU_J[3]].Avg_Cell_Temperature;
+		END_IF
+	END_FOR
+END_IF
+BSC_Avg_Cell_Temperature := BSC_Cell_Avg_Temperature_FLAG/UINT_TO_REAL(BSC_READ_DATA_LOCAL_GVL.BSC_Online_Rack_Count);
+////////////////////////////////////////////////
+
+// Max Cell Temperature, Max Cell Temperature Rack Number, Max Cell Temperature Module Number in all Racks Calculation
+IF NUMBER_OF_BMU > 0 THEN
+	Max_Cell_Temperature_BMU_No:=0;
+	FOR BMU_J[4] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[4]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[4]] = FALSE) THEN
+			Max_Cell_Temperature_FLAG[BMU_J[4]]   		  := BMU_READ_DATA_LOCAL_GVL[BMU_J[4]].Max_Cell_Temperature;
+			Max_Cell_Temperature_Module_No_FLAG[BMU_J[4]] := BMU_READ_DATA_LOCAL_GVL[BMU_J[4]].Max_Cell_Temperature_Module_No;
+		END_IF
+	END_FOR
+	FC_MAX_OR_MIN_IN_ARRAY(
+				MyArray:=Max_Cell_Temperature_FLAG,
+				MIN_OR_MAX:=1,
+				VALUE=>Max_Cell_Temperature,
+				VALUE_INDEX=>Max_Cell_Temperature_BMU_No);
+				
+	Max_Cell_Temperature_Module_No   := Max_Cell_Temperature_Module_No_FLAG[Max_Cell_Temperature_BMU_No];
+	Max_cell_Temperature_Rack_No     := INT_TO_UINT(Max_Cell_Temperature_BMU_No);
+END_IF
+////////////////////////////////////////////
+
+// Min Cell Temperature, Min Cell Temperature Rack Number, Min Cell Temperature Module Number in all Racks Calculation
+IF NUMBER_OF_BMU > 0 THEN
+		Min_Cell_Temperature_BMU_No:=0;
+	FOR BMU_J[5] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[5]] = FALSE) THEN
+			Min_Cell_Temperature_FLAG[BMU_J[5]]   := BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Min_Cell_Temperature;
+			Min_Cell_Temperature_Module_No_FLAG[BMU_J[5]] := BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Min_Cell_Temperature_Module_No;
+		END_IF
+	END_FOR
+	FC_MAX_OR_MIN_IN_ARRAY(
+				MyArray:=Min_Cell_Temperature_FLAG,
+				MIN_OR_MAX:=0,
+				VALUE=>Min_Cell_Temperature,
+				VALUE_INDEX=>Min_Cell_Temperature_BMU_No);
+				
+	Min_Cell_Temperature_Module_No:= Min_Cell_Temperature_Module_No_FLAG[Min_Cell_Temperature_BMU_No];
+	Min_cell_Temperature_Rack_No  := INT_TO_UINT(Min_Cell_Temperature_BMU_No);
+END_IF
+///////////////////////////////////////////////////]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_CAN_CONFIG" Id="{e4419e40-e24a-4f3f-a552-20e24a16c7b0}">
+    <Declaration><![CDATA[VAR_GLOBAL CONSTANT
+	//NO_OF_CAN_FRAMES_PER_BMU_ID	 		: UINT := 32; // FOR 1-28 MODULES
+	NO_OF_CAN_FRAMES_PER_BMU_ID	 		: UINT := 48; // FOR 1-56 MODULES
+	NO_OF_DATA_BYTES_PER_CAN_FRAME 		: UINT := 8;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

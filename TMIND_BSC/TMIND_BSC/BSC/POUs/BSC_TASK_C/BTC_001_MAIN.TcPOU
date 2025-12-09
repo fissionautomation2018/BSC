@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTC_001_MAIN" Id="{e6d2c59a-f0ed-4f0c-9ad0-6dbe2367c263}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTC_001_MAIN
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[//Main POU in BSC_TASK_C all other POUs of TASK_C called in Main.
+
+BTC_002_BSC_TO_HMI_DATA();
+BTC_003_HMI_TO_BSC_DATA();]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

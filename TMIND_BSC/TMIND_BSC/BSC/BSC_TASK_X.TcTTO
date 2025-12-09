@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <Task Name="BSC_TASK_X" Id="{8302e289-778f-48aa-886c-1c0d42e78c15}">
+    <!--CycleTime in micro seconds.-->
+    <CycleTime>1000000</CycleTime>
+    <Priority>4</Priority>
+    <PouCall>
+      <Name>BTX_001_MAIN</Name>
+    </PouCall>
+    <TaskFBGuid>{765cdc26-7f69-4600-aa25-458fe707f07e}</TaskFBGuid>
+    <Fb_init>{8c6c6daa-4b36-4af3-91ac-288682612642}</Fb_init>
+    <Fb_exit>{14021312-ef1b-4c44-a01f-a2658eab5d02}</Fb_exit>
+    <CycleUpdate>{2b7434c3-0273-4b64-9e77-27e932a54d7d}</CycleUpdate>
+    <PostCycleUpdate>{2122c359-d5e9-4cbf-b021-4aa0e6505e32}</PostCycleUpdate>
+  </Task>
+</TcPlcObject>

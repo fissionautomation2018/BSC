@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_BSC_DATA_TO_DASHBOARD" Id="{6b6c9fc4-4b49-45d1-b1da-c45d1ef9255c}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	BSC_DATA_TO_DASHBOARD_GVL : DUT_BSC_DATA_TO_DASHBOARD;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

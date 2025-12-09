@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_BTA_005_BMU_INITILUIZATION" Id="{dedea6f7-1327-4707-8054-790b3527474b}">
+    <Declaration><![CDATA[VAR_GLOBAL
+	BMU_POWER_ON_Output_DO_Flag			: ARRAY [1..MAX_NUMBER_OF_BMU] OF BOOL;		//Power ON siganl to the BMU's 
+	BMU_POWER_ON_Feedback_DI_Flag		: ARRAY [1..MAX_NUMBER_OF_BMU] OF BOOL;     //Power ON Feed back from the BMU --Digital Input.
+	BMU_POWER_ON_Success_Flag			: ARRAY [1..MAX_NUMBER_OF_BMU] OF BOOL;     
+	BMU_POWER_ON_Fail_Count  			: ARRAY [1..MAX_NUMBER_OF_BMU] OF USINT;     // The array is initialized with 0
+	BMU_POWER_ON_Fail_Major_Fault       : ARRAY [1..MAX_NUMBER_OF_BMU] OF BOOL;      // 0: FALSE, 1: BMU POWER ON Fail major fault.
+	BMU_ID_Assignment_Sucess_Flag  		: ARRAY [1..MAX_NUMBER_OF_BMU] OF BOOL;		// ID_assignment fail flag from each BMU
+	BMU_ID_Assignment_Fail_Flag  		: ARRAY [1..MAX_NUMBER_OF_BMU] OF BOOL;		// ID_assignment fail flag from each BMU
+	Start_BMU_ID_Assignment 	    	: BOOL;
+	BMU_ID_Reassignment                 : ARRAY [1..MAX_NUMBER_OF_BMU] OF BOOL;		// BMU_ID_Reassignment, For BMU for which the ID must be assigned for the next iteration.
+	BMU_ID_assignment_Fail_Major_Fault  : ARRAY [1..8] OF BOOL;					    // The BMU's with ID_Asssignment major fault are isolated
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

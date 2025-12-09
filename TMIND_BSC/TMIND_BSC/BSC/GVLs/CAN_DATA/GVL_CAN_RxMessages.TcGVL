@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_CAN_RxMessages" Id="{8921001f-926d-4015-b330-e34855fe6985}">
+    <Declaration><![CDATA[
+VAR_GLOBAL
+	RxQueue_TxCounter 		AT%I* 			: UINT;
+	RxQueue_RxCounter 		AT%I* 			: UINT;
+	RxQueue_NoOfRxMessages 	AT%I*			: UINT;
+	RxMessages 				AT%I*			: ARRAY[1..16] OF DUT_CAN_RxMessage;
+	BMU_CAN_DATA_GVL						: ARRAY[1..MAX_NUMBER_OF_BMU] OF DUT_CAN_RxMessages;
+	Node_State				AT%I*           : USINT;
+	NODE_STATE_OUTPUT 						: ARRAY [1..MAX_NUMBER_OF_BMU] OF DUT_CAN_NODE_STATE;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

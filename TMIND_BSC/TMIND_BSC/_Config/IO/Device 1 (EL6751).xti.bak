@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<TcSmItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4024.35" ClassName="CDevEL6751Def" SubType="87">
+	<Device Id="1" Disabled="true" DevType="87" AmsPort="28673" AmsNetId="192.168.240.31.3.1" RemoteName="Device 1 (EL6751)">
+		<Name>__FILENAME__</Name>
+		<AddressInfo>
+			<Ecat>
+				<EtherCATDeviceId>0</EtherCATDeviceId>
+			</Ecat>
+		</AddressInfo>
+		<Image Id="1" AddrType="4" ImageType="3">
+			<Name>Image</Name>
+		</Image>
+		<CanOpen>
+			<Fcxxxx>
+				<DevSettings BusyIntEnabled="true" DisableSlots="true" NetId="c0a8f01f0301" EquiCycleTime="100000" CycleDivider="1" NcAccessTime="15000"/>
+				<DevParameter CycleTime="100000" InputShift="60"/>
+				<EquiParameter RelationShiftCycle="0"/>
+			</Fcxxxx>
+			<BusParameter NodeId="127" Baudrate="2" CobIdSync="128" TxPdoWindowSize="30" CycleDivider="1" MaxLoPrioQueue="100" Bt1="28" TimerTick="3" BusActiveDivider="119" TxBusyTime="1000" TimeIntegral="2000" WdTimeoutInCycleTime="50000"/>
+		</CanOpen>
+	</Device>
+</TcSmItem>

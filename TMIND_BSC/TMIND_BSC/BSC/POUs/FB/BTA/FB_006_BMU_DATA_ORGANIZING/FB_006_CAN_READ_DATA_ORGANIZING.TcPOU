@@ -1,0 +1,427 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_006_CAN_READ_DATA_ORGANIZING" Id="{44bd6050-08db-4895-b3e5-d3616149ad7f}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_006_CAN_READ_DATA_ORGANIZING
+VAR_INPUT
+	CAN_READ_DATA_INPUT 		: DUT_CAN_RxMessages;
+END_VAR
+VAR_OUTPUT
+	CAN_ORGANIZED_DATA_OUTPUT 	: DUT_BMU_READ_DATA_INPUT;
+END_VAR
+VAR
+	I: ARRAY[1..10]OF INT;
+	J: ARRAY[1..10]OF INT;
+	K: ARRAY[1..10]OF INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[CAN_ORGANIZED_DATA_OUTPUT.syn_counter											:= CAN_READ_DATA_INPUT.Data_Frame[1,1];
+CAN_ORGANIZED_DATA_OUTPUT.Status 												:= CAN_READ_DATA_INPUT.Data_Frame[1,2];
+CAN_ORGANIZED_DATA_OUTPUT.Final_Charge_or_Discharge_info 						:= CAN_READ_DATA_INPUT.Data_Frame[1,3];
+CAN_ORGANIZED_DATA_OUTPUT.Overcharge_or_Overdischarge_or_Overtemperature		:= CAN_READ_DATA_INPUT.Data_Frame[1,4];
+
+// SOC
+FC_USINT_TO_UINT(BYTE_INPUT_1:= CAN_READ_DATA_INPUT.Data_Frame[1,5],BYTE_INPUT_2:= CAN_READ_DATA_INPUT.Data_Frame[1,6],
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Unit_SOC);
+// SOH
+FC_USINT_TO_UINT(BYTE_INPUT_1:= CAN_READ_DATA_INPUT.Data_Frame[1,7],BYTE_INPUT_2:= CAN_READ_DATA_INPUT.Data_Frame[1,8],
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Unit_SOH);
+// MAX CELL VOLTAGE
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[2,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[2,3],
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Max_Cell_Voltage);
+// MIN CELL VOLTAGE
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[2,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[2,5],
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Min_Cell_Voltage);
+
+CAN_ORGANIZED_DATA_OUTPUT.Max_Cell_Temperature									:= CAN_READ_DATA_INPUT.Data_Frame[2,6];
+CAN_ORGANIZED_DATA_OUTPUT.Avg_Cell_Temperature									:= CAN_READ_DATA_INPUT.Data_Frame[2,7];
+CAN_ORGANIZED_DATA_OUTPUT.Min_Cell_Temperature									:= CAN_READ_DATA_INPUT.Data_Frame[2,8];
+CAN_ORGANIZED_DATA_OUTPUT.Max_Cell_Voltage_Module_No							:= CAN_READ_DATA_INPUT.Data_Frame[3,2];
+CAN_ORGANIZED_DATA_OUTPUT.Min_Cell_Voltage_Module_No 							:= CAN_READ_DATA_INPUT.Data_Frame[3,3];
+CAN_ORGANIZED_DATA_OUTPUT.Max_Cell_Temperature_Module_No						:= CAN_READ_DATA_INPUT.Data_Frame[3,4];
+CAN_ORGANIZED_DATA_OUTPUT.Min_Cell_Temperature_Module_No						:= CAN_READ_DATA_INPUT.Data_Frame[3,5];
+// UNIT CHARGE CURRENT
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[4,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[4,3],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Unit_Charge_Current);
+// UNIT DISCHARGE CURRENT
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[4,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[4,5],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Unit_Discharge_Current);
+// UNIT VOLTAGE
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[4,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[4,7],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Unit_Voltage);
+
+CAN_ORGANIZED_DATA_OUTPUT.BMU_Status_Supplemental_Information				    := CAN_READ_DATA_INPUT.Data_Frame[4,8];
+// MAX CELL TEMPERATURE 2
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[5,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[5,3],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Max_Cell_Temperature_2);
+// AVG CELL TEMPERATURE
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[5,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[5,5],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Average_Cell_Temperature_2);
+// MIN CELL TEMPERATURE
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[5,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[5,7],
+				UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Min_Cell_Temperature_2);
+
+CAN_ORGANIZED_DATA_OUTPUT.BMU_Abnormality_Detail								:= CAN_READ_DATA_INPUT.Data_Frame[5,8];
+CAN_ORGANIZED_DATA_OUTPUT.Unit_SOC_Percentage									:= CAN_READ_DATA_INPUT.Data_Frame[6,8];
+// CMU failure bit Module 1 to 6
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.0						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.1						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.2						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.3						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.4						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.5						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].5;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.6						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].6;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.7						:= CAN_READ_DATA_INPUT.Data_Frame[7,4].7;
+// CMU Failure Bit Module 7 to 14
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.8						:= CAN_READ_DATA_INPUT.Data_Frame[7,3].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.9						:= CAN_READ_DATA_INPUT.Data_Frame[7,3].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.10					:= CAN_READ_DATA_INPUT.Data_Frame[7,3].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.11					:= CAN_READ_DATA_INPUT.Data_Frame[7,3].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.12					:= CAN_READ_DATA_INPUT.Data_Frame[7,3].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.13					:= CAN_READ_DATA_INPUT.Data_Frame[7,3].5;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.14					:= CAN_READ_DATA_INPUT.Data_Frame[7,3].6;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.15					:= CAN_READ_DATA_INPUT.Data_Frame[7,3].7;
+// CMU Failure Bit Module 15 to 22
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.16					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.17					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.18					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.19					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.20					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_1to22.21					:= CAN_READ_DATA_INPUT.Data_Frame[7,2].5;
+// CMU Failure Bit Module 23 to 28
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_23to28.0					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_23to28.1					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_23to28.2					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_23to28.3					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_23to28.4					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_23to28.5					:= CAN_READ_DATA_INPUT.Data_Frame[7,5].5;
+
+// 28th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[7,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[7,7],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[28]);
+// 1th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[8,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[8,3],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[1]);
+// 2th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[8,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[8,5],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[2]);
+// 3th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[8,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[8,7],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[3]);
+// 4th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[9,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[9,3],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[4]);
+// 5th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[9,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[9,5],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[5]);
+// 6th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[9,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[9,7],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[6]);
+// 7th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[10,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[10,3],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[7]);
+// 8th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[10,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[10,5],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[8]);
+// 9th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[10,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[10,7],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[9]);
+// 10th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[11,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[11,3],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[10]);
+// 11th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[11,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[11,5],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[11]);
+// 12th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[11,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[11,7],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[12]);
+// 13th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[12,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[12,3],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[13]);
+// 14th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[12,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[12,5],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[14]);
+// 15th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[12,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[12,7],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[15]);
+// 16th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[13,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[13,3],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[16]);
+// 17th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[13,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[13,5],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[17]);
+// 18th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[13,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[13,7],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[18]);
+// 19th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[14,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[14,3],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[19]);
+// 20th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[14,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[14,5],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[20]);
+// 21th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[14,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[14,7],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[21]);
+// 22th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[15,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[15,3],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[22]);
+// 23th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[15,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[15,5],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[23]);
+// 24th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[15,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[15,7],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[24]);
+// 25th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[16,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[16,3],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[25]);
+// 26th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[16,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[16,5],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[26]);
+// 27th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[16,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[16,7],  
+				 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[27]);
+
+
+CAN_ORGANIZED_DATA_OUTPUT.Parallel_No_Of_Branch 								:= CAN_READ_DATA_INPUT.Data_Frame[8,8];
+
+// Cell Voltages
+// Cell voltage 1
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[17,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[17,3],
+			 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Cell_Voltage[1]);
+// Cell voltage 2
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[17,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[17,5],
+			 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Cell_Voltage[2]);
+// Cell voltage 3
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[17,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[17,7],
+			 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Cell_Voltage[3]);
+// Cell voltage 4
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[18,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[18,3],
+			 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Cell_Voltage[4]);
+// Cell voltage 5
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[18,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[18,5],
+			 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Cell_Voltage[5]);
+// Cell voltage 6
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[18,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[18,7],
+			 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Cell_Voltage[6]);
+// Cell voltage 7
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[19,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[19,3],
+			 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Cell_Voltage[7]);
+// Cell voltage 8
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[19,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[19,5],
+			 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Cell_Voltage[8]);
+// Cell voltage 9
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[19,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[19,7],
+			 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Cell_Voltage[9]);
+// Cell voltage 10
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[20,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[20,3],
+			 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Cell_Voltage[10]);
+// Cell voltage 11
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[20,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[20,5],
+			 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Cell_Voltage[11]);
+// Cell voltage 12
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[20,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[20,7],
+			 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Cell_Voltage[12]);
+
+CAN_ORGANIZED_DATA_OUTPUT.Data_Aquisition_Location                             :=CAN_READ_DATA_INPUT.Data_Frame[17,8];
+// Cell Temperatures 6 points
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[1]                                  	:=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[23,2]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[2]                                   :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[23,3]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[3]                                   :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[23,4]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[4]                                   :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[23,5]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[5]                                   :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[23,6]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature[6]                                   :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[23,7]);
+// Cell Temperatures 13 points
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[1]                                 :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[24,2]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[2]                                 :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[24,3]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[3]                                 :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[24,4]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[4]                                 :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[24,5]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[5]                                 :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[24,6]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[6]                                 :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[24,7]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[7]                                 :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[24,8]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[8]                                 :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[25,2]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[9]                                 :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[25,3]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[10]                                :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[25,4]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[11]                                :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[25,5]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[12]                                :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[25,6]);
+CAN_ORGANIZED_DATA_OUTPUT.Cell_Temperature_1[13]                                :=USINT_TO_SINT(CAN_READ_DATA_INPUT.Data_Frame[25,7]);
+ //enable this code when no of modules per bmu is more than 28
+// CMU failure bit Module 29 to 36
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.0					:= CAN_READ_DATA_INPUT.Data_Frame[33,4].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.1					:= CAN_READ_DATA_INPUT.Data_Frame[33,4].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.2					:= CAN_READ_DATA_INPUT.Data_Frame[33,4].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.3					:= CAN_READ_DATA_INPUT.Data_Frame[33,4].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.4					:= CAN_READ_DATA_INPUT.Data_Frame[33,4].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.5					:= CAN_READ_DATA_INPUT.Data_Frame[33,4].5;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.6					:= CAN_READ_DATA_INPUT.Data_Frame[33,4].6;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.7					:= CAN_READ_DATA_INPUT.Data_Frame[33,4].7;
+// CMU Failure Bit Module 37 to 44
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.8					:= CAN_READ_DATA_INPUT.Data_Frame[33,3].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.9					:= CAN_READ_DATA_INPUT.Data_Frame[33,3].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.10					:= CAN_READ_DATA_INPUT.Data_Frame[33,3].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.11					:= CAN_READ_DATA_INPUT.Data_Frame[33,3].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.12					:= CAN_READ_DATA_INPUT.Data_Frame[33,3].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.13					:= CAN_READ_DATA_INPUT.Data_Frame[33,3].5;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.14					:= CAN_READ_DATA_INPUT.Data_Frame[33,3].6;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.15					:= CAN_READ_DATA_INPUT.Data_Frame[33,3].7;
+// CMU Failure Bit Module 45 to 50
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.16					:= CAN_READ_DATA_INPUT.Data_Frame[33,2].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.17					:= CAN_READ_DATA_INPUT.Data_Frame[33,2].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.18					:= CAN_READ_DATA_INPUT.Data_Frame[33,2].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.19					:= CAN_READ_DATA_INPUT.Data_Frame[33,2].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.20					:= CAN_READ_DATA_INPUT.Data_Frame[33,2].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_29to50.21					:= CAN_READ_DATA_INPUT.Data_Frame[33,2].5;
+// CMU Failure Bit Module 51 to 56
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_51to56.0					:= CAN_READ_DATA_INPUT.Data_Frame[33,5].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_51to56.1					:= CAN_READ_DATA_INPUT.Data_Frame[33,5].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_51to56.2					:= CAN_READ_DATA_INPUT.Data_Frame[33,5].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_51to56.3					:= CAN_READ_DATA_INPUT.Data_Frame[33,5].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_51to56.4					:= CAN_READ_DATA_INPUT.Data_Frame[33,5].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Failure_Status_Module_51to56.5					:= CAN_READ_DATA_INPUT.Data_Frame[33,5].5;
+
+// 56th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[33,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[33,7],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[56]);
+// 29th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[34,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[34,3],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[29]);
+// 30th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[34,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[34,5],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[30]);
+// 31th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[34,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[34,7],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[31]);
+// 32th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[35,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[35,3],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[32]);
+// 33th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[35,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[35,5],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[33]);
+// 34th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[35,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[35,7],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[34]);
+// 35th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[36,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[36,3],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[35]);
+// 36th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[36,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[36,5],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[36]);
+// 37th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[36,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[36,7],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[37]);
+// 38th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[37,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[37,3],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[38]);
+// 39th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[37,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[37,5],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[39]);
+// 40th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[37,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[37,7],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[40]);
+// 41th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[38,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[38,3],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[41]);
+// 42th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[38,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[38,5],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[42]);
+// 43th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[38,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[38,7],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[43]);
+// 44th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[39,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[39,3],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[44]);
+// 45th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[39,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[39,5],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[45]);
+// 46th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[39,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[39,7],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[46]);
+// 47th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[40,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[40,3],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[47]);
+// 48th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[40,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[40,5],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[48]);
+// 49th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[40,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[40,7],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[49]);
+// 50th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[41,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[41,3],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[50]);
+// 51th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[41,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[41,5],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[51]);
+// 52th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[41,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[41,7],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[52]);
+// 53th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[42,2],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[42,3],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[53]);
+// 54th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[42,4],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[42,5],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[54]);
+// 55th module data Cell failure/ balance status
+FC_USINT_TO_UINT(BYTE_INPUT_1:=CAN_READ_DATA_INPUT.Data_Frame[42,6],BYTE_INPUT_2:=CAN_READ_DATA_INPUT.Data_Frame[42,7],  
+		 UINT_OUTPUT=>CAN_ORGANIZED_DATA_OUTPUT.Module_Cell_Failure_or_Balance_Status[55]);
+
+
+CAN_ORGANIZED_DATA_OUTPUT.BMU_Abnormality_Detail_2_BYTE_2                       :=CAN_READ_DATA_INPUT.Data_Frame[44,2];
+CAN_ORGANIZED_DATA_OUTPUT.BMU_Abnormality_Detail_2_BYTE_3                       :=CAN_READ_DATA_INPUT.Data_Frame[44,3];
+CAN_ORGANIZED_DATA_OUTPUT.BMU_Abnormality_Detail_2_BYTE_4                       :=CAN_READ_DATA_INPUT.Data_Frame[44,4];
+CAN_ORGANIZED_DATA_OUTPUT.BMU_Abnormality_Detail_2_BYTE_5                       :=CAN_READ_DATA_INPUT.Data_Frame[44,5];
+
+CAN_ORGANIZED_DATA_OUTPUT.CMU_ID												:=CAN_READ_DATA_INPUT.Data_Frame[45,2];
+
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.0										:=CAN_READ_DATA_INPUT.Data_Frame[45,3].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.1										:=CAN_READ_DATA_INPUT.Data_Frame[45,3].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.2										:=CAN_READ_DATA_INPUT.Data_Frame[45,3].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.3										:=CAN_READ_DATA_INPUT.Data_Frame[45,3].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.4										:=CAN_READ_DATA_INPUT.Data_Frame[45,3].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.5										:=CAN_READ_DATA_INPUT.Data_Frame[45,3].5;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.6										:=CAN_READ_DATA_INPUT.Data_Frame[45,3].6;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.7										:=CAN_READ_DATA_INPUT.Data_Frame[45,3].7;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.8										:=CAN_READ_DATA_INPUT.Data_Frame[45,4].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.9										:=CAN_READ_DATA_INPUT.Data_Frame[45,4].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.10										:=CAN_READ_DATA_INPUT.Data_Frame[45,4].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.11										:=CAN_READ_DATA_INPUT.Data_Frame[45,4].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.12										:=CAN_READ_DATA_INPUT.Data_Frame[45,4].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.13										:=CAN_READ_DATA_INPUT.Data_Frame[45,4].5;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.14										:=CAN_READ_DATA_INPUT.Data_Frame[45,4].6;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.15										:=CAN_READ_DATA_INPUT.Data_Frame[45,4].7;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.16										:=CAN_READ_DATA_INPUT.Data_Frame[45,5].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.17										:=CAN_READ_DATA_INPUT.Data_Frame[45,5].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.18										:=CAN_READ_DATA_INPUT.Data_Frame[45,5].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.19										:=CAN_READ_DATA_INPUT.Data_Frame[45,5].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.20										:=CAN_READ_DATA_INPUT.Data_Frame[45,4].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.21										:=CAN_READ_DATA_INPUT.Data_Frame[45,4].5;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.22										:=CAN_READ_DATA_INPUT.Data_Frame[45,4].6;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Serial_No.23										:=CAN_READ_DATA_INPUT.Data_Frame[45,4].7;
+
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.0										:=CAN_READ_DATA_INPUT.Data_Frame[45,5].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.1										:=CAN_READ_DATA_INPUT.Data_Frame[45,5].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.2										:=CAN_READ_DATA_INPUT.Data_Frame[45,5].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.3										:=CAN_READ_DATA_INPUT.Data_Frame[45,5].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.4										:=CAN_READ_DATA_INPUT.Data_Frame[45,5].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.5										:=CAN_READ_DATA_INPUT.Data_Frame[45,5].5;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.6										:=CAN_READ_DATA_INPUT.Data_Frame[45,5].6;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.7										:=CAN_READ_DATA_INPUT.Data_Frame[45,5].7;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.8										:=CAN_READ_DATA_INPUT.Data_Frame[45,6].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.9										:=CAN_READ_DATA_INPUT.Data_Frame[45,6].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.10										:=CAN_READ_DATA_INPUT.Data_Frame[45,6].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.11										:=CAN_READ_DATA_INPUT.Data_Frame[45,6].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.12										:=CAN_READ_DATA_INPUT.Data_Frame[45,6].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.13										:=CAN_READ_DATA_INPUT.Data_Frame[45,6].5;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.14										:=CAN_READ_DATA_INPUT.Data_Frame[45,6].6;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.15										:=CAN_READ_DATA_INPUT.Data_Frame[45,6].7;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.16										:=CAN_READ_DATA_INPUT.Data_Frame[45,7].0;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.17										:=CAN_READ_DATA_INPUT.Data_Frame[45,7].1;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.18										:=CAN_READ_DATA_INPUT.Data_Frame[45,7].2;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.19										:=CAN_READ_DATA_INPUT.Data_Frame[45,7].3;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.20										:=CAN_READ_DATA_INPUT.Data_Frame[45,7].4;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.21										:=CAN_READ_DATA_INPUT.Data_Frame[45,7].5;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.22										:=CAN_READ_DATA_INPUT.Data_Frame[45,7].6;
+CAN_ORGANIZED_DATA_OUTPUT.CMU_Lot_No.23										:=CAN_READ_DATA_INPUT.Data_Frame[45,7].7;
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

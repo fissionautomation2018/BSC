@@ -1,0 +1,222 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_BMU_DATA_SCALING" Id="{a1b0f170-e4e3-4ac9-a598-25ae19c8b6ad}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_BMU_DATA_SCALING
+VAR_INPUT
+	BMU_DATA_INPUT 		: DUT_BMU_DATA;
+END_VAR
+VAR_OUTPUT
+	BMU_DATA_LOCAL 	: DUT_BMU_DATA_LOCAL;
+END_VAR
+VAR
+	MODULE_I :INT;
+	CELL_J	 :INT;
+	MODULE_J: INT;
+	MODULE_K: INT;
+	CELL_K: INT;
+	MODULE_L: USINT;
+	MODULE_M: INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+BMU_DATA_LOCAL.Main_contactor_closed_status_normal_operation 			:= BMU_DATA_INPUT.Status.0;
+BMU_DATA_LOCAL.Main_contactor_closing_waiting_status 					:= BMU_DATA_INPUT.Status.1;
+BMU_DATA_LOCAL.Current_leak_detection_completed				 			:= BMU_DATA_INPUT.Status.2;
+BMU_DATA_LOCAL.Unit_preparation						 					:= BMU_DATA_INPUT.Status.3;
+BMU_DATA_LOCAL.BMU_abnormality								 			:= BMU_DATA_INPUT.Status.4;
+BMU_DATA_LOCAL.Pre_charge_circuit_abnormality 							:= BMU_DATA_INPUT.Status.5;
+BMU_DATA_LOCAL.Current_leak_detection						 			:= BMU_DATA_INPUT.Status.6;
+BMU_DATA_LOCAL.BMU_life_signal_toggled_at_interval_of_960_ms			:= BMU_DATA_INPUT.Status.7;
+
+BMU_DATA_LOCAL.Nearly_final_charge  									:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.0;
+BMU_DATA_LOCAL.Final_charge 											:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.1;
+BMU_DATA_LOCAL.Reserved_bit_01			 								:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.2;
+BMU_DATA_LOCAL.Reserved_bit_02						 					:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.3;
+BMU_DATA_LOCAL.Final_discharge								 			:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.4;
+BMU_DATA_LOCAL.Overdischarge_warning 									:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.5;
+BMU_DATA_LOCAL.Nearly_final_discharge						 			:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.6;
+BMU_DATA_LOCAL.reserved_bit_03											:= BMU_DATA_INPUT.Final_Charge_or_Discharge_info.7;
+
+BMU_DATA_LOCAL.Overcharge_alert  										:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.0;
+BMU_DATA_LOCAL.Overcharge_fault 										:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.1;
+BMU_DATA_LOCAL.Overdischarge_alert			 							:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.2;
+BMU_DATA_LOCAL.Overdischarge_fault						 				:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.3;
+BMU_DATA_LOCAL.High_temperature_protection								:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.4;
+BMU_DATA_LOCAL.Over_temperature_alert									:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.5;
+BMU_DATA_LOCAL.Reserved_bit_04											:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.6;
+BMU_DATA_LOCAL.Reserved_bit_05											:= BMU_DATA_INPUT.Overcharge_or_Overdischarge_or_Overtemperature.7;
+
+BMU_DATA_LOCAL.Unit_SOC_Ah			  									:= UINT_TO_REAL(BMU_DATA_INPUT.Unit_SOC)/1000.0;
+BMU_DATA_LOCAL.Unit_SOH_Ah 												:= UINT_TO_REAL(BMU_DATA_INPUT.Unit_SOH)/1000.0;
+BMU_DATA_LOCAL.Max_Cell_Voltage				 							:= UINT_TO_REAL(BMU_DATA_INPUT.Max_Cell_Voltage)/1000.0;
+BMU_DATA_LOCAL.Min_Cell_Voltage						 					:= UINT_TO_REAL(BMU_DATA_INPUT.Min_Cell_Voltage)/1000.0;
+BMU_DATA_LOCAL.Max_Cell_Temperature								 		:= SINT_TO_REAL(BMU_DATA_INPUT.Max_Cell_Temperature);
+BMU_DATA_LOCAL.Avg_Cell_Temperature										:= SINT_TO_REAL(BMU_DATA_INPUT.Avg_Cell_Temperature);
+BMU_DATA_LOCAL.Min_Cell_Temperature										:= SINT_TO_REAL(BMU_DATA_INPUT.Min_Cell_Temperature);
+BMU_DATA_LOCAL.Max_Cell_Voltage_Module_No								:= BMU_DATA_INPUT.Max_Cell_Voltage_Module_No;
+BMU_DATA_LOCAL.Min_Cell_Voltage_Module_No			  					:= BMU_DATA_INPUT.Min_Cell_Voltage_Module_No;
+BMU_DATA_LOCAL.Max_Cell_Temperature_Module_No 							:= BMU_DATA_INPUT.Max_Cell_Temperature_Module_No;
+BMU_DATA_LOCAL.Min_Cell_Temperature_Module_No				 			:= BMU_DATA_INPUT.Min_Cell_Temperature_Module_No;
+BMU_DATA_LOCAL.Unit_Charge_Current						 				:= UINT_TO_REAL(BMU_DATA_INPUT.Unit_Charge_Current)/100;
+BMU_DATA_LOCAL.Unit_Discharge_Current								 	:= UINT_TO_REAL(BMU_DATA_INPUT.Unit_Discharge_Current)/100;
+BMU_DATA_LOCAL.Unit_Voltage												:= UINT_TO_REAL(BMU_DATA_INPUT.Unit_Voltage)/10;
+
+BMU_DATA_LOCAL.Low_power_mode			  								:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.0;
+BMU_DATA_LOCAL.Overcurrent 												:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.1;
+BMU_DATA_LOCAL.BMU_shutdown_permission			 						:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.2;
+BMU_DATA_LOCAL.Pre_charge_contactor_state						 		:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.3;
+BMU_DATA_LOCAL.Leak_detection									 		:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.4;
+BMU_DATA_LOCAL.Reserved_bit_06											:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.5;
+BMU_DATA_LOCAL.Service_disconnector_state								:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.6;
+BMU_DATA_LOCAL.Non_volatile_storage_failure								:= BMU_DATA_INPUT.BMU_Status_Supplemental_Information.7;
+
+BMU_DATA_LOCAL.Max_Cell_Temperature_2			  						:= UINT_TO_REAL(BMU_DATA_INPUT.Max_Cell_Temperature_2);
+BMU_DATA_LOCAL.Average_Cell_Temperature_2 								:= UINT_TO_REAL(BMU_DATA_INPUT.Average_Cell_Temperature_2 );
+BMU_DATA_LOCAL.Min_Cell_Temperature_2				 					:= UINT_TO_REAL(BMU_DATA_INPUT.Min_Cell_Temperature_2);
+
+BMU_DATA_LOCAL.CMU_Communication_failure								:=BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0;
+BMU_DATA_LOCAL.CMU_Power_failure										:=BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.1;
+BMU_DATA_LOCAL.CMU_Ground_fault											:=BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.1;
+BMU_DATA_LOCAL.CMU_Circuite_Failure										:=BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.3;
+BMU_DATA_LOCAL.CMU_Other_Failure										:=BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.1 AND
+																				BMU_DATA_INPUT.BMU_Abnormality_Detail.2 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.3;
+																				
+BMU_DATA_LOCAL.Current_sensor_Communication_failure						:=BMU_DATA_INPUT.BMU_Abnormality_Detail.5 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0;
+BMU_DATA_LOCAL.Current_sensor_Power_failure								:=BMU_DATA_INPUT.BMU_Abnormality_Detail.5 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.1;
+BMU_DATA_LOCAL.Current_sensor_Circuite_Failure							:=BMU_DATA_INPUT.BMU_Abnormality_Detail.5 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.3;;
+
+BMU_DATA_LOCAL.Main_circuit_Open										:=BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.5 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND 
+																				BMU_DATA_INPUT.BMU_Abnormality_Detail.1;
+BMU_DATA_LOCAL.Main_circuit_Other_Failure								:=BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.5 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND 
+																				BMU_DATA_INPUT.BMU_Abnormality_Detail.1 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.2 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.3;
+
+BMU_DATA_LOCAL.Ground_control_relay_Ground_fault						:= BMU_DATA_INPUT.BMU_Abnormality_Detail.6 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.1; 
+BMU_DATA_LOCAL.Ground_control_relay_Short_circuit						:= BMU_DATA_INPUT.BMU_Abnormality_Detail.6 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.2; 
+BMU_DATA_LOCAL.Ground_control_relay_Welding								:= BMU_DATA_INPUT.BMU_Abnormality_Detail.6 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.2; 
+
+BMU_DATA_LOCAL.Main_contactor_P_Ground_fault							:= BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.6 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.1; 				
+BMU_DATA_LOCAL.Main_contactor_P_Short_circuit							:= BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.6 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.2;
+BMU_DATA_LOCAL.Main_contactor_P_Welding									:= BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.6 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.2;
+
+BMU_DATA_LOCAL.Main_contactor_N_Ground_fault							:= BMU_DATA_INPUT.BMU_Abnormality_Detail.5 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.6 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.1;	
+BMU_DATA_LOCAL.Main_contactor_N_Short_circuit							:= BMU_DATA_INPUT.BMU_Abnormality_Detail.5 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.6 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.2;
+BMU_DATA_LOCAL.Main_contactor_N_Welding									:= BMU_DATA_INPUT.BMU_Abnormality_Detail.5 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.6 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.2;
+
+BMU_DATA_LOCAL.Pre_charge_contactor_Ground_fault						:= BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.5 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.6 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.5  AND
+																				BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.1;
+BMU_DATA_LOCAL.Pre_charge_contactor_Short_circuit						:= BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.5 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.6 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.5  AND
+																				BMU_DATA_INPUT.BMU_Abnormality_Detail.2;
+
+BMU_DATA_LOCAL.BMU_substrate_Power_Failure								:= BMU_DATA_INPUT.BMU_Abnormality_Detail.7 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.1;
+BMU_DATA_LOCAL.BMU_substrate_Other_Failure								:= BMU_DATA_INPUT.BMU_Abnormality_Detail.7 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.1 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.2 AND 
+																			   BMU_DATA_INPUT.BMU_Abnormality_Detail.3;
+
+BMU_DATA_LOCAL.Non_volatile_memory_Other_Failure						:= BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.7 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.1 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.2 AND 
+																			   BMU_DATA_INPUT.BMU_Abnormality_Detail.3;
+
+BMU_DATA_LOCAL.Other_components_Power_failure							:= BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.5 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.6 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.7 AND
+																			   BMU_DATA_INPUT.BMU_Abnormality_Detail.1;
+
+BMU_DATA_LOCAL.Other_components_Ground_fault							:= BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.5 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.6 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.7 AND
+																			   BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.1;
+
+BMU_DATA_LOCAL.Other_components_Circuite_Failure						:= BMU_DATA_INPUT.BMU_Abnormality_Detail.4 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.5 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.6 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.7 AND
+																			   BMU_DATA_INPUT.BMU_Abnormality_Detail.0 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.1 AND BMU_DATA_INPUT.BMU_Abnormality_Detail.2;
+
+BMU_DATA_LOCAL.Unit_SOC_Percentage										:= USINT_TO_REAL(BMU_DATA_INPUT.Unit_SOC_Percentage);
+
+BMU_DATA_LOCAL.CMU_Failure_Flag[1]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.0;
+BMU_DATA_LOCAL.CMU_Failure_Flag[2]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.1;
+BMU_DATA_LOCAL.CMU_Failure_Flag[3]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.2;
+BMU_DATA_LOCAL.CMU_Failure_Flag[4]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.3;
+BMU_DATA_LOCAL.CMU_Failure_Flag[5]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.4;
+BMU_DATA_LOCAL.CMU_Failure_Flag[6]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.5;
+BMU_DATA_LOCAL.CMU_Failure_Flag[7]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.6;
+BMU_DATA_LOCAL.CMU_Failure_Flag[8]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.7;
+BMU_DATA_LOCAL.CMU_Failure_Flag[9]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.8;
+BMU_DATA_LOCAL.CMU_Failure_Flag[10]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.9;
+BMU_DATA_LOCAL.CMU_Failure_Flag[11]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.10;
+BMU_DATA_LOCAL.CMU_Failure_Flag[12]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.11;
+BMU_DATA_LOCAL.CMU_Failure_Flag[13]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.12;
+BMU_DATA_LOCAL.CMU_Failure_Flag[14]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.13;
+BMU_DATA_LOCAL.CMU_Failure_Flag[15]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.14;
+BMU_DATA_LOCAL.CMU_Failure_Flag[16]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.15;
+BMU_DATA_LOCAL.CMU_Failure_Flag[17]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.16;
+BMU_DATA_LOCAL.CMU_Failure_Flag[18]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.17;
+BMU_DATA_LOCAL.CMU_Failure_Flag[19]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.18;
+BMU_DATA_LOCAL.CMU_Failure_Flag[20]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.19;
+BMU_DATA_LOCAL.CMU_Failure_Flag[21]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.20;
+BMU_DATA_LOCAL.CMU_Failure_Flag[22]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.21;
+BMU_DATA_LOCAL.CMU_Failure_Flag[23]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.22;
+BMU_DATA_LOCAL.CMU_Failure_Flag[24]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.23;
+BMU_DATA_LOCAL.CMU_Failure_Flag[25]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.24;
+BMU_DATA_LOCAL.CMU_Failure_Flag[26]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.25;
+BMU_DATA_LOCAL.CMU_Failure_Flag[27]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.26;
+BMU_DATA_LOCAL.CMU_Failure_Flag[28]										:= BMU_DATA_INPUT.CMU_Failure_Status_Module_1to28.27;
+
+FOR MODULE_I := 1 TO MAX_MODULES_PER_BMU DO
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,1]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].0; // CELL 1
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,2]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].1; // CELL 2
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,3]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].2; // CELL 3
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,4]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].3; // CELL 4
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,5]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].4; // CELL 5
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,6]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].5; // CELL 6
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,7]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].6; // CELL 7
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,8]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].7; // CELL 8
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,9]                      := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].8; // CELL 9
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,10]                     := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].9; // CELL 10
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,11]                     := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].10; // CELL 11
+	BMU_DATA_LOCAL.Cell_Failure_Flag[MODULE_I,12]                     := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].11; // CELL 12
+	
+	BMU_DATA_LOCAL.Cell_Balance_Status[MODULE_I]					   := BMU_DATA_INPUT.Module_Cell_Failure_or_Balance_Status[MODULE_I].15;	
+	
+	BMU_DATA_LOCAL.Data_Aquisition_Location 						   := BMU_DATA_INPUT.Data_Aquisition_Location;
+	// CELL VOLTAGES DATA IN PARTICULAR MODULE //
+	(*IF DATA AQUISITION LOCATION MATCHES WITH MODULE NUMBER WRITE CELL VOLATES TO PARTICULAR MODULE
+		OTHER MODULES GETS 0 VOLTAGE *)
+	FOR CELL_J := 1 TO 12 DO
+		IF BMU_DATA_LOCAL.Data_Aquisition_Location = MODULE_I  AND BMU_DATA_LOCAL.Data_Aquisition_Location <= MAX_MODULES_PER_BMU THEN
+			BMU_DATA_LOCAL.Cell_Voltage[MODULE_I,CELL_J]						   := UINT_TO_REAL(BMU_DATA_INPUT.Cell_Voltage[CELL_J])/1000.0;
+			MODULE_J := BMU_DATA_LOCAL.Data_Aquisition_Location;
+			FOR MODULE_K := 1 TO MAX_MODULES_PER_BMU DO
+				IF MODULE_K <> MODULE_J THEN
+			BMU_DATA_LOCAL.Cell_Voltage[MODULE_K,CELL_J]			   := 0.0;
+			END_IF
+			END_FOR
+			
+		END_IF
+	END_FOR
+	// END--CELL VOLTAGES DATA IN PARTICULAR MODULE //
+	
+	// CELL TEMPERATUE DATA IN PARTICULAR MODULE //
+	(*IF DATA AQUISITION LOCATION MATCHES WITH MODULE NUMBER WRITE CELL TEMPERATURE TO PARTICULAR MODULE
+		OTHER MODULES GETS 0 TEMPERATURE*)
+	FOR CELL_K := 1 TO 6 DO
+		IF BMU_DATA_LOCAL.Data_Aquisition_Location = MODULE_I  AND BMU_DATA_LOCAL.Data_Aquisition_Location <= MAX_MODULES_PER_BMU THEN
+			BMU_DATA_LOCAL.Cell_Temperature[MODULE_I,CELL_K]						   := USINT_TO_REAL(BMU_DATA_INPUT.Cell_Temperature[CELL_K]);
+			MODULE_L := BMU_DATA_LOCAL.Data_Aquisition_Location;
+			FOR MODULE_M := 1 TO MAX_MODULES_PER_BMU DO
+				IF MODULE_M <> MODULE_L THEN
+			BMU_DATA_LOCAL.Cell_Temperature[MODULE_M,CELL_K]			   := 0.0;
+			END_IF
+			END_FOR
+			
+		END_IF
+	END_FOR
+	// END--CELL TEMPERATURE DATA IN PARTICULAR MODULE //
+END_FOR
+
+
+
+
+	
+	
+	
+	
+	
+	
+	]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

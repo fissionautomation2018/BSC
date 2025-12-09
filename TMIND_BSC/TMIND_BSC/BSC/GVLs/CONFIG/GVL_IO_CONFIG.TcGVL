@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_IO_CONFIG" Id="{fc02bd0f-9829-4a1d-bcf7-df165940384d}">
+    <Declaration><![CDATA[VAR_GLOBAL CONSTANT
+	MAX_DI_MODULES_PER_BSC 		: INT := 4;
+	MAX_DO_MODULES_PER_BSC 		: INT := 4;
+	MAX_AI_MODULES_PER_BSC 		: INT := 2;
+	MAX_AO_MODULES_PER_BSC 		: INT := 2;
+END_VAR
+
+VAR_GLOBAL
+	NUMBER_OF_DI_MODULES_PER_BSC		   : UINT := 2;
+	NUMBER_OF_DO_MODULES_PER_BSC		   : UINT := 2;
+	NUMBER_OF_AI_MODULES_PER_BSC		   : UINT := 0;
+	NUMBER_OF_AO_MODULES_PER_BSC		   : UINT := 0;	
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

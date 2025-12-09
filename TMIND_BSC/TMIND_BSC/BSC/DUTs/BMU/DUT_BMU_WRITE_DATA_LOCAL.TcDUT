@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="DUT_BMU_WRITE_DATA_LOCAL" Id="{d68b16f6-62ca-492c-8177-45a30e518eff}">
+    <Declaration><![CDATA[TYPE DUT_BMU_WRITE_DATA_LOCAL :
+STRUCT
+	Sync_Counter				: UINT; 
+	Status						: USINT;
+	Main_Circuit_Voltage		: REAL; 
+	Reserved_Byte_3     		: USINT;
+	Reserved_Byte_4     		: USINT;
+	Reserved_Byte_5     		: USINT;
+	Reserved_Byte_6     		: USINT;
+	Time_Value                  : TIME;
+	Data_Aquisition_Location 	: USINT;
+	
+	// status breakdown into bit info
+	Operation_Instruction						: BOOL; //bit 0 // 0: Stop/1: operation (contactor powering on permitted)
+	Power_Failure_Trip_Instruction         		: BOOL; //bit 1 // 0: Normal/1: power failure stop instruction (trip)
+	Cell_Balance_Permit_Signal	    			: BOOL; //bit 2 // 0: Cell balance stop/1: cell balance permitted
+	Current_Leak_Detection_Instruction_Signal  	: BOOL; //bit 3 // 0: Current leak detection stop/1: current leak detection instruction
+	// bit 4 to 6 reserved 						: BOOL;
+	Host_System_Life_Signal						: BOOL; //bit 7 // 0/1 (inverse value is set at interval of 960 ms)
+
+	
+	Contactors_ON			: BOOL;
+	Contactors_OFF         	: BOOL;
+	Battery_Idle    		: BOOL;
+	Battery_Charge          : BOOL;
+	Battery_Discharge		: BOOL;
+	Fault_Reset				: BOOL;
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_005_BMU_INITILIZATION" Id="{e27be92d-92ca-4530-91b1-3a94c31c6052}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_005_BMU_INITILIZATION
+VAR_INPUT
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+	I: UINT;
+	J: INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[FOR I := 1 TO NUMBER_OF_BMU BY 1 DO
+	WHILE BMU_POWER_ON_Fail_Count[I] <3 AND NOT(BMU_POWER_ON_Success_Flag[I])DO
+		POWER_ON_Output_DO_Flag[I] := TRUE; 
+	  //Shouldn't there  be a delay between power on signal from BSC and the Power on feedback from the BMU?
+	  
+    	IF BMU_POWER_ON_Feedback_DI_Flag[I] = TRUE THEN;
+			BMU_POWER_ON_Success_Flag[I] := TRUE;
+		ELSE 
+	     	POWER_ON_Output_DO_Flag[I] := FALSE;
+			BMU_POWER_ON_Success_Flag[I] := FALSE;
+		 	BMU_POWER_ON_Fail_Count[I] := BMU_POWER_ON_Fail_Count[I] + 1;	 		 
+   		END_IF
+	END_WHILE
+	
+	IF BMU_POWER_ON_Fail_Count[I] >=3 THEN
+		BMU_POWER_ON_Fail_Major_Fault[I] := TRUE;
+	ELSE 
+		BMU_POWER_ON_Fail_Major_Fault[I] := FALSE;
+	END_IF
+	
+END_FOR]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_002_EL6751_CAN_STATE_DIAGNOSTICS" Id="{986e8e8c-e32a-49c8-a2df-0b2d754c4631}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_002_EL6751_CAN_STATE_DIAGNOSTICS
+VAR_INPUT 
+	CAN_STATE : USINT;
+END_VAR
+VAR_OUTPUT
+	STATUS_OUTPUT : DUT_EL6751_CAN_STATE;
+END_VAR
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[IF CAN_STATE = 0 THEN
+	STATUS_OUTPUT.CAN_Controller_Is_In_BUS_OFF := TRUE;
+ELSIF CAN_STATE = 1 THEN
+	STATUS_OUTPUT.CAN_Controller_Warning_Limit_Reached := TRUE;
+ELSIF CAN_STATE = 2 THEN
+	STATUS_OUTPUT.Rx_Queue_Overrun := TRUE;
+ELSIF CAN_STATE = 5 THEN
+	STATUS_OUTPUT.CAN_Send_Error := TRUE;
+ELSIF CAN_STATE = 7 THEN
+	STATUS_OUTPUT.RxQueue_Overflow := TRUE;
+ELSIF CAN_STATE = 8 THEN
+	STATUS_OUTPUT.TxQueue_Overflow := TRUE;
+ELSIF CAN_STATE = 15 THEN
+	STATUS_OUTPUT.Toggles_With_Every_SYNC_Message := TRUE;
+END_IF]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

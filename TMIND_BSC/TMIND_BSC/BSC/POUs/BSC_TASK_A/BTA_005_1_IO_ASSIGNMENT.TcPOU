@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTA_005_1_IO_ASSIGNMENT" Id="{b15963f6-ce63-4df7-b553-7f76bfa5c320}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTA_005_1_IO_ASSIGNMENT
+VAR
+	I : INT :=1;
+	J : UINT ;
+	
+	K: UINT;
+	L: UINT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[//////////////////////////////////////////////////////
+//IO variables linking with Global memory variables.//
+//////////////////////////////////////////////////////
+
+// Linking Input Digital Inputs to Local Digital Inputs
+FOR I := 1 TO MAX_DI_MODULES_PER_BSC DO
+	
+	FOR J := 1 TO 16 DO
+	 DI_STATUS_LOCAL[I][J] := EL1809_MODULE_DI[I][J];
+	END_FOR
+
+END_FOR
+
+// Linking Local Digital Outputs to Digital Outputs
+FOR I := 1 TO MAX_DI_MODULES_PER_BSC DO
+
+	FOR J := 1 TO 8 DO
+	 EL2624_MODULE_DO[I][J] := BMU_POWER_ON_Output_DO_Flag[J];
+	END_FOR
+
+END_FOR
+
+// BMU Power on feedback flag link to DI status local variables
+	FOR K := 1 TO 16 DO
+		BMU_POWER_ON_Feedback_DI_Flag[K] := DI_STATUS_LOCAL[1][K];
+	END_FOR
+	(*
+ 	FOR L := 17 TO 22 DO
+		BMU_POWER_ON_Feedback_DI_Flag[L] := DI_STATUS_LOCAL[2][L];
+	END_FOR
+	*)
+	
+	
+	]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

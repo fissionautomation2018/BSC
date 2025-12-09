@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_CAN_TxMessages" Id="{8d50f600-5d04-403d-89cb-a5dc9c071142}">
+    <Declaration><![CDATA[VAR_GLOBAL
+	TxQueue_TxCounter AT%Q* 			: UINT;
+	TxQueue_RxCounter AT%Q* 			: UINT;
+	TxQueue_NoOfRxMessages AT%Q*		: UINT;
+	TxMessages 				AT%Q*		: ARRAY[1..2] OF DUT_CAN_TxMessage;
+	BMU_CAN_WRITE_DATA_GVL  			: ARRAY[1..MAX_NUMBER_OF_BMU] OF DUT_CAN_TxMessages;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

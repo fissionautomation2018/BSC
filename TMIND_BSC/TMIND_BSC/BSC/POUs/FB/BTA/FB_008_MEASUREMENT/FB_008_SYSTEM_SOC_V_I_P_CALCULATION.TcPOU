@@ -1,0 +1,104 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_008_SYSTEM_SOC_V_I_P_CALCULATION" Id="{f8244fe2-fc67-4860-a68b-8961def31234}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_008_SYSTEM_SOC_V_I_P_CALCULATION
+VAR_INPUT
+
+END_VAR
+VAR_OUTPUT
+	System_SOC						: REAL;  // System SOC = (SOC/SOH)* 100
+	Voltage							: REAL;  // System Voltage
+	Charge_Current					: REAL;  // System Charge Current
+	Discharge_Current				: REAL;  // System Discharge Current
+	Power							: REAL;  // System Power
+	Average_DC_Voltage				: REAL;  // avg DC voltage of all racks(on/off)
+END_VAR
+VAR
+	BMU_J							: ARRAY[1..10] OF UINT;
+	VOLTAGE_FLAG					: REAL;
+	CHARGE_CURRENT_FLAG 			: REAL;
+	DICHARGE_CURRENT_FLAG			: REAL;
+	POWER_FLAG						: REAL;
+	Average_DC_Voltage_Flag			: REAL;
+	SYSTEM_SOC_FLAG					: REAL;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+// System Voltage Calculation
+VOLTAGE_FLAG :=0;
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[1] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[1]].Main_contactor_closed_status_normal_operation = TRUE AND 
+		BMU_READ_DATA_LOCAL_GVL[BMU_J[1]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[1]] = FALSE) THEN
+			VOLTAGE_FLAG:= VOLTAGE_FLAG + BMU_READ_DATA_LOCAL_GVL[BMU_J[1]].Unit_Voltage;
+		END_IF
+	END_FOR
+END_IF
+Voltage := VOLTAGE_FLAG/UINT_TO_REAL(BSC_READ_DATA_LOCAL_GVL.BSC_Online_Rack_Count);
+///////////////////////////////
+
+// System Charge Current & Discharge Current Calculation
+CHARGE_CURRENT_FLAG :=0;
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[2] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].Main_contactor_closed_status_normal_operation = TRUE AND 
+		BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[2]] = FALSE) THEN
+			CHARGE_CURRENT_FLAG:= CHARGE_CURRENT_FLAG + BMU_READ_DATA_LOCAL_GVL[BMU_J[2]].Unit_Charge_Current;
+		END_IF
+	END_FOR
+END_IF
+Charge_Current := CHARGE_CURRENT_FLAG;
+
+DICHARGE_CURRENT_FLAG :=0;
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[3] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[3]].Main_contactor_closed_status_normal_operation = TRUE AND 
+		BMU_READ_DATA_LOCAL_GVL[BMU_J[3]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[3]] = FALSE) THEN
+			DICHARGE_CURRENT_FLAG:= DICHARGE_CURRENT_FLAG + BMU_READ_DATA_LOCAL_GVL[BMU_J[3]].Unit_Discharge_Current;
+		END_IF
+	END_FOR
+END_IF
+Discharge_Current := DICHARGE_CURRENT_FLAG;
+
+/////////////////////////////////////
+
+// System Power Calculation
+POWER_FLAG := 0;
+IF GVL_BSC_DATA.BSC_READ_DATA_LOCAL_GVL.BSC_Operation_State=1 THEN
+	POWER_FLAG := Charge_Current * Voltage;
+ELSIF GVL_BSC_DATA.BSC_READ_DATA_LOCAL_GVL.BSC_Operation_State=2 THEN
+	POWER_FLAG := Discharge_Current * Voltage;
+END_IF
+Power := POWER_FLAG;
+////////////////////////////////////////
+
+// System SOC in percentange calculation
+SYSTEM_SOC_FLAG := 0;
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[4] := 1 TO NUMBER_OF_BMU DO
+		IF((BMU_READ_DATA_LOCAL_GVL[BMU_J[4]].Main_contactor_closed_status_normal_operation = TRUE) AND 
+		(BMU_READ_DATA_LOCAL_GVL[BMU_J[4]].BMU_abnormality = FALSE) AND (BMU_COMMUNICATION_ERROR[BMU_J[4]] = FALSE)) THEN
+			SYSTEM_SOC_FLAG:= SYSTEM_SOC_FLAG + BMU_READ_DATA_LOCAL_GVL[BMU_J[4]].Unit_SOC_Percentage;
+		END_IF
+	END_FOR
+END_IF
+System_SOC:= SYSTEM_SOC_FLAG;
+
+/////////////////////////////////////
+
+// Average DC Voltage Calculation
+Average_DC_Voltage_FLAG :=0;
+IF NUMBER_OF_BMU > 0 THEN
+	FOR BMU_J[5] := 1 TO NUMBER_OF_BMU DO
+		IF(BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].BMU_abnormality = FALSE AND BMU_COMMUNICATION_ERROR[BMU_J[5]] = FALSE) THEN
+			Average_DC_Voltage_FLAG:= Average_DC_Voltage_FLAG + BMU_READ_DATA_LOCAL_GVL[BMU_J[5]].Unit_Voltage;
+		END_IF
+	END_FOR
+END_IF
+Average_DC_Voltage := Average_DC_Voltage_FLAG/UINT_TO_REAL(BSC_READ_DATA_LOCAL_GVL.BSC_Total_Rack_Count);
+///////////////////////////////
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

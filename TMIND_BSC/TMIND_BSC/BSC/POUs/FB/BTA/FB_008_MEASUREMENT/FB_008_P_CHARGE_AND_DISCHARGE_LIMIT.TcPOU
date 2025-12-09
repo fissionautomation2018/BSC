@@ -1,0 +1,224 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_008_P_CHARGE_AND_DISCHARGE_LIMIT" Id="{6301218c-e726-4af6-8422-73953871f161}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_008_P_CHARGE_AND_DISCHARGE_LIMIT
+VAR_INPUT
+END_VAR
+VAR
+	P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOH 				: REAL;
+	P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOC 		 		: REAL;
+	P_CHARGE_LIMIT_BASED_ON_CELL_VOLTAGE 			: REAL;
+	P_CHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE		: REAL;
+	P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOH 			: REAL;
+	P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOC 		 	: REAL;
+	P_DISCHARGE_LIMIT_BASED_ON_CELL_VOLTAGE 		: REAL;
+	P_DISCHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE		: REAL;
+	P_CHARGE_LIMIT 			: REAL := 0; // final link value
+	P_DISCHARGE_LIMIT 		: REAL := 0; // final link value
+	
+	BSC_SOH_Percentage_Flag : REAL := 0;
+	BSC_SOC_Percentage_Flag : REAL := 0;
+	BSC_Max_Cell_Voltage_Percentage_Flag : REAL := 0;
+	BSC_Min_Cell_Voltage_Percentage_Flag : REAL := 0;
+	BSC_Max_Cell_Temperature_Percentage_Flag : REAL := 0;
+	
+END_VAR
+VAR_OUTPUT
+	Charge_Power_Limit					: REAL;  // System Charge power Limit
+	Charge_Power_Deration_State 		: UINT;  // System Charge power Deration State
+	Discharge_Power_Limit				: REAL;  // System Discharge power Limit
+	Discharge_Power_Deration_State 		: UINT;  // System Discharge Power Deration state
+END_VAR
+
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+BSC_SOH_Percentage_Flag := (BSC_READ_DATA_LOCAL_GVL.BSC_SOH/SYSTEM_AH_CAPACITY)*100;
+BSC_SOC_Percentage_Flag := (BSC_READ_DATA_LOCAL_GVL.BSC_SOC/SYSTEM_AH_CAPACITY)*100;
+BSC_Max_Cell_Voltage_Percentage_Flag := ((BSC_READ_DATA_LOCAL_GVL.BSC_Max_Cell_Voltage-MIN_OPERATING_CELL_VOLTAGE)*((100-0)/(MAX_OPERATING_CELL_VOLTAGE-MIN_OPERATING_CELL_VOLTAGE)));
+BSC_Min_Cell_Voltage_Percentage_Flag := ((BSC_READ_DATA_LOCAL_GVL.BSC_Max_Cell_Voltage-MIN_OPERATING_CELL_VOLTAGE)*((100-0)/(MAX_OPERATING_CELL_VOLTAGE-MIN_OPERATING_CELL_VOLTAGE)));
+BSC_Max_Cell_Temperature_Percentage_Flag := (BSC_READ_DATA_LOCAL_GVL.BSC_Max_Cell_Temperature/MAX_OPERATING_CELL_TEMPERATURE)*100;
+
+////////////// P Charge Limit Calculation //////////////////////
+// P charge Limit Calculation based of System SOH
+P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOH 	:= 0;
+
+IF ((BSC_SOH_Percentage_Flag >= 0.0) AND (BSC_SOH_Percentage_Flag <= 20.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOH := (-1)*(SYSTEM_POWER_LIMIT * C_Rate_for_One_to_Twenty_Percent_SOH);
+ELSIF ((BSC_SOH_Percentage_Flag > 20.5) AND (BSC_SOH_Percentage_Flag <= 40.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOH := (-1)*(SYSTEM_POWER_LIMIT * C_Rate_for_Twenty_to_Fourty_Percent_SOH);
+ELSIF ((BSC_SOH_Percentage_Flag > 40.5) AND (BSC_SOH_Percentage_Flag <= 60.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOH := (-1)*(SYSTEM_POWER_LIMIT * C_Rate_for_Fourty_to_Sixty_Percent_SOH);
+ELSIF ((BSC_SOH_Percentage_Flag > 60.5) AND (BSC_SOH_Percentage_Flag <= 100.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOH := (-1)*(SYSTEM_POWER_LIMIT * C_Rate_for_Sixty_to_Hundred_Percent_SOH);
+ELSIF (BSC_SOH_Percentage_Flag > 100.0 OR BSC_SOH_Percentage_Flag <= 0.0) THEN
+	P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOH := 0;
+END_IF
+
+// P charge Limit Calculation based of System SOC
+// Charge limit is calculated based on step charging criteria
+
+P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOC 	:= 0;
+
+IF ((BSC_SOC_Percentage_Flag >0.0) AND (BSC_SOC_Percentage_Flag <= 80.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOC := (-1)*(SYSTEM_POWER_LIMIT * Charge_C_Rate_for_Zero_to_Eighty_Percent_SOC);
+ELSIF ((BSC_SOC_Percentage_Flag >80.5) AND (BSC_SOC_Percentage_Flag <= 90.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOC := (-1)*(SYSTEM_POWER_LIMIT * Charge_C_Rate_for_Eighty_to_Ninety_Percent_SOC);
+ELSIF ((BSC_SOC_Percentage_Flag >90.5) AND (BSC_SOC_Percentage_Flag <= 95.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOC := (-1)*(SYSTEM_POWER_LIMIT * Charge_C_Rate_for_Ninety_to_NinetyFive_Percent_SOC);
+ELSIF ((BSC_SOC_Percentage_Flag >95.5) AND (BSC_SOC_Percentage_Flag < 100.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOC := (-1)*(SYSTEM_POWER_LIMIT * Charge_C_Rate_for_NinetyFive_to_Hundred_Percent_SOC);
+ELSIF ((BSC_SOC_Percentage_Flag >=100.0) OR (BSC_SOC_Percentage_Flag <0.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOC := (-1)*(SYSTEM_POWER_LIMIT * Charge_C_Rate_for_Above_Hundred_Percent_SOC);
+END_IF
+
+IF P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOC > 0 THEN
+	P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOC := 0;
+END_IF
+ 
+// P charge Limit Calculation based of cell voltage
+P_CHARGE_LIMIT_BASED_ON_CELL_VOLTAGE  := 0;
+
+IF ((BSC_Max_Cell_Voltage_Percentage_Flag >0.0) AND (BSC_Max_Cell_Voltage_Percentage_Flag <= 80.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_CELL_VOLTAGE := (-1)*(SYSTEM_POWER_LIMIT * Charge_C_Rate_for_Zero_to_Eighty_Percent_Cell_Max_V);
+ELSIF ((BSC_Max_Cell_Voltage_Percentage_Flag>80.5) AND (BSC_Max_Cell_Voltage_Percentage_Flag <= 90.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_CELL_VOLTAGE := (-1)*(SYSTEM_POWER_LIMIT * Charge_C_Rate_for_Eighty_to_Ninety_Percent_Cell_Max_V);
+ELSIF ((BSC_Max_Cell_Voltage_Percentage_Flag>90.5) AND (BSC_Max_Cell_Voltage_Percentage_Flag <= 95.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_CELL_VOLTAGE := (-1)*(SYSTEM_POWER_LIMIT * Charge_C_Rate_for_Ninety_to_NinetyFive_Percent_Cell_Max_V);
+ELSIF ((BSC_Max_Cell_Voltage_Percentage_Flag>95.5) AND (BSC_Max_Cell_Voltage_Percentage_Flag < 100.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_CELL_VOLTAGE := (-1)*(SYSTEM_POWER_LIMIT * Charge_C_Rate_for_NinetyFive_to_Hundred_Percent_Cell_Max_V);
+ELSIF (BSC_Max_Cell_Voltage_Percentage_Flag >= 100.0) OR (BSC_Max_Cell_Voltage_Percentage_Flag <0.0) THEN
+	P_CHARGE_LIMIT_BASED_ON_CELL_VOLTAGE := (-1)*(SYSTEM_POWER_LIMIT * Charge_C_Rate_for_Above_Hundred_Percent_Cell_Max_V);
+END_IF
+
+IF (P_CHARGE_LIMIT_BASED_ON_CELL_VOLTAGE > 0) THEN
+	P_CHARGE_LIMIT_BASED_ON_CELL_VOLTAGE := 0;
+END_IF
+
+// P charge Limit Calculation based of cell temperature
+P_CHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE  := 0;
+
+// if teperateure % exceeds 90% then chrg p limit will be 20% full capacity
+IF ((BSC_Max_Cell_Temperature_Percentage_Flag >0.0) AND (BSC_Max_Cell_Temperature_Percentage_Flag <= 80.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE := (-1)*(SYSTEM_POWER_LIMIT * C_Rate_for_Zero_to_Eighty_Percent_Cell_Temp); 
+ELSIF ((BSC_Max_Cell_Temperature_Percentage_Flag >80.5) AND (BSC_Max_Cell_Temperature_Percentage_Flag <= 90.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE := (-1)*(SYSTEM_POWER_LIMIT * CC_Rate_for_Eighty_to_Ninety_Percent_Cell_Temp);
+ELSIF ((BSC_Max_Cell_Temperature_Percentage_Flag >90.5) AND (BSC_Max_Cell_Temperature_Percentage_Flag <= 95.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE := (-1)*(SYSTEM_POWER_LIMIT * C_Rate_for_Ninety_to_NinetyFive_Percent_Cell_Temp);
+ELSIF ((BSC_Max_Cell_Temperature_Percentage_Flag >95.5) AND (BSC_Max_Cell_Temperature_Percentage_Flag < 100.0)) THEN
+	P_CHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE := (-1)*(SYSTEM_POWER_LIMIT * C_Rate_for_NinetyFive_to_Hundred_Percent_Cell_Temp);
+ELSIF (BSC_Max_Cell_Temperature_Percentage_Flag >=100.0) THEN
+	P_CHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE := (-1)*(SYSTEM_POWER_LIMIT * C_Rate_for_Above_Hundred_Percent_Cell_Temp);;
+END_IF
+
+IF (P_CHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE > 0) THEN
+	P_CHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE := 0;
+END_IF
+
+P_CHARGE_LIMIT := MAX(P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOH,
+					  P_CHARGE_LIMIT_BASED_ON_SYSTEM_SOC,
+					  P_CHARGE_LIMIT_BASED_ON_CELL_VOLTAGE,
+					  P_CHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE);
+
+IF P_CHARGE_LIMIT > 0 OR BSC_READ_DATA_LOCAL_GVL.BSC_Online_Rack_Count = 0  THEN
+	P_CHARGE_LIMIT := 0;
+END_IF
+
+////////////// P Discharge Limit Calculation ////////////////////////////////
+// P Discharge Limit Calculation based of SOH
+P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOH := 0;
+IF ((BSC_SOH_Percentage_Flag >0.0) AND (BSC_SOH_Percentage_Flag <= 20.0)) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOH := (SYSTEM_POWER_LIMIT * C_Rate_for_One_to_Twenty_Percent_SOH);
+ELSIF ((BSC_SOH_Percentage_Flag >20.5) AND (BSC_SOH_Percentage_Flag <= 40.0)) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOH := (SYSTEM_POWER_LIMIT * C_Rate_for_Twenty_to_Fourty_Percent_SOH);
+ELSIF ((BSC_SOH_Percentage_Flag >40.5) AND (BSC_SOH_Percentage_Flag <= 60.0)) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOH := (SYSTEM_POWER_LIMIT * C_Rate_for_Fourty_to_Sixty_Percent_SOH);
+ELSIF ((BSC_SOH_Percentage_Flag >60.5) AND (BSC_SOH_Percentage_Flag <= 100.0)) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOH := (SYSTEM_POWER_LIMIT * C_Rate_for_Sixty_to_Hundred_Percent_SOH);
+ELSIF (BSC_SOH_Percentage_Flag >100.0 OR BSC_SOH_Percentage_Flag <= 0.0 ) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOH := 0;
+END_IF
+
+// P Discharge Limit Calculation based of SOC
+P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOC := 0;
+// Constant current discharge at 20 % of power limit
+IF ((BSC_SOC_Percentage_Flag >10.5) AND (BSC_SOC_Percentage_Flag <= 100.0)) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOC := (SYSTEM_POWER_LIMIT * Discharge_C_Rate_for_Hundred_to_Ten_Percent_SOC);
+ELSIF (BSC_SOC_Percentage_Flag > 5.5) AND (BSC_SOC_Percentage_Flag <= 10.0) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOC := (SYSTEM_POWER_LIMIT * Discharge_C_Rate_for_Ten_to_Five_Percent_SOC);
+ELSIF (BSC_SOC_Percentage_Flag > 1.5) AND (BSC_SOC_Percentage_Flag <= 5.0) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOC := (SYSTEM_POWER_LIMIT * Discharge_C_Rate_for_Five_to_One_Percent_SOC);
+ELSIF (BSC_SOC_Percentage_Flag > 0.0) AND (BSC_SOC_Percentage_Flag <= 1.0) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOC := (SYSTEM_POWER_LIMIT * Discharge_C_Rate_for_One_to_Zero_Percent_SOC);
+ELSIF (BSC_SOC_Percentage_Flag <= 0.0) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOC := (SYSTEM_POWER_LIMIT * Discharge_C_Rate_for_below_Zero_Percent_SOC);
+END_IF
+
+IF P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOC < 0 THEN
+	P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOC := 0;
+END_IF
+
+// P Discharge Limit Calculation based of Cell voltage
+P_DISCHARGE_LIMIT_BASED_ON_CELL_VOLTAGE := 0;
+
+IF ((BSC_Min_Cell_Voltage_Percentage_Flag > 10.5) AND (BSC_Min_Cell_Voltage_Percentage_Flag <= 100.0)) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_CELL_VOLTAGE := (SYSTEM_POWER_LIMIT * Discharge_C_Rate_for_Hundred_to_Ten_Percent_Min_V);
+ELSIF (BSC_Min_Cell_Voltage_Percentage_Flag> 5.5) AND (BSC_Min_Cell_Voltage_Percentage_Flag<= 10.0) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_CELL_VOLTAGE := (SYSTEM_POWER_LIMIT * Discharge_C_Rate_for_Ten_to_Five_Percent_Min_V);
+ELSIF (BSC_Min_Cell_Voltage_Percentage_Flag> 1.5) AND (BSC_Min_Cell_Voltage_Percentage_Flag<= 5.0) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_CELL_VOLTAGE := (SYSTEM_POWER_LIMIT * Discharge_C_Rate_for_Five_to_One_Percent_Min_V);
+ELSIF (BSC_Min_Cell_Voltage_Percentage_Flag> 0.0) AND (BSC_Min_Cell_Voltage_Percentage_Flag<= 1.0) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_CELL_VOLTAGE := (SYSTEM_POWER_LIMIT * Discharge_C_Rate_for_One_to_Zero_Percent_Min_V);
+ELSIF (BSC_Min_Cell_Voltage_Percentage_Flag <= 0.0) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_CELL_VOLTAGE := (SYSTEM_POWER_LIMIT * Discharge_C_Rate_for_below_Zero_Percent_Min_V);
+END_IF
+
+IF P_DISCHARGE_LIMIT_BASED_ON_CELL_VOLTAGE < 0 THEN
+	P_DISCHARGE_LIMIT_BASED_ON_CELL_VOLTAGE := 0;
+END_IF
+
+// P Discharge Limit Calculation based of Cell temperature
+P_DISCHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE := 0;
+
+// if teperateure % exceeds 90% then chrg p limit will be 20% full capacity
+IF ((BSC_Max_Cell_Temperature_Percentage_Flag >0.0) AND (BSC_Max_Cell_Temperature_Percentage_Flag <= 80.0)) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE := (SYSTEM_POWER_LIMIT * C_Rate_for_Zero_to_Eighty_Percent_Cell_Temp); 
+ELSIF ((BSC_Max_Cell_Temperature_Percentage_Flag >80.5) AND (BSC_Max_Cell_Temperature_Percentage_Flag <= 90.0)) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE := (SYSTEM_POWER_LIMIT * CC_Rate_for_Eighty_to_Ninety_Percent_Cell_Temp);
+ELSIF ((BSC_Max_Cell_Temperature_Percentage_Flag >90.5) AND (BSC_Max_Cell_Temperature_Percentage_Flag <= 95.0)) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE := (SYSTEM_POWER_LIMIT * C_Rate_for_Ninety_to_NinetyFive_Percent_Cell_Temp);
+ELSIF ((BSC_Max_Cell_Temperature_Percentage_Flag >95.5) AND (BSC_Max_Cell_Temperature_Percentage_Flag < 100.0)) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE := (SYSTEM_POWER_LIMIT * C_Rate_for_NinetyFive_to_Hundred_Percent_Cell_Temp);
+ELSIF (BSC_Max_Cell_Temperature_Percentage_Flag >=100.0) THEN
+	P_DISCHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE := (SYSTEM_POWER_LIMIT * C_Rate_for_Above_Hundred_Percent_Cell_Temp);;
+END_IF
+
+IF P_DISCHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE <= 0 THEN
+	P_DISCHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE := 0;
+END_IF
+
+P_DISCHARGE_LIMIT := MIN(P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOH,
+						P_DISCHARGE_LIMIT_BASED_ON_SYSTEM_SOC,
+						P_DISCHARGE_LIMIT_BASED_ON_CELL_VOLTAGE,
+						P_DISCHARGE_LIMIT_BASED_ON_CELL_TEMPERATURE);
+
+IF P_DISCHARGE_LIMIT < 0 OR BSC_READ_DATA_LOCAL_GVL.BSC_Online_Rack_Count = 0 THEN
+	P_DISCHARGE_LIMIT := 0;
+END_IF
+
+// System Limit Thresholds
+IF P_CHARGE_LIMIT < -SYSTEM_POWER_LIMIT THEN
+	P_CHARGE_LIMIT := -SYSTEM_POWER_LIMIT;
+END_IF
+
+IF P_DISCHARGE_LIMIT > SYSTEM_POWER_LIMIT THEN
+	P_DISCHARGE_LIMIT := SYSTEM_POWER_LIMIT;
+END_IF
+
+/// Linking with output variables
+Charge_Power_Limit 		:= P_CHARGE_LIMIT;
+Discharge_Power_Limit   := P_DISCHARGE_LIMIT; 
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_BMU_DATA" Id="{d5d457eb-e0f7-4a21-8177-aca1bdf5ec7e}">
+    <Declaration><![CDATA[VAR_GLOBAL
+	CAN_DATA_ORGANIZING : ARRAY [1..MAX_NUMBER_OF_BMU] OF FB_CAN_DATA_ORGANIZING;
+	BMU_DATA_SCALING 	: ARRAY [1..MAX_NUMBER_OF_BMU] OF FB_BMU_DATA_SCALING;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

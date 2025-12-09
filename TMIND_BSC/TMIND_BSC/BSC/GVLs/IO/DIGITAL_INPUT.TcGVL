@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="DIGITAL_INPUT" Id="{45ff2c1f-84db-48d3-8aa8-3bc9541b463b}">
+    <Declaration><![CDATA[
+VAR_GLOBAL
+	EL1809_MODULE_DI 				AT %I* : ARRAY[1..MAX_DI_MODULES_PER_BSC] OF ARRAY[1..16] OF BOOL;
+	EL1809_MODULE_INFODATA_STATE 	AT %I* : ARRAY[1..MAX_DI_MODULES_PER_BSC] OF UINT;   
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

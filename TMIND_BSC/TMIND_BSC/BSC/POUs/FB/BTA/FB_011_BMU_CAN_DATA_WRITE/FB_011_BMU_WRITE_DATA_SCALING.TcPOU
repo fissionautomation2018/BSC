@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_011_BMU_WRITE_DATA_SCALING" Id="{1e6b1731-1109-4f99-a280-bde63990c1ef}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_011_BMU_WRITE_DATA_SCALING
+VAR_INPUT
+	BMU_J : UINT;
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+// SCALING BMU WRITNG DATA
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Sync_Counter   	 		:= UINT_TO_USINT(BMU_WRITE_DATA_LOCAL_GVL[BMU_J].Sync_Counter);
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Status.0					:= BMU_WRITE_DATA_LOCAL_GVL[BMU_J].Operation_Instruction;
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Status.1					:= BMU_WRITE_DATA_LOCAL_GVL[BMU_J].Power_Failure_Trip_Instruction;
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Status.2					:= BMU_WRITE_DATA_LOCAL_GVL[BMU_J].Cell_Balance_Permit_Signal;
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Status.3					:= BMU_WRITE_DATA_LOCAL_GVL[BMU_J].Current_Leak_Detection_Instruction_Signal;
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Status.4					:= FALSE;
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Status.5					:= FALSE;
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Status.6					:= FALSE;
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Status.7					:= BMU_WRITE_DATA_LOCAL_GVL[BMU_J].Host_System_Life_Signal;
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Main_Circuit_Voltage    	:= REAL_TO_UINT(BMU_WRITE_DATA_LOCAL_GVL[BMU_J].Main_Circuit_Voltage*10);
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Reserved_Byte_3          	:= BMU_WRITE_DATA_LOCAL_GVL[BMU_J].Reserved_Byte_3;
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Reserved_Byte_4          	:= BMU_WRITE_DATA_LOCAL_GVL[BMU_J].Reserved_Byte_4;
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Reserved_Byte_5          	:= BMU_WRITE_DATA_LOCAL_GVL[BMU_J].Reserved_Byte_5;
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Reserved_Byte_6          	:= BMU_WRITE_DATA_LOCAL_GVL[BMU_J].Reserved_Byte_6;
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Time_Lower_32_bits         := 0;
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Time_Higher_32_bits        := 0;
+BMU_WRITE_DATA_OUTPUT_GVL[BMU_J].Data_Aquisition_Location   := BMU_WRITE_DATA_LOCAL_GVL[BMU_J].Data_Aquisition_Location;;]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_CSV_File_Read" Id="{a98cf70b-8c0d-4da9-b118-698b751638d5}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_CSV_File_Read
+VAR_INPUT
+	sFileName		: T_MaxString ;	  (* CSV source file path and name *)
+	bRead			: BOOL := FALSE;  (* Rising edge starts program execution *)
+END_VAR
+VAR_OUTPUT
+	CSV_Column		:ARRAY[1..MAX_CSV_COLUMNS] OF DUT_CSV_Column_Data;
+	database		: ARRAY [1..MAX_CSV_ROWS, 1..MAX_CSV_COLUMNS] OF STRING(100);
+	bBusy			  : BOOL;
+	bError			  : BOOL;
+	nErrId			  : UDINT;
+	reading_done	  : BOOL;
+END_VAR
+VAR
+	sNetId			: T_AmsNetId  := '';	// for testing with Suresh PC	(* TwinCAT system network address *)
+	//sNetId			: T_AmsNetId  := ''; // for acutal project
+	sCSVLine		: T_MaxString := '';			(* Single CSV text line (row, record), we are using string as record buffer (your are able to see read fields)  *)
+	sCSVField		: T_MaxString := '';			(* Single CSV field value (column, record field) *)
+	nRow	 		: UDINT 	:= 1;				(* Row number (record) *)
+	nColumn			: UDINT 	:= 1;				(* Column number (record field) *)
+	hFile			: UINT		:= 0;				(* File handle of the source file *)
+	step			: DWORD 	:= 0;
+	fbFileOpen		: FB_FileOpen;					(* Opens file function block*)
+	fbFileClose		: FB_FileClose;					(* Closes file fucntion block*)
+	fbFileGets		: FB_FileGets;					(* Reads one record(line) function block *)
+	fbReader		: FB_CSVMemBufferReader;		(* Helper function block used to parse CSV data bytes (single record line) *)
+	temp 			: STRING(100);
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+CASE step OF
+	0:									 (* Wait for rising edge at bRead variable *)
+		DEFAULT_CSV_FIELD_SEP:=16#2C;
+		IF bRead THEN
+			bRead 	:= FALSE;
+			bBusy 	:= TRUE;
+			bError	:= FALSE;
+			reading_done := FALSE;
+			nErrId	:= 0;
+			hFile	:= 0;   
+			nRow	:= 1;
+			nColumn	:= 1;
+			step 		:= 1;
+		END_IF
+
+	1:									(* Open source file *)
+		fbFileOpen(  bExecute := FALSE  );
+		fbFileOpen( sNetId := sNetId, sPathName := sFileName, nMode := FOPEN_MODEREAD OR FOPEN_MODETEXT,
+					ePath := PATH_GENERIC, bExecute := TRUE );
+		step := 2;
+
+	2:									(* Wait until open not busy *)
+		fbFileOpen( bExecute := FALSE, bError => bError, nErrID => nErrID, hFile => hFile );
+		IF NOT fbFileOpen.bBusy THEN
+			IF NOT fbFileOpen.bError THEN
+				step := 3;
+			ELSE						(* Error: file not found? *)
+				step := 100;
+			END_IF
+		END_IF
+
+	3:									(* Read single line (record) *)
+		fbFileGets( bExecute := FALSE );
+		fbFileGets( sNetId := sNetId, hFile := hFile, bExecute := TRUE );
+		step := 4;
+
+	4:									(* Wait until read not busy *)
+		fbFileGets( bExecute := FALSE, bError => bError, nErrID => nErrID, sLine => sCSVLine );
+		IF NOT fbFileGets.bBusy THEN
+			IF NOT fbFileGets.bError THEN
+				IF fbFileGets.bEOF THEN
+					step := 10;			(* End of file reached => Close source file *)
+				ELSE
+
+										(* FB_FileGets returns text line without the CR (carriage return) character.
+										We have to restore the CR character (replace the $L character with $R$L characters) *)
+					IF RIGHT( sCSVLine, 1 ) = '$L' THEN
+						sCSVLine := REPLACE( sCSVLine, '$R$L', 2, LEN( sCSVLine ) );
+					END_IF
+					
+					IF LEFT ( sCSVLine, 1 ) = '/' OR LEFT ( sCSVLine, 2 ) = '//' OR LEFT ( sCSVLine, 1 ) = '_' OR LEFT ( sCSVLine, 1 ) = '"' THEN
+						step := 2 ;       (* checking commented CSV field *)
+					ELSE 
+						step := 5;
+					END_IF
+						
+					
+				END_IF
+			ELSE(* Error *)
+				step := 100;
+			END_IF
+		END_IF
+
+	5: 												(* Parse single line (record) *)
+		fbReader.eCmd := eEnumCmd_First;			(* Read first field value *)
+		REPEAT
+			fbReader( pBuffer := ADR( sCSVLine ), cbBuffer := SIZEOF( sCSVLine ), getValue => sCSVField );
+			IF fbReader.bOk THEN
+				fbReader.eCmd := eEnumCmd_Next;		(* Read next field value *)
+
+				IF ( nRow <= INT_TO_UDINT(MAX_CSV_ROWS) ) THEN
+					IF ( nColumn <= INT_TO_UDINT(MAX_CSV_COLUMNS-1) ) THEN
+					database[nRow, nColumn] := CSVFIELD_TO_STRING( sCSVField, FALSE );
+					temp := database[nRow, nColumn];
+					IF LEFT ( temp, 1 ) = '/' THEN
+						CSV_Column[nColumn].Data[nRow] := '';
+					ELSE
+						CSV_Column[nColumn].Data[nRow] := database[nRow, nColumn];
+					END_IF
+					END_IF
+				END_IF
+
+				nColumn := nColumn + 1;				(* Increment number of read columns *)
+				IF fbReader.bCRLF THEN				(* CRLF == TRUE => End of reacord reached *)
+					nRow 		:= nRow + 1;		(* Increment number of read records *)
+					nColumn 	:= 1;				(* Reset number of columns *)
+				END_IF
+
+			ELSE									(* Error: End of record reached or all fields read *)
+				step := 3;							(* Try to read next line *)
+			END_IF
+		UNTIL NOT fbReader.bOk
+		END_REPEAT
+
+	10:												(* Close source file *)
+		fbFileClose( bExecute := FALSE );
+		fbFileClose( sNetId := sNetId, hFile := hFile, bExecute := TRUE );
+		step := 11;
+
+	11:												(* Wait until close not busy *)
+		fbFileClose( bExecute := FALSE, bError => bError, nErrID => nErrID );
+		IF ( NOT fbFileClose.bBusy ) THEN
+			hFile := 0;
+			step := 100;
+		END_IF
+
+	100: 											(* Error or ready step => cleanup *)
+		IF ( hFile <> 0 ) THEN
+			step := 10; 							(* Close the source file *)
+		ELSE
+			bBusy := FALSE;
+			step := 0;								(* Goto Ready *)
+			reading_done := TRUE;
+		END_IF
+
+END_CASE
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,189 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_BTA_FB_009_PROTECTION" Id="{e75e6342-1afc-484d-a32d-cf53b5ec7e2c}">
+    <Declaration><![CDATA[VAR_GLOBAL
+	// Charge
+	BMU_SELF_Nearly_Final_Charge_Detect 	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BMU_SELF_Final_Charge_Detect 			:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BMU_SELF_Over_Charge_Warning			:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BMU_SELF_Over_Charge_Alert				:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert 
+	BMU_SELF_Over_Charge_Fault				:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Fault
+	BSC_SELF_Nearly_Final_Charge_Detect 	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BSC_SELF_Final_Charge_Detect 			:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BSC_SELF_Over_Charge_Warning			:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BSC_SELF_Over_Charge_Alert				:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert 
+	BSC_SELF_Over_Charge_Fault				:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Fault
+	BSC_SELF_Over_Charge_Power_Warning		:BOOL; 	
+	BSC_SELF_Over_Charge_Power_Alert		:BOOL;
+	// Discharge
+	BMU_SELF_Nearly_Final_Discharge_Detect 	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BMU_SELF_Final_Discharge_Detect 		:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BMU_SELF_Over_Discharge_Warning			:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BMU_SELF_Over_Discharge_Alert			:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert 
+	BMU_SELF_Over_Discharge_Fault			:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Fault
+	BSC_SELF_Nearly_Final_Discharge_Detect 	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BSC_SELF_Final_Discharge_Detect 		:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BSC_SELF_Over_Discharge_Warning			:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BSC_SELF_Over_Discharge_Alert			:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert 
+	BSC_SELF_Over_Discharge_Fault			:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Fault
+	BSC_SELF_Over_Discharge_Power_Warning	:BOOL; 	
+	BSC_SELF_Over_Discharge_Power_Alert		:BOOL;
+	
+	// Temperature
+	BMU_SELF_Cell_High_Temperature_Warning	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BMU_SELF_Cell_High_Temperature_Alert 	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert
+	BMU_SELF_Module_High_Temperature_Warning:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BMU_SELF_Module_High_Temperature_Alert 	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert
+	BMU_SELF_Temperature_Deviation_Warning  :ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BMU_SELF_Temperature_Deviation_Alert    :ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert
+	BSC_SELF_Cell_High_Temperature_Warning	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BSC_SELF_Cell_High_Temperature_Alert 	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert
+	BSC_SELF_Module_High_Temperature_Warning:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BSC_SELF_Module_High_Temperature_Alert 	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert
+	BSC_SELF_Temperature_Deviation_Warning  :ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BSC_SELF_Temperature_Deviation_Alert    :ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert
+	
+	// Current Leak 
+	BMU_SELF_Current_Leak_Detection			:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	
+	// BMU
+	BMU_ALARM								: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	BMU_FAULT								: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// CMUS
+	CMU_ALARM								: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	CMU_FAULT								: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// ANY CMU FAILURE
+	ANY_CMU_FAILURE_ALARM						: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	ANY_CMU_FAILURE_FAULT						: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// ANY CELL FAILURE
+	ANY_CELL_FAILURE_ALARM						: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	ANY_CELL_FAILURE_FAULT						: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// PRECHARGE CIRCUIT
+	PRECHARGE_CIRCUIT_ALARM					: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	PRECHARGE_CIRCUIT_FAULT					: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// MAIN CONTACTORS
+	MAIN_CONTACTORS_ALARM					: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	MAIN_CONTACTORS_FAULT					: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// CURRENT_SENSOR
+	CURRENT_SENSOR_ALARM					: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	CURRENT_SENSOR_FAULT					: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// SERVICE DISCONNECTOR
+	MAIN_CIRCUIT_ALARM						: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	MAIN_CIRCUIT_FAULT						: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// CURRENT LEAK SENSOR
+	CURRENT_LEAK_SENSOR_ALARM				: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	CURRENT_LEAK_SENSOR_FAULT				: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// CURRENT LEAK SENSOR
+	GROUND_CONTROL_RELAY_ALARM				: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	GROUND_CONTROL_RELAY_FAULT				: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// OTHER
+	OTHER_INFO								: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	OTHER_WARNING							: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	OTHER_ALARM								: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	OTHER_FAULT								: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+		
+	
+	// Criteria safety thresholds Time
+	BSC_SELF_Nearly_Final_Charge_Detect_TON_TIME    	: TIME := T#300MS;
+	BSC_SELF_Nearly_Final_Charge_Detect_TOFF_TIME   	: TIME := T#100MS;
+	BSC_SELF_Final_Charge_Detect_TON_TIME  		    	: TIME := T#300MS;
+	BSC_SELF_Final_Charge_Detect_TOFF_TIME  			: TIME := T#100MS;
+	BSC_SELF_Over_Charge_Warning_TON_TIME	   			: TIME := T#300MS;
+	BSC_SELF_Over_Charge_Warning_TOFF_TIME	   			: TIME := T#100MS;
+	BSC_SELF_Over_Charge_Alert_TON_TIME	   	   			: TIME := T#300MS;
+	BSC_SELF_Over_Charge_Alert_TOFF_TIME	   			: TIME := T#100MS;
+	BSC_SELF_Over_Charge_Fault_TON_TIME	   	   			: TIME := T#300MS;
+	BSC_SELF_Over_Charge_Fault_TOFF_TIME	   			: TIME := T#100MS;
+	
+	BSC_SELF_Nearly_Final_Discharge_Detect_TON_TIME    	: TIME := T#300MS;
+	BSC_SELF_Nearly_Final_Discharge_Detect_TOFF_TIME   	: TIME := T#100MS;
+	BSC_SELF_Final_Discharge_Detect_TON_TIME  		   	: TIME := T#300MS;
+	BSC_SELF_Final_Discharge_Detect_TOFF_TIME  		   	: TIME := T#100MS;
+	BSC_SELF_Over_Discharge_Warning_TON_TIME	   	   	: TIME := T#300MS;
+	BSC_SELF_Over_Discharge_Warning_TOFF_TIME	   	   	: TIME := T#100MS;
+	BSC_SELF_Over_Discharge_Alert_TON_TIME	   	   	   	: TIME := T#300MS;
+	BSC_SELF_Over_Discharge_Alert_TOFF_TIME	   		   	: TIME := T#100MS;
+	BSC_SELF_Over_Discharge_Fault_TON_TIME	   	   	   	: TIME := T#300MS;
+	BSC_SELF_Over_Discharge_Fault_TOFF_TIME	   		   	: TIME := T#100MS;
+	
+	BSC_SELF_Cell_High_Temperature_Warning_TON_TIME	   	: TIME := T#300MS;
+	BSC_SELF_Cell_High_Temperature_Warning_TOFF_TIME   	: TIME := T#100MS;
+	BSC_SELF_Cell_High_Temperature_Alert_TON_TIME 	   	: TIME := T#300MS;
+	BSC_SELF_Cell_High_Temperature_Alert_TOFF_TIME 	   	: TIME := T#100MS;
+	BSC_SELF_Module_High_Temperature_Warning_TON_TIME  	: TIME := T#300MS;
+	BSC_SELF_Module_High_Temperature_Warning_TOFF_TIME 	: TIME := T#100MS;
+	BSC_SELF_Module_High_Temperature_Alert_TON_TIME    	: TIME := T#300MS;
+	BSC_SELF_Module_High_Temperature_Alert_TOFF_TIME   	: TIME := T#100MS;
+	BSC_SELF_Temperature_Deviation_Warning_TON_TIME    	: TIME := T#300MS;
+	BSC_SELF_Temperature_Deviation_Warning_TOFF_TIME   	: TIME := T#100MS;
+	BSC_SELF_Temperature_Deviation_Alert_TON_TIME      	: TIME := T#300MS;
+	BSC_SELF_Temperature_Deviation_Alert_TOFF_TIME     	: TIME := T#100MS;
+	
+	// Criteria safety thresholds
+	BSC_SELF_Nearly_Final_Charge_Detect_Max_Cell_Voltage    : REAL := 2.67;
+	BSC_SELF_Final_Charge_Detect_Max_Cell_Voltage  		    : REAL := 2.67;
+	BSC_SELF_Over_Charge_Warning_Max_Cell_Voltage	   		: REAL := 2.67;
+	BSC_SELF_Over_Charge_Alert_Max_Cell_Voltage	   	   		: REAL := 2.67;
+	BSC_SELF_Over_Charge_Fault_Max_Cell_Voltage	   	   		: REAL := 2.67;
+	
+	BSC_SELF_Nearly_Final_Discharge_Detect_Min_Cell_Voltage : REAL := 1.5;
+	BSC_SELF_Final_Discharge_Detect_Min_Cell_Voltage  		: REAL := 1.5;
+	BSC_SELF_Over_Discharge_Warning_Min_Cell_Voltage	   	: REAL := 1.5;
+	BSC_SELF_Over_Discharge_Alert_Min_Cell_Voltage	   	   	: REAL := 1.5;
+	BSC_SELF_Over_Discharge_Fault_Min_Cell_Voltage	   	   	: REAL := 1.5;
+	
+	BSC_SELF_Cell_High_Temperature_Warning_Max_Cell_Temperature	   : REAL := 30.0;
+	BSC_SELF_Cell_High_Temperature_Alert_Max_Cell_Temperature 	   : REAL := 30.0;
+	BSC_SELF_Module_High_Temperature_Warning_Max_Module_Temperature: REAL := 30.0;
+	BSC_SELF_Module_High_Temperature_Alert_Max_Module_Temperature  : REAL := 30.0;
+	BSC_SELF_Temperature_Deviation_Warning_Teperature_Defference   : REAL := 30.0;
+	BSC_SELF_Temperature_Deviation_Alert_Teperature_Defference     : REAL := 30.0;
+	
+	
+	C_Rate_for_Below_One_Percent_SOH								: REAL := 0.0;
+	C_Rate_for_One_to_Twenty_Percent_SOH							: REAL := 0.05;
+	C_Rate_for_Twenty_to_Fourty_Percent_SOH							: REAL := 0.2;
+	C_Rate_for_Fourty_to_Sixty_Percent_SOH							: REAL := 0.5;
+	C_Rate_for_Sixty_to_Hundred_Percent_SOH							: REAL := 1.0;
+	
+	C_Rate_for_Zero_to_Eighty_Percent_Cell_Temp						: REAL := 1.0;
+	CC_Rate_for_Eighty_to_Ninety_Percent_Cell_Temp					: REAL := 0.5;
+	C_Rate_for_Ninety_to_NinetyFive_Percent_Cell_Temp				: REAL := 0.2;
+	C_Rate_for_NinetyFive_to_Hundred_Percent_Cell_Temp				: REAL := 0.0;
+	C_Rate_for_Above_Hundred_Percent_Cell_Temp						: REAL := 0.0;
+	
+	
+	// Charging Condition parameters
+	Charge_C_Rate_for_Zero_to_Eighty_Percent_SOC					: REAL := 1.0;
+	Charge_C_Rate_for_Eighty_to_Ninety_Percent_SOC					: REAL := 0.5;
+	Charge_C_Rate_for_Ninety_to_NinetyFive_Percent_SOC				: REAL := 0.2;
+	Charge_C_Rate_for_NinetyFive_to_Hundred_Percent_SOC				: REAL := 0.05;
+	Charge_C_Rate_for_Above_Hundred_Percent_SOC						: REAL := 0.0;
+	
+	Charge_C_Rate_for_Zero_to_Eighty_Percent_Cell_Max_V				: REAL := 1.0;
+	Charge_C_Rate_for_Eighty_to_Ninety_Percent_Cell_Max_V			: REAL := 0.5;
+	Charge_C_Rate_for_Ninety_to_NinetyFive_Percent_Cell_Max_V		: REAL := 0.2;
+	Charge_C_Rate_for_NinetyFive_to_Hundred_Percent_Cell_Max_V		: REAL := 0.05;
+	Charge_C_Rate_for_Above_Hundred_Percent_Cell_Max_V				: REAL := 0.0;
+	
+	// Discharging Condition parameters
+	Discharge_C_Rate_for_Hundred_to_Ten_Percent_SOC					: REAL := 1.0;
+	Discharge_C_Rate_for_Ten_to_Five_Percent_SOC					: REAL := 0.5;
+	Discharge_C_Rate_for_Five_to_One_Percent_SOC					: REAL := 0.2;
+	Discharge_C_Rate_for_One_to_Zero_Percent_SOC					: REAL := 0.05;
+	Discharge_C_Rate_for_below_Zero_Percent_SOC						: REAL := 0.0;
+	
+	Discharge_C_Rate_for_Hundred_to_Ten_Percent_Min_V				: REAL := 1.0;
+	Discharge_C_Rate_for_Ten_to_Five_Percent_Min_V					: REAL := 0.5;
+	Discharge_C_Rate_for_Five_to_One_Percent_Min_V					: REAL := 0.2;
+	Discharge_C_Rate_for_One_to_Zero_Percent_Min_V					: REAL := 0.05;
+	Discharge_C_Rate_for_below_Zero_Percent_Min_V					: REAL := 0.0;
+	
+	
+	SCENARIO_A0 									   : ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // NORMAL
+	SCENARIO_A1										   : ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // WARNING
+	SCENARIO_B  									   : ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // ALERT
+	SCENARIO_C										   : ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // FAULT
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

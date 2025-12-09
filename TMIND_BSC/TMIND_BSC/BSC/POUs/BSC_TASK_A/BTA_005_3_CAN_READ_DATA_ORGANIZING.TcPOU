@@ -1,0 +1,203 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTA_005_3_CAN_READ_DATA_ORGANIZING" Id="{d9d2179d-cc9b-4cf8-88b7-d1e681f0f207}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTA_005_3_CAN_READ_DATA_ORGANIZING
+VAR
+	BMU_Rx_Message_Number_I :UINT; 
+	BMU_Number_I		: INT;
+	BMU_Frame_Byte_Number: UINT;
+	BMU_Tx_Message_Number_I : UINT;
+	Cycle_Count: INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// CAN buffer data organizing to BMU wise and Frame wise //
+(* This program identifies number of CAN messages received 
+into CAN receiver buffer then loop though number of CAN messages and oraganize CAN data based of Frame COBid for each BMU *)
+IF GVL_CAN_TxMessages.TxQueue_RxCounter <> GVL_CAN_RxMessages.RxQueue_RxCounter THEN
+	// Loop head for process Number of CAN Messages Received at Single Point of Time
+	FOR BMU_Rx_Message_Number_I:= 1 TO GVL_CAN_RxMessages.RxQueue_NoOfRxMessages DO
+		// Loop Head for Organizing CAN data BMU wise
+		FOR BMU_Number_I :=1 TO MAX_NUMBER_OF_BMU DO
+			// Condition for Identifying CAN frome data based on COB id
+			IF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (32+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[1,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (33+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[2,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (34+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[3,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (35+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[4,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (36+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[5,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (37+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[6,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (38+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[7,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (39+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[8,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (40+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[9,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (41+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[10,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (42+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[11,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (43+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[12,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (44+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[13,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (45+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[14,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (46+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[15,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (47+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[16,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (48+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[17,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (49+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[18,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (50+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[19,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (51+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[20,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (52+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[21,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (53+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[22,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (54+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[23,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (55+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[24,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (56+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[25,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (57+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[26,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (58+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[27,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (59+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[28,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (60+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[29,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (61+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[30,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (62+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[31,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (63+(BMU_Number_I*32)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[32,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (1280+(BMU_Number_I*16)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[33,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (1281+(BMU_Number_I*16)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[34,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (1282+(BMU_Number_I*16)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[35,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (1283+(BMU_Number_I*16)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[36,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (1284+(BMU_Number_I*16)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[37,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (1285+(BMU_Number_I*16)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[38,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (1286+(BMU_Number_I*16)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[39,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (1287+(BMU_Number_I*16)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[40,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (1288+(BMU_Number_I*16)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[41,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (1289+(BMU_Number_I*16)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[42,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			ELSIF GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_cobID = (1290+(BMU_Number_I*16)) THEN
+				FOR BMU_Frame_Byte_Number:=1 TO 8 DO
+					GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[BMU_Number_I].Data_Frame[43,BMU_Frame_Byte_Number] := GVL_CAN_RxMessages.RxMessages[BMU_Rx_Message_Number_I].Frame_data[BMU_Frame_Byte_Number];
+				END_FOR
+			END_IF
+		END_FOR
+	END_FOR
+		GVL_CAN_TxMessages.TxQueue_RxCounter := GVL_CAN_RxMessages.RxQueue_RxCounter;
+END_IF
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

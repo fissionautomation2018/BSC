@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTC_002_BSC_TO_HMI_DATA" Id="{74674034-4263-459d-9284-8452fdf291aa}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTC_002_BSC_TO_HMI_DATA
+VAR
+	BMU_I : UINT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+FOR BMU_I := 1 TO NUMBER_OF_BMU DO
+	BMS_BMU_DASHBOARD_FAULTS_ALMS_FB[BMU_I](BMU_NO:=BMU_I);
+	BMU_DATA_TO_DASHBOARD_FB(BMU_NO := BMU_I);
+END_FOR
+
+BSC_DATA_TO_DASHBOARD_FB();]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

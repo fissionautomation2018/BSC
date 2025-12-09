@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTB_005_MODBUS_Output_Registers" Id="{68255430-177b-4f0a-bd4d-0109e8bfe10f}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTB_005_MODBUS_Output_Registers
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+// Linking Output_Registers_Data to Local_Modbus_data
+IF TMEIC_ADMIN_CONTROL_ENABLE = TRUE THEN
+	BSC_CONTROL_DATA_LOCAL_GVL.BSC_HMI_CONTROL_MODE 			:= GVL.mb_Output_Registers[0].0; // False: Top Controller,  True: HMI
+	BSC_CONTROL_DATA_LOCAL_GVL.BSC_AUTO_CONTROL_MODE 			:= GVL.mb_Output_Registers[0].1; // false: Auto, True : Manual
+	IF TESTING_WITH_SIMULATOR = TRUE THEN
+		BSC_CONTROL_DATA_LOCAL_GVL.BSC_Battery_Idle 			:= GVL.mb_Output_Registers[0].3;
+		BSC_CONTROL_DATA_LOCAL_GVL.BSC_Battery_Charge 			:= GVL.mb_Output_Registers[0].4;
+		BSC_CONTROL_DATA_LOCAL_GVL.BSC_Battery_Discharge 		:= GVL.mb_Output_Registers[0].5;
+		BSC_CONTROL_DATA_LOCAL_GVL.BSC_Charge_or_Discharge_Current	:= GVL.mb_Output_Registers[1];
+	END_IF
+ELSE
+	GVL.mb_Output_Registers[0].0					 			:= FALSE;
+	GVL.mb_Output_Registers[0].1 								:= FALSE;
+	GVL.mb_Output_Registers[0].3								:= FALSE;
+	GVL.mb_Output_Registers[0].4								:= FALSE;
+	GVL.mb_Output_Registers[0].5								:= FALSE;
+	BSC_CONTROL_DATA_LOCAL_GVL.BSC_Battery_Idle 				:= FALSE;
+	BSC_CONTROL_DATA_LOCAL_GVL.BSC_Battery_Charge 				:= FALSE;
+	BSC_CONTROL_DATA_LOCAL_GVL.BSC_Battery_Discharge 			:= FALSE;
+	BSC_CONTROL_DATA_LOCAL_GVL.BSC_Charge_or_Discharge_Current	:= 0;
+END_IF
+IF BSC_CONTROL_DATA_LOCAL_GVL.BSC_HMI_CONTROL_MODE = FALSE THEN // Enabling Modbus Client Control
+	IF BSC_CONTROL_DATA_LOCAL_GVL.BSC_AUTO_CONTROL_MODE = FALSE THEN // Manual Control of BMU by Modbus Client
+		BSC_CONTROL_DATA_LOCAL_GVL.CELL_Data_LOG_Enable 	:= GVL.mb_Output_Registers[0].7;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[1]		:= GVL.mb_Output_Registers[2].0;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[2]		:= GVL.mb_Output_Registers[2].1;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[3]		:= GVL.mb_Output_Registers[2].2;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[4]		:= GVL.mb_Output_Registers[2].3;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[5]		:= GVL.mb_Output_Registers[2].4;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[6]		:= GVL.mb_Output_Registers[2].5;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[7]		:= GVL.mb_Output_Registers[2].6;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[8]		:= GVL.mb_Output_Registers[2].7;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[9]		:= GVL.mb_Output_Registers[2].8;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[10]	:= GVL.mb_Output_Registers[2].9;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[11]	:= GVL.mb_Output_Registers[2].10;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[12]	:= GVL.mb_Output_Registers[2].11;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[13]	:= GVL.mb_Output_Registers[2].12;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[14]	:= GVL.mb_Output_Registers[2].13;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[15]	:= GVL.mb_Output_Registers[2].14;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[16]	:= GVL.mb_Output_Registers[2].15;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[17]	:= GVL.mb_Output_Registers[3].0;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[18]	:= GVL.mb_Output_Registers[3].1;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[19]	:= GVL.mb_Output_Registers[3].2;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[20]	:= GVL.mb_Output_Registers[3].3;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[21]	:= GVL.mb_Output_Registers[3].4;
+		BSC_CONTROL_DATA_LOCAL_GVL.BMU_MANUAL_ON_OFF[22]	:= GVL.mb_Output_Registers[3].5;
+	ELSE
+		BSC_CONTROL_DATA_LOCAL_GVL.BSC_CONTACTORS_ON_OFF 	:= GVL.mb_Output_Registers[0].2;
+	END_IF
+	BSC_CONTROL_DATA_LOCAL_GVL.BSC_Fault_Reset 				:= GVL.mb_Output_Registers[0].6;	
+END_IF
+
+
+
+
+
+
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

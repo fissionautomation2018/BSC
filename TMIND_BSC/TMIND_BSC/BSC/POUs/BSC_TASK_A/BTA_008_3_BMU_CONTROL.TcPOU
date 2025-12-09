@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTA_008_3_BMU_CONTROL" Id="{15149a44-776c-45ad-b2de-bf8f6e61c1cd}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTA_008_3_BMU_CONTROL
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

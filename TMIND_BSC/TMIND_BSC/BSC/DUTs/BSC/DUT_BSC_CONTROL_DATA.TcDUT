@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="DUT_BSC_CONTROL_DATA" Id="{780bedfd-9726-45fb-b374-d1b14cc03dfc}">
+    <Declaration><![CDATA[TYPE DUT_BSC_CONTROL_DATA :
+STRUCT
+	BSC_AUTO_CONTROL_MODE       : BOOL; // TRUE : AUTO , FALSE: MANUAL
+	BSC_CONTACTORS_ON_OFF		: BOOL; // ALL BMU ON OFF CONTROL IN AUTO MODE
+	BSC_Battery_Idle    		: BOOL;
+	BSC_Battery_Charge          : BOOL;
+	BSC_Battery_Discharge		: BOOL;
+	BSC_Fault_Reset				: BOOL; // BMU FAULT RESET
+	BMU_MANUAL_ON_OFF			: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // BMU INDIVIDUAL ON OFF CONTROL IN MANUAL MODE
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

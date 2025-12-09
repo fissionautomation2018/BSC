@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="DIGITAL_OUTPUT" Id="{65a23ec7-803f-43c2-9b33-3e9136e6f88b}">
+    <Declaration><![CDATA[
+VAR_GLOBAL
+	EL2624_MODULE_DO AT %Q* 			:ARRAY[1..MAX_DO_MODULES_PER_BSC] OF ARRAY[1..8] OF BOOL;
+	EL2624_MODULE_INFODATA_STATE AT %I* :ARRAY[1..MAX_DO_MODULES_PER_BSC] OF UINT;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

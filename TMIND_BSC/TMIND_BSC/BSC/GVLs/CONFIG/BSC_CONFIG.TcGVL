@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="BSC_CONFIG" Id="{188d442b-21cc-4748-a44f-3ec359b860f0}">
+    <Declaration><![CDATA[
+VAR_GLOBAL CONSTANT
+	
+	MAX_NUMBER_OF_BMU 	: INT := 22;
+	MAX_MODULES_PER_BMU : INT := 28;
+	BATTERIES_ARRANGEMENT_PARALLEL : BOOL := TRUE;
+END_VAR
+
+]]></Declaration>
+  </GVL>
+</TcPlcObject>

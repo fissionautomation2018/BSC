@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="DUT_BMU_DATA_TO_DASHBOARD" Id="{04e07835-f029-4cd7-8499-4619314a08c1}">
+    <Declaration><![CDATA[{attribute 'pack_mode' := '1'}
+TYPE DUT_BMU_DATA_TO_DASHBOARD :
+STRUCT
+	
+	// Status Si
+	Main_contactor_closed_status_normal_operation   : BOOL;  // bit0 // 0: Open/1: close
+	Main_contactor_closing_waiting_status 			: BOOL;  // bit1 // 0: Not wait/1: wait for close
+	Current_leak_detection_completed 				: BOOL;	 // bit2 // 0: NOT finished detection/1: waiting TO RETURN from leak detection finished
+	Unit_preparation 								: BOOL;  // bit3 // 0: Not prepared/1: prepared
+	BMU_abnormality 								: BOOL;  // bit4 // 0: Normal/1: Abnormal
+	Pre_charge_circuit_abnormality  				: BOOL;  // bit5 // 0: Normal/1: Abnormal
+	Current_leak_detection 							: BOOL;  // bit6 // 0: Normal/1: Abnormal
+	BMU_life_signal_toggled_at_interval_of_960_ms 	: BOOL;  // bit7 // 0/1 (inverse value is set AT interval OF 960 ms)
+	
+	Unit_SOC_Ah										: REAL; //State of charge of unit in Ah
+	Unit_SOH_Ah										: REAL; //Battery capacity deterioration status of unit
+	Max_Cell_Voltage								: REAL; //Max. voltage value of all cells in unit
+	Min_Cell_Voltage								: REAL; //Min. voltage value of all cells in unit
+	Max_Cell_Temperature							: REAL; //Max. temp. value of all cells in unit
+	Avg_Cell_Temperature							: REAL; //Average temp. value of all cells in unit Note
+	Min_Cell_Temperature							: REAL; //Min. temp. value of all cells in unit
+	Max_Cell_Voltage_Module_No 						: USINT; //Module No. containing max. cell voltage
+	Min_Cell_Voltage_Module_No 						: USINT; //Module No. containing min. cell voltage
+	Max_Cell_Temperature_Module_No 					: USINT; //Module No. containing max. cell temp.
+	Min_Cell_Temperature_Module_No 					: USINT; //Module No. containing min. cell temp.
+	Unit_Charge_Current			   					: REAL; //Charge current value of unit
+	Unit_Discharge_Current							: REAL; //Discharge current value of unit
+	Unit_Voltage									: REAL; //Unit voltage (total voltage value of all cells)
+	Max_Cell_Temperature_2							: REAL; //Max. temp. value of all cells in unit
+	Average_Cell_Temperature_2						: REAL; //Average. temp. value of all cells in unit
+	Min_Cell_Temperature_2							: REAL; //Min. temp. value of all cells in unit
+	Unit_SOC_Percentage								: REAL; //Percentage of state of charge of unit
+	
+	// CMU_Failure_Status_Module_1to56	
+	CMU_Failure_Flag								: ARRAY[1..MAX_MODULES_PER_BMU] OF BOOL;
+	Cell_Failure_Flag								: ARRAY[1..MAX_MODULES_PER_BMU, 1..12] OF BOOL;
+	Cell_Balance_Status								: ARRAY[1..MAX_MODULES_PER_BMU] OF BOOL;
+	Parallel_No_Of_Branch							: USINT; //Parallel no. of modules connected in parallel
+	Data_Aquisition_Location						: USINT; //Module No. of cell voltage/temp. acquisition location
+	Cell_Voltage									: ARRAY[1..MAX_MODULES_PER_BMU,1..12] OF REAL; //Voltage of cell “n”
+	Cell_Temperature								: ARRAY[1..MAX_MODULES_PER_BMU,1..6] OF REAL; //Temp. value (6 points) of thermistor “m”
+	Cell_Temperature_1								: ARRAY[1..MAX_MODULES_PER_BMU,1..13] OF REAL; //Temp. value (13 points) of thermistor “p”
+	
+	// LOCAL CALCULATED DATA
+	BMU_Cell_Balance_Status							 : BOOL; // 0: normal 1: Cell_Balance_active
+	
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

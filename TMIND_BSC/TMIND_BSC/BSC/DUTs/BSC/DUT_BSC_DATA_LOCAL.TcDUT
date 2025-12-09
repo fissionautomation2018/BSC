@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="DUT_BSC_DATA_LOCAL" Id="{4d828e24-a22e-4d01-8ea9-ef4160e18e0e}">
+    <Declaration><![CDATA[TYPE DUT_BSC_DATA_LOCAL :
+STRUCT
+	Heartbeat						: UINT;  // increments by 1 each sec ( Min 1, max 255 )
+	Mode							: UINT;  // BSC state		( Ideal, Normal, Fault )	
+	Contactor_Control				: UINT;  // Contactors state ( Open, Close, Fault )
+	Charge_State					: UINT;  // ( Charging, Discharging )
+	Total_Rack_Count				: UINT;  // Total Number of Racks in System
+	Online_Rack_Count				: UINT;  // Total Number of Racks healthy and connected to system
+	Alarm_Rack_Count				: UINT;  // Total Number of alarm Racks in System
+	Warning_Rack_Count				: UINT;  // Total Number of warning Racks in System
+	Alert_Rack_Count				: UINT;  // Total Number of alert Racks in System
+	Fault_Rack_Count				: UINT;  // Total Number of Faulty Racks in System 
+	Normal_Rack_Count				: UINT;  // Total Number of Normal racks in System
+	Cell_Balance_Rack_Count			: UINT;  // Total Number of Racks in Cell Balancing is active 
+	SOC  							: REAL;  // SOC total of Number of online BMU Ah
+	Min_SOC							: REAL;  // Min SOC in System Ah
+	Min_SOC_Rack_ID					: UINT;  // Rack Number which is having Min SOC in System 
+	Max_SOC							: REAL;  // Max SOC in System Ah
+	Max_SOC_Rack_ID					: UINT;  // Rack Number which is having Max SOC in System 
+	SOH								: REAL;  // SOH total of Number of online BMU Ah
+	Min_SOH							: REAL;  // Min SOH in System Ah
+	Min_SOH_Rack_ID					: UINT;  // Rack Number which is having Min SOH in System 
+	Max_SOH							: REAL;  // Max SOH in System Ah
+	Max_SOH_Rack_ID					: UINT;  // Rack Number which is having Max SOH in System 
+	System_SOC						: REAL;  // System SOC = (SOC/SOH)* 100   
+	Voltage							: REAL;  // System Voltage
+	Charge_Current					: REAL;  // System Charge Current
+	Discharge_Current				: REAL;  // System Discharge Current
+	Power							: REAL;  // System Power
+	Charge_Power_Limit				: REAL;  // System Charge power Limit
+	Charge_Power_Deration_State 	: UINT;  // System Charge power Deration State
+	Discharge_Power_Limit			: REAL;  // System Discharge power Limit
+	Discharge_Power_Deration_State 	: UINT;  // System Discharge Power Deration state
+	Min_Cell_Voltage				: REAL;  // Minimum Cell Voltage in the System
+	Min_Cell_Voltage_Rack_No		: UINT;  // Minimum Cell Volage Consisting Rack Number in system
+	Min_Cell_Voltage_Module_No		: UINT;  // Minimum Cell Volage Consisting Module Number in Rack
+	Max_Cell_Voltage				: REAL;  // Maximum Cell Voltage in the System
+	Max_Cell_Voltage_Rack_No		: UINT;  // Maximum Cell Volage Consisting Rack Number in system
+	Max_Cell_Voltage_Module_No		: UINT;  // Maximum Cell Volage Consisting Module Number in Rack
+	Avg_Cell_Voltage				: REAL;  // Avg Cell Voltage of the system
+	Min_Cell_Temperature			: REAL;  // Minimum Cell Temperature in the system
+	Min_cell_Temperature_Rack_No	: UINT;  // Minimum Cell Temperature Consisting Rack Number in system
+	Min_cell_Temperature_Module_No  : UINT;  // Minimum Cell Temperature Consisting Module Number in Rack
+	Max_Cell_Temperature			: REAL;  // Maximum Cell Temperature in the System
+	Max_cell_Temperature_Rack_No	: UINT;  // Maximum Cell Temperature Consisting Rack Number in system
+	Max_cell_Temperature_Module_No  : UINT;  // Maximum Cell Temperature Consisting Module Number in Rack
+	Avg_Cell_Temperature			: REAL;  // Avg Cell temperature in system
+	
+END_STRUCT
+END_TYPE
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

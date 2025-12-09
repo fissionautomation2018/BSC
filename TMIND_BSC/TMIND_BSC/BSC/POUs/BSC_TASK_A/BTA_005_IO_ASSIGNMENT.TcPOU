@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTA_005_IO_ASSIGNMENT" Id="{b15963f6-ce63-4df7-b553-7f76bfa5c320}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTA_005_IO_ASSIGNMENT
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+//IO variables linking with Global memory variables.]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

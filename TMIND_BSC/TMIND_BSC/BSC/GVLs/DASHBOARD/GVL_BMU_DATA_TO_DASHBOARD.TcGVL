@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_BMU_DATA_TO_DASHBOARD" Id="{eecd1963-b728-4d81-bf0f-2a60ac22c6a5}">
+    <Declaration><![CDATA[{attribute 'qualified_only'}
+VAR_GLOBAL
+	BMU_DATA_TO_DASHBOARD_GVL : ARRAY[1..MAX_NUMBER_OF_BMU] OF DUT_BMU_DATA_TO_DASHBOARD;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

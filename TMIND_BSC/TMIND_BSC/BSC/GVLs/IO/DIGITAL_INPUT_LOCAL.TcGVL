@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="DIGITAL_INPUT_LOCAL" Id="{d2a7f48c-b5dd-4f2f-b203-31a76e3a9adc}">
+    <Declaration><![CDATA[
+VAR_GLOBAL
+	DI_STATUS_LOCAL 				: ARRAY[1..MAX_DI_MODULES_PER_BSC] OF ARRAY[1..16] OF BOOL;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

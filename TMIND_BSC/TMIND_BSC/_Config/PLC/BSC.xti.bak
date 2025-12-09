@@ -1,0 +1,758 @@
+<?xml version="1.0"?>
+<TcSmItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4024.35" ClassName="CNestedPlcProjDef">
+	<DataTypes>
+		<DataType>
+			<Name GUID="{A25AC4E9-5496-53C5-5B50-65B2EFD98FBB}" AutoDeleteType="true">DUT_CAN_RxMessage</Name>
+			<BitSize>80</BitSize>
+			<SubItem>
+				<Name>Frame_cobID</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Frame_data</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000002}">USINT</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>8</Elements>
+				</ArrayInfo>
+				<BitSize>64</BitSize>
+				<BitOffs>16</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
+			<Name GUID="{4908CDF0-F33A-1526-5169-24AC0EF16ADF}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..16] OF DUT_CAN_RxMessage</Name>
+			<BitSize>1280</BitSize>
+			<BaseType GUID="{A25AC4E9-5496-53C5-5B50-65B2EFD98FBB}">DUT_CAN_RxMessage</BaseType>
+			<ArrayInfo>
+				<LBound>1</LBound>
+				<Elements>16</Elements>
+			</ArrayInfo>
+		</DataType>
+		<DataType>
+			<Name GUID="{41B7E1FA-29E7-9FB3-1B04-2B7CDD6E175D}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..4] OF ARRAY [1..16] OF BOOL</Name>
+			<BitSize>512</BitSize>
+			<BaseType GUID="{18071995-0000-0000-0000-000000000030}">BOOL</BaseType>
+			<ArrayInfo>
+				<LBound>1</LBound>
+				<Elements>4</Elements>
+			</ArrayInfo>
+			<ArrayInfo Level="1">
+				<LBound>1</LBound>
+				<Elements>16</Elements>
+			</ArrayInfo>
+		</DataType>
+		<DataType>
+			<Name GUID="{27309956-790C-165B-9452-FE8C4B2C982E}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..4] OF UINT</Name>
+			<BitSize>64</BitSize>
+			<BaseType GUID="{18071995-0000-0000-0000-000000000005}">UINT</BaseType>
+			<ArrayInfo>
+				<LBound>1</LBound>
+				<Elements>4</Elements>
+			</ArrayInfo>
+		</DataType>
+		<DataType>
+			<Name GUID="{0739DC40-55F2-6EB2-628D-90473599B6AA}" AutoDeleteType="true">DUT_CAN_TxMessage</Name>
+			<BitSize>96</BitSize>
+			<SubItem>
+				<Name>Frame_Lenth</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Frame_cobID</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000005}">UINT</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>16</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>Frame_data</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000002}">USINT</Type>
+				<ArrayInfo>
+					<LBound>1</LBound>
+					<Elements>8</Elements>
+				</ArrayInfo>
+				<BitSize>64</BitSize>
+				<BitOffs>32</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
+			<Name GUID="{4CBDD587-AFBD-08B4-97E4-076E11D2FBCB}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..2] OF DUT_CAN_TxMessage</Name>
+			<BitSize>192</BitSize>
+			<BaseType GUID="{0739DC40-55F2-6EB2-628D-90473599B6AA}">DUT_CAN_TxMessage</BaseType>
+			<ArrayInfo>
+				<LBound>1</LBound>
+				<Elements>2</Elements>
+			</ArrayInfo>
+		</DataType>
+		<DataType>
+			<Name GUID="{6CAE2F63-165F-99BF-7F7E-7A7947852414}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..4] OF ARRAY [1..8] OF BOOL</Name>
+			<BitSize>256</BitSize>
+			<BaseType GUID="{18071995-0000-0000-0000-000000000030}">BOOL</BaseType>
+			<ArrayInfo>
+				<LBound>1</LBound>
+				<Elements>4</Elements>
+			</ArrayInfo>
+			<ArrayInfo Level="1">
+				<LBound>1</LBound>
+				<Elements>8</Elements>
+			</ArrayInfo>
+		</DataType>
+	</DataTypes>
+	<Project GUID="{673FA35A-2594-404E-978A-DFD9F70F9DE2}" Name="BSC" PrjFilePath="..\..\BSC\BSC.plcproj" TmcFilePath="..\..\BSC\BSC.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" CopyTmcToTarget="true" SymbolicMapping="true">
+		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="1" TmcPath="BSC\BSC.tmc" TmcHash="{FE10CB9F-3A9A-7CE0-CED9-54638B8CF660}">
+			<Name>BSC Instance</Name>
+			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
+			<Vars VarGrpType="1">
+				<Name>BSC_TASK_A Inputs</Name>
+				<Var>
+					<Name>GVL_CAN_RxMessages.RxQueue_TxCounter</Name>
+					<Type>UINT</Type>
+				</Var>
+				<Var>
+					<Name>GVL_CAN_RxMessages.RxQueue_RxCounter</Name>
+					<Type>UINT</Type>
+				</Var>
+				<Var>
+					<Name>GVL_CAN_RxMessages.RxQueue_NoOfRxMessages</Name>
+					<Type>UINT</Type>
+				</Var>
+				<Var>
+					<Name>GVL_CAN_RxMessages.RxMessages</Name>
+					<Type GUID="{4908CDF0-F33A-1526-5169-24AC0EF16ADF}">ARRAY [1..16] OF DUT_CAN_RxMessage</Type>
+				</Var>
+				<Var>
+					<Name>GVL_CAN_RxMessages.Node_State</Name>
+					<Type>USINT</Type>
+				</Var>
+				<Var>
+					<Name>DIGITAL_INPUT.EL1809_MODULE_DI</Name>
+					<Type GUID="{41B7E1FA-29E7-9FB3-1B04-2B7CDD6E175D}">ARRAY [1..4] OF ARRAY [1..16] OF BOOL</Type>
+				</Var>
+				<Var>
+					<Name>DIGITAL_INPUT.EL1809_MODULE_INFODATA_STATE</Name>
+					<Type GUID="{27309956-790C-165B-9452-FE8C4B2C982E}">ARRAY [1..4] OF UINT</Type>
+				</Var>
+				<Var>
+					<Name>DIGITAL_OUTPUT.EL2624_MODULE_INFODATA_STATE</Name>
+					<Type GUID="{27309956-790C-165B-9452-FE8C4B2C982E}">ARRAY [1..4] OF UINT</Type>
+				</Var>
+			</Vars>
+			<Vars VarGrpType="2" AreaNo="1">
+				<Name>BSC_TASK_A Outputs</Name>
+				<Var>
+					<Name>GVL_CAN_TxMessages.TxQueue_TxCounter</Name>
+					<Type>UINT</Type>
+				</Var>
+				<Var>
+					<Name>GVL_CAN_TxMessages.TxQueue_RxCounter</Name>
+					<Type>UINT</Type>
+				</Var>
+				<Var>
+					<Name>GVL_CAN_TxMessages.TxQueue_NoOfRxMessages</Name>
+					<Type>UINT</Type>
+				</Var>
+				<Var>
+					<Name>GVL_CAN_TxMessages.TxMessages</Name>
+					<Type GUID="{4CBDD587-AFBD-08B4-97E4-076E11D2FBCB}">ARRAY [1..2] OF DUT_CAN_TxMessage</Type>
+				</Var>
+				<Var>
+					<Name>DIGITAL_OUTPUT.EL2624_MODULE_DO</Name>
+					<Type GUID="{6CAE2F63-165F-99BF-7F7E-7A7947852414}">ARRAY [1..4] OF ARRAY [1..8] OF BOOL</Type>
+				</Var>
+			</Vars>
+			<UnrestoredVarLinks ImportTime="2023-06-16T20:21:29">
+				<OwnerA Name="InputDst" Prefix="TIPC^BSC^BSC Instance" Type="1">
+					<OwnerB Name="TIID^Device 1 (EL6751)^Box 1 (CANopen Slave)">
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 1^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 1^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 1^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 1^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 1^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 1^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 1^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[1,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 1^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 10^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 10^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 10^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 10^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 10^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 10^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 10^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[10,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 10^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 11^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 11^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 11^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 11^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 11^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 11^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 11^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[11,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 11^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 12^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 12^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 12^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 12^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 12^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 12^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 12^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[12,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 12^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 13^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 13^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 13^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 13^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 13^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 13^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 13^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[13,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 13^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 14^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 14^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 14^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 14^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 14^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 14^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 14^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[14,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 14^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 15^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 15^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 15^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 15^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 15^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 15^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 15^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[15,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 15^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 16^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 16^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 16^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 16^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 16^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 16^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 16^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[16,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 16^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 17^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 17^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 17^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 17^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 17^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 17^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 17^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[17,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 17^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 18^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 18^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 18^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 18^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 18^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 18^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 18^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[18,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 18^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 19^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 19^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 19^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 19^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 19^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 19^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 19^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[19,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 19^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 2^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 2^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 2^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 2^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 2^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 2^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 2^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[2,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 2^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 20^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 20^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 20^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 20^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 20^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 20^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 20^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[20,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 20^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 21^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 21^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 21^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 21^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 21^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 21^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 21^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[21,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 21^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 22^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 22^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 22^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 22^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 22^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 22^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 22^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[22,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 22^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 23^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 23^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 23^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 23^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 23^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 23^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 23^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[23,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 23^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 24^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 24^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 24^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 24^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 24^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 24^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 24^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[24,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 24^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 25^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 25^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 25^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 25^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 25^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 25^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 25^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[25,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 25^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 26^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 26^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 26^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 26^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 26^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 26^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 26^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[26,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 26^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 27^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 27^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 27^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 27^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 27^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 27^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 27^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[27,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 27^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 28^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 28^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 28^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 28^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 28^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 28^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 28^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[28,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 28^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 29^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 29^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 29^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 29^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 29^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 29^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 29^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[29,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 29^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 3^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 3^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 3^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 3^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 3^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 3^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 3^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[3,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 3^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 30^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 30^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 30^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 30^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 30^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 30^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 30^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[30,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 30^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 31^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 31^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 31^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 31^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 31^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 31^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 31^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[31,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 31^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 32^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 32^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 32^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 32^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 32^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 32^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 32^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[32,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 32^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 4^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 4^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 4^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 4^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 4^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 4^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 4^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[4,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 4^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 5^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 5^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 5^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 5^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 5^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 5^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 5^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[5,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 5^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 6^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 6^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 6^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 6^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 6^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 6^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 6^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[6,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 6^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 7^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 7^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 7^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 7^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 7^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 7^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 7^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[7,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 7^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 8^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 8^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 8^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 8^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 8^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 8^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 8^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[8,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 8^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 9^Inputs^DATA_FRAME[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 9^Inputs^DATA_FRAME[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 9^Inputs^DATA_FRAME[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 9^Inputs^DATA_FRAME[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 9^Inputs^DATA_FRAME[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 9^Inputs^DATA_FRAME[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 9^Inputs^DATA_FRAME[7]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Data_Frame[9,8]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="TxPDO 9^Inputs^DATA_FRAME[8]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA[1]^Node_State" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="Inputs^NodeState" RestoreInfo="ANotFound"/>
+					</OwnerB>
+				</OwnerA>
+			</UnrestoredVarLinks>
+			<UnrestoredVarLinks ImportTime="2023-06-27T15:26:10">
+				<OwnerA Name="InputDst" Prefix="TIPC^BSC^BSC Instance" Type="1">
+					<OwnerB Name="TIID^Device 2 (EtherCAT)^Term 3 (EK1200)^Term 4 (EL1809)">
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[10]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 10^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[11]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 11^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[12]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 12^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[13]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 13^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[14]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 14^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[15]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 15^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[16]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 16^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[1]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 1^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[2]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 2^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[3]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 3^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[4]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 4^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[5]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 5^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[6]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 6^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[7]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 7^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[8]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 8^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_1_DI[9]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 9^Input" Size="1" RestoreInfo="ANotFound"/>
+					</OwnerB>
+					<OwnerB Name="TIID^Device 2 (EtherCAT)^Term 3 (EK1200)^Term 5 (EL1809)">
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[10]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 10^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[11]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 11^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[12]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 12^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[13]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 13^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[14]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 14^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[15]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 15^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[16]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 16^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[1]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 1^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[2]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 2^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[3]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 3^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[4]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 4^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[5]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 5^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[6]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 6^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[7]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 7^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[8]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 8^Input" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_INPUT.EL1809_MODULE_2_DI[9]" TypeA="BOOL" InOutA="0" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 9^Input" Size="1" RestoreInfo="ANotFound"/>
+					</OwnerB>
+				</OwnerA>
+			</UnrestoredVarLinks>
+			<UnrestoredVarLinks ImportTime="2023-06-27T15:27:51">
+				<OwnerA Name="OutputSrc" Prefix="TIPC^BSC^BSC Instance" Type="2">
+					<OwnerB Name="TIID^Device 2 (EtherCAT)^Term 3 (EK1200)^Term 6 (EL2088)">
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_2_DO[1]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 1^Output" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_2_DO[2]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 2^Output" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_2_DO[3]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 3^Output" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_2_DO[4]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 4^Output" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_2_DO[5]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 5^Output" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_2_DO[6]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 6^Output" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_2_DO[7]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 7^Output" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_2_DO[8]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 8^Output" Size="1" RestoreInfo="ANotFound"/>
+					</OwnerB>
+					<OwnerB Name="TIID^Device 2 (EtherCAT)^Term 3 (EK1200)^Term 7 (EL2088)">
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_1_DO[1]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 1^Output" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_1_DO[2]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 2^Output" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_1_DO[3]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 3^Output" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_1_DO[4]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 4^Output" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_1_DO[5]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 5^Output" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_1_DO[6]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 6^Output" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_1_DO[7]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 7^Output" Size="1" RestoreInfo="ANotFound"/>
+						<Link VarA="DIGITAL_OUTPUT.EL2088_MODULE_1_DO[8]" TypeA="BOOL" InOutA="1" GuidA="{18071995-0000-0000-0000-000000000030}" VarB="Channel 8^Output" Size="1" RestoreInfo="ANotFound"/>
+					</OwnerB>
+				</OwnerA>
+			</UnrestoredVarLinks>
+			<UnrestoredVarLinks ImportTime="2024-06-08T12:37:59">
+				<OwnerA Name="InputDst" Prefix="TIPC^BSC^BSC Instance" Type="1">
+					<OwnerB Name="TIID^Device 2 (EL6751)^Box 4 (CAN Interface)">
+						<Link VarA="GVL_CAN_RxMessages.BMU_CAN_DATA_GVL[1]^cob_id" TypeA="UINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessages" GuidA="{18071995-0000-0000-0000-000000000005}" VarB="Inputs^RxQueue^RxMessages[0]^cobId" RestoreInfo="ANotFound"/>
+					</OwnerB>
+				</OwnerA>
+			</UnrestoredVarLinks>
+			<UnrestoredVarLinks ImportTime="2024-06-08T13:30:30">
+				<OwnerA Name="InputDst" Prefix="TIPC^BSC^BSC Instance" Type="1">
+					<OwnerB Name="TIID^Device 2 (EL6751)^Box 4 (CAN Interface)">
+						<Link VarA="GVL_CAN_RxMessages.RxMessages[0]^Frame_cobID" TypeA="UINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessage" GuidA="{18071995-0000-0000-0000-000000000005}" VarB="Inputs^RxQueue^RxMessages[0]^cobId" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.RxMessages[0]^Frame_data[0]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessage" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="Inputs^RxQueue^RxMessages[0]^data[0]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.RxMessages[0]^Frame_data[1]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessage" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="Inputs^RxQueue^RxMessages[0]^data[1]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.RxMessages[0]^Frame_data[2]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessage" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="Inputs^RxQueue^RxMessages[0]^data[2]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.RxMessages[0]^Frame_data[3]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessage" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="Inputs^RxQueue^RxMessages[0]^data[3]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.RxMessages[0]^Frame_data[4]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessage" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="Inputs^RxQueue^RxMessages[0]^data[4]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.RxMessages[0]^Frame_data[5]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessage" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="Inputs^RxQueue^RxMessages[0]^data[5]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.RxMessages[0]^Frame_data[6]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessage" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="Inputs^RxQueue^RxMessages[0]^data[6]" RestoreInfo="ANotFound"/>
+						<Link VarA="GVL_CAN_RxMessages.RxMessages[0]^Frame_data[7]" TypeA="USINT" InOutA="0" ParentTypeA="DUT_CAN_RxMessage" GuidA="{18071995-0000-0000-0000-000000000002}" VarB="Inputs^RxQueue^RxMessages[0]^data[7]" RestoreInfo="ANotFound"/>
+					</OwnerB>
+				</OwnerA>
+			</UnrestoredVarLinks>
+			<Contexts>
+				<Context>
+					<Id NeedCalleeCall="true">0</Id>
+					<Name>BSC_TASK_A</Name>
+					<ManualConfig>
+						<OTCID>#x02010040</OTCID>
+					</ManualConfig>
+					<Priority>1</Priority>
+					<CycleTime>10000000</CycleTime>
+				</Context>
+				<Context>
+					<Id NeedCalleeCall="true">1</Id>
+					<Name>BSC_TASK_B</Name>
+					<ManualConfig>
+						<OTCID>#x02010050</OTCID>
+					</ManualConfig>
+					<Priority>2</Priority>
+					<CycleTime>10000000</CycleTime>
+				</Context>
+				<Context>
+					<Id NeedCalleeCall="true">2</Id>
+					<Name>BSC_TASK_C</Name>
+					<ManualConfig>
+						<OTCID>#x02010060</OTCID>
+					</ManualConfig>
+					<Priority>3</Priority>
+					<CycleTime>10000000</CycleTime>
+				</Context>
+				<Context>
+					<Id NeedCalleeCall="true">3</Id>
+					<Name>BSC_TASK_X</Name>
+					<ManualConfig>
+						<OTCID>#x02010070</OTCID>
+					</ManualConfig>
+					<Priority>4</Priority>
+					<CycleTime>1000000000</CycleTime>
+				</Context>
+				<Context>
+					<Id NeedCalleeCall="true">4</Id>
+					<Name>PLANT_CONTROL</Name>
+					<ManualConfig>
+						<OTCID>#x02010030</OTCID>
+					</ManualConfig>
+					<Priority>5</Priority>
+					<CycleTime>10000000</CycleTime>
+				</Context>
+				<Context>
+					<Id NeedCalleeCall="true">5</Id>
+					<Name>PlcTask</Name>
+					<ManualConfig>
+						<OTCID>#x02010080</OTCID>
+					</ManualConfig>
+					<Priority>20</Priority>
+					<CycleTime>10000000</CycleTime>
+				</Context>
+			</Contexts>
+			<TaskPouOids>
+				<TaskPouOid Prio="1" OTCID="#x08502002"/>
+				<TaskPouOid Prio="2" OTCID="#x08502003"/>
+				<TaskPouOid Prio="3" OTCID="#x08502004"/>
+				<TaskPouOid Prio="4" OTCID="#x08502005"/>
+				<TaskPouOid Prio="5" OTCID="#x08502001"/>
+				<TaskPouOid Prio="20" OTCID="#x08502006"/>
+			</TaskPouOids>
+		</Instance>
+	</Project>
+	<Mappings>
+		<OwnerA Name="BSC Instance">
+			<OwnerB Name="TIID^Device 2 (EL6751)^Box 4 (CAN Interface)">
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.Node_State" VarB="Inputs^NodeState"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[10]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[9]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[10]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[9]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[10]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[9]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[10]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[9]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[10]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[9]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[10]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[9]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[10]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[9]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[10]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[9]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[10]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[9]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[11]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[10]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[11]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[10]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[11]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[10]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[11]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[10]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[11]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[10]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[11]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[10]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[11]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[10]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[11]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[10]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[11]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[10]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[12]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[11]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[12]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[11]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[12]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[11]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[12]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[11]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[12]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[11]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[12]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[11]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[12]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[11]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[12]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[11]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[12]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[11]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[13]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[12]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[13]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[12]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[13]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[12]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[13]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[12]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[13]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[12]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[13]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[12]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[13]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[12]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[13]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[12]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[13]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[12]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[14]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[13]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[14]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[13]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[14]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[13]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[14]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[13]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[14]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[13]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[14]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[13]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[14]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[13]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[14]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[13]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[14]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[13]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[15]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[14]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[15]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[14]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[15]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[14]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[15]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[14]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[15]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[14]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[15]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[14]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[15]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[14]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[15]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[14]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[15]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[14]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[16]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[15]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[16]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[15]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[16]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[15]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[16]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[15]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[16]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[15]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[16]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[15]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[16]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[15]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[16]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[15]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[16]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[15]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[1]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[0]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[1]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[0]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[1]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[0]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[1]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[0]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[1]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[0]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[1]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[0]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[1]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[0]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[1]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[0]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[1]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[0]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[2]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[1]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[2]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[1]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[2]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[1]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[2]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[1]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[2]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[1]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[2]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[1]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[2]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[1]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[2]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[1]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[2]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[1]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[3]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[2]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[3]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[2]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[3]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[2]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[3]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[2]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[3]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[2]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[3]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[2]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[3]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[2]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[3]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[2]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[3]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[2]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[4]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[3]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[4]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[3]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[4]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[3]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[4]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[3]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[4]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[3]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[4]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[3]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[4]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[3]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[4]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[3]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[4]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[3]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[5]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[4]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[5]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[4]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[5]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[4]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[5]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[4]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[5]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[4]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[5]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[4]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[5]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[4]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[5]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[4]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[5]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[4]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[6]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[5]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[6]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[5]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[6]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[5]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[6]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[5]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[6]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[5]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[6]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[5]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[6]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[5]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[6]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[5]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[6]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[5]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[7]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[6]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[7]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[6]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[7]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[6]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[7]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[6]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[7]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[6]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[7]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[6]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[7]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[6]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[7]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[6]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[7]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[6]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[8]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[7]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[8]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[7]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[8]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[7]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[8]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[7]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[8]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[7]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[8]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[7]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[8]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[7]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[8]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[7]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[8]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[7]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[9]^Frame_cobID" VarB="Inputs^RxQueue^RxMessages[8]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[9]^Frame_data[1]" VarB="Inputs^RxQueue^RxMessages[8]^data[0]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[9]^Frame_data[2]" VarB="Inputs^RxQueue^RxMessages[8]^data[1]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[9]^Frame_data[3]" VarB="Inputs^RxQueue^RxMessages[8]^data[2]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[9]^Frame_data[4]" VarB="Inputs^RxQueue^RxMessages[8]^data[3]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[9]^Frame_data[5]" VarB="Inputs^RxQueue^RxMessages[8]^data[4]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[9]^Frame_data[6]" VarB="Inputs^RxQueue^RxMessages[8]^data[5]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[9]^Frame_data[7]" VarB="Inputs^RxQueue^RxMessages[8]^data[6]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxMessages[9]^Frame_data[8]" VarB="Inputs^RxQueue^RxMessages[8]^data[7]"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxQueue_NoOfRxMessages" VarB="Inputs^RxQueue^NoOfRxMessages"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxQueue_RxCounter" VarB="Inputs^RxQueue^RxCounter"/>
+				<Link VarA="BSC_TASK_A Inputs^GVL_CAN_RxMessages.RxQueue_TxCounter" VarB="Inputs^RxQueue^TxCounter"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[1]^Frame_Lenth" VarB="Outputs^TxQueue^TxMessages[0]^length"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[1]^Frame_cobID" VarB="Outputs^TxQueue^TxMessages[0]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[1]^Frame_data[1]" VarB="Outputs^TxQueue^TxMessages[0]^data[0]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[1]^Frame_data[2]" VarB="Outputs^TxQueue^TxMessages[0]^data[1]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[1]^Frame_data[3]" VarB="Outputs^TxQueue^TxMessages[0]^data[2]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[1]^Frame_data[4]" VarB="Outputs^TxQueue^TxMessages[0]^data[3]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[1]^Frame_data[5]" VarB="Outputs^TxQueue^TxMessages[0]^data[4]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[1]^Frame_data[6]" VarB="Outputs^TxQueue^TxMessages[0]^data[5]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[1]^Frame_data[7]" VarB="Outputs^TxQueue^TxMessages[0]^data[6]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[1]^Frame_data[8]" VarB="Outputs^TxQueue^TxMessages[0]^data[7]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[2]^Frame_Lenth" VarB="Outputs^TxQueue^TxMessages[1]^length"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[2]^Frame_cobID" VarB="Outputs^TxQueue^TxMessages[1]^cobId" Size="16"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[2]^Frame_data[1]" VarB="Outputs^TxQueue^TxMessages[1]^data[0]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[2]^Frame_data[2]" VarB="Outputs^TxQueue^TxMessages[1]^data[1]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[2]^Frame_data[3]" VarB="Outputs^TxQueue^TxMessages[1]^data[2]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[2]^Frame_data[4]" VarB="Outputs^TxQueue^TxMessages[1]^data[3]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[2]^Frame_data[5]" VarB="Outputs^TxQueue^TxMessages[1]^data[4]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[2]^Frame_data[6]" VarB="Outputs^TxQueue^TxMessages[1]^data[5]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[2]^Frame_data[7]" VarB="Outputs^TxQueue^TxMessages[1]^data[6]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxMessages[2]^Frame_data[8]" VarB="Outputs^TxQueue^TxMessages[1]^data[7]"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxQueue_NoOfRxMessages" VarB="Outputs^TxQueue^NoOfTxMessages"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxQueue_RxCounter" VarB="Outputs^TxQueue^RxCounter"/>
+				<Link VarA="BSC_TASK_A Outputs^GVL_CAN_TxMessages.TxQueue_TxCounter" VarB="Outputs^TxQueue^TxCounter"/>
+			</OwnerB>
+		</OwnerA>
+	</Mappings>
+</TcSmItem>

@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <DUT Name="DUT_BMU_READ_DATA_INPUT" Id="{05c579d4-8f73-4fec-a0da-7c370002162f}">
+    <Declaration><![CDATA[TYPE DUT_BMU_READ_DATA_INPUT :
+STRUCT	
+	syn_counter                                      :USINT;  // syn counter in [1,1] for the BMU.
+	Status 											: USINT; //Unit contactor/abnormality info.
+	Final_Charge_or_Discharge_info 					: USINT; //Status display of final charge/ discharge
+	Overcharge_or_Overdischarge_or_Overtemperature 	: USINT; //Status display of overcharge/overdischarge/overtemp.
+	Unit_SOC										: UINT; //State of charge of unit
+	Unit_SOH										: UINT; //Battery capacity deterioration status of unit
+	Max_Cell_Voltage   								: UINT; //Max. voltage value of all cells in unit
+	Min_Cell_Voltage								: UINT; //Min. voltage value of all cells in unit
+	Max_Cell_Temperature							: USINT; //Max. temp. value of all cells in unit
+	Avg_Cell_Temperature							: USINT; //Average temp. value of all cells in unit Note
+	Min_Cell_Temperature							: USINT; //Min. temp. value of all cells in unit
+	Max_Cell_Voltage_Module_No 						: USINT; //Module No. containing max. cell voltage
+	Min_Cell_Voltage_Module_No 						: USINT; //Module No. containing min. cell voltage
+	Max_Cell_Temperature_Module_No 					: USINT; //Module No. containing max. cell temp.
+	Min_Cell_Temperature_Module_No 					: USINT; //Module No. containing min. cell temp.
+	Unit_Charge_Current			   					: UINT; //Charge current value of unit
+	Unit_Discharge_Current							: UINT; //Discharge current value of unit
+	Unit_Voltage									: UINT; //Unit voltage (total voltage value of all cells)
+	BMU_Status_Supplemental_Information				: USINT; //Low power mode /overcurrent / BMU shutdown permission / pre-charge contactor state / current leak detection /current detection / SDC state
+	Max_Cell_Temperature_2							: INT; //Max. temp. value of all cells in unit
+	Average_Cell_Temperature_2						: INT; //Average. temp. value of all cells in unit
+	Min_Cell_Temperature_2							: INT; //Min. temp. value of all cells in unit
+	BMU_Abnormality_Detail							: USINT; //BMU abnormality component and detailed information
+	Unit_SOC_Percentage								: USINT; //Percentage of state of charge of unit
+	CMU_Failure_Status_Module_1to22					: UDINT; //Bit used to display failed CMU
+	CMU_Failure_Status_Module_23to28				: BYTE; //Bit used to display failed CMU
+	CMU_Failure_Status_Module_29to50				: UDINT; //Bit used to display failed CMU
+	CMU_Failure_Status_Module_51to56				: BYTE; //Bit used to display failed CMU
+	Module_Cell_Failure_or_Balance_Status			: ARRAY[1..MAX_MODULES_PER_BMU] OF UINT; //Bit used to display failed cell in module and presence of balance discharge
+	BMU_Abnormality_Detail_2_BYTE_2					: USINT;
+	BMU_Abnormality_Detail_2_BYTE_3					: USINT;
+	BMU_Abnormality_Detail_2_BYTE_4					: USINT;
+	BMU_Abnormality_Detail_2_BYTE_5					: USINT;
+	Parallel_No_Of_Branch							: USINT; //Parallel no. of modules connected in parallel
+	Data_Aquisition_Location						: USINT; //Module No. of cell voltage/temp. acquisition location
+	Cell_Voltage									: ARRAY[1..12] OF UINT; //Voltage of cell “n”
+	Cell_Temperature								: ARRAY[1..6] OF SINT; //Temp. value (6 points) of thermistor “m”
+	Cell_Temperature_1								: ARRAY[1..13] OF SINT; //Temp. value (13 points) of thermistor “p”
+	CMU_ID											: BYTE;
+	CMU_Serial_No									: UDINT;
+	CMU_Lot_No										: UDINT;
+		
+END_STRUCT
+END_TYPE
+
+]]></Declaration>
+  </DUT>
+</TcPlcObject>

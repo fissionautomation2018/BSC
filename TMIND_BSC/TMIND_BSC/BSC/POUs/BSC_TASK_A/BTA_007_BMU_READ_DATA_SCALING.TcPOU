@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTA_007_BMU_READ_DATA_SCALING" Id="{559a1ecd-480a-4520-a5cd-4f4f7300df52}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTA_007_BMU_READ_DATA_SCALING
+VAR
+	BMU_J : INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+FOR BMU_J := 1 TO MAX_NUMBER_OF_BMU DO
+	BTA_007_BMU_READ_DATA_SCALING_FB[BMU_J](BMU_DATA_INPUT :=BMU_READ_DATA_INPUT_GVL[BMU_J] , 
+					  BMU_DATA_LOCAL =>BMU_READ_DATA_LOCAL_GVL[BMU_J]);
+END_FOR
+
+]]></ST>
+    </Implementation>
+    <LineIds Name="BTA_007_BMU_READ_DATA_SCALING">
+      <LineId Id="3" Count="4" />
+      <LineId Id="13" Count="0" />
+      <LineId Id="2" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FC_REAL_TO_INT" Id="{9671e973-be6c-4e76-815b-54e25b651b1c}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION FC_REAL_TO_INT : INT
+VAR_INPUT
+	REAL_VALUE : REAL;
+END_VAR
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[FC_REAL_TO_INT := REAL_TO_INT(REAL_VALUE*100);]]></ST>
+    </Implementation>
+    <LineIds Name="FC_REAL_TO_INT">
+      <LineId Id="7" Count="0" />
+    </LineIds>
+  </POU>
+</TcPlcObject>

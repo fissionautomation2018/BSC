@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FC_SORTING_ALGORITHM" Id="{9f6d65a3-36dd-4c8c-b1e7-77bfbecbb5e0}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION FC_SORTING_ALGORITHM 
+VAR_INPUT
+	unsortedArray	: ARRAY[1..MAX_NUMBER_OF_BMU] OF  DUT_ARRAY_VAL_INDEX ;
+	State_Flag		: BOOL;//True = Charging,False = Discharging
+END_VAR
+VAR
+	I: UINT:=1;
+	J: UINT:=1;
+	temp_Value: REAL := 1;
+ 	temp_Index: UINT := 1;
+	Before_sorting	: ARRAY[1..MAX_NUMBER_OF_BMU] OF  DUT_ARRAY_VAL_INDEX ;
+	
+END_VAR
+VAR_OUTPUT
+	 sortedArray: ARRAY[1..MAX_NUMBER_OF_BMU] OF DUT_ARRAY_VAL_INDEX;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+////////////////////////////////////////////////////////////////////////////
+// 1st part of code is for charging It will sorted the values into ascending order
+////////////////////////////////////////////////////////////////////////////
+
+IF State_Flag=TRUE  THEN
+    FOR I := 1 TO NUMBER_OF_BMU DO
+         FOR J := 1 TO NUMBER_OF_BMU DO
+		    IF unsortedArray[I].Unit_Voltage_Value > unsortedArray[J].Unit_Voltage_Value THEN
+				temp_Value := unsortedArray[I].Unit_Voltage_Value;
+				unsortedArray[I].Unit_Voltage_Value := unsortedArray[J].Unit_Voltage_Value;
+				unsortedArray[J].Unit_Voltage_Value := temp_Value;
+				
+				temp_Index := unsortedArray[I].Index;
+				unsortedArray[I].Index := unsortedArray[J].Index;
+				unsortedArray[J].Index := temp_Index;
+			END_IF
+         END_FOR
+     END_FOR
+	FOR I := 1 TO NUMBER_OF_BMU DO
+		sortedArray[I].Unit_Voltage_Value := unsortedArray[I].Unit_Voltage_Value;
+		sortedArray[I].Index := unsortedArray[I].Index;
+	END_FOR
+END_IF
+
+////////////////////////////////////////////////////////////////////////////
+// 2nd part of code is for discharging It will sorted the values into descending order
+///////////////////////////////////////////////////////////////////////////
+IF State_Flag=FALSE  THEN
+    FOR I := 1 TO NUMBER_OF_BMU DO
+         FOR J := 1 TO NUMBER_OF_BMU DO
+		    IF unsortedArray[I].Unit_Voltage_Value < unsortedArray[J].Unit_Voltage_Value THEN
+				temp_Value := unsortedArray[I].Unit_Voltage_Value;
+				unsortedArray[I].Unit_Voltage_Value := unsortedArray[J].Unit_Voltage_Value;
+				unsortedArray[J].Unit_Voltage_Value := temp_Value;
+				
+				temp_Index := unsortedArray[I].Index;
+				unsortedArray[I].Index := unsortedArray[J].Index;
+				unsortedArray[J].Index := temp_Index;
+			END_IF
+         END_FOR
+     END_FOR
+	FOR I := 1 TO NUMBER_OF_BMU DO
+		sortedArray[I].Unit_Voltage_Value := unsortedArray[I].Unit_Voltage_Value;
+		sortedArray[I].Index := unsortedArray[I].Index;
+	END_FOR
+END_IF]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

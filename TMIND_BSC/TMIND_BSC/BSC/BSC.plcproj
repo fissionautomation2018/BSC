@@ -1,0 +1,567 @@
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <FileVersion>1.0.0.0</FileVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{673fa35a-2594-404e-978a-dfd9f70f9de2}</ProjectGuid>
+    <SubObjectsSortedByName>True</SubObjectsSortedByName>
+    <DownloadApplicationInfo>true</DownloadApplicationInfo>
+    <WriteProductVersion>true</WriteProductVersion>
+    <GenerateTpy>false</GenerateTpy>
+    <Name>BSC</Name>
+    <ProgramVersion>3.1.4023.0</ProgramVersion>
+    <Application>{ecb3c3f5-25eb-4db3-9469-b0d798e1e53b}</Application>
+    <TypeSystem>{daad08e5-fa68-4c39-a6cb-701484410a7a}</TypeSystem>
+    <Implicit_Task_Info>{36b23ba0-95e9-4cb7-ade8-7c0433b6f570}</Implicit_Task_Info>
+    <Implicit_KindOfTask>{2e1f80e7-bacd-4443-9f9c-58999b38c096}</Implicit_KindOfTask>
+    <Implicit_Jitter_Distribution>{19524fa1-f6fb-4c36-a5fe-1eeb11ffbac5}</Implicit_Jitter_Distribution>
+    <LibraryReferences>{3d72ae2a-4534-400e-ae60-e06c41d3e250}</LibraryReferences>
+    <Released>false</Released>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="BSC_TASK_A.TcTTO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="BSC_TASK_B.TcTTO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="BSC_TASK_C.TcTTO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="BSC_TASK_X.TcTTO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="CheckDivDInt.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="CheckDivLInt.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="CheckDivLReal.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="CheckDivReal.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\BMU\DUT_BMU_READ_DATA_INPUT.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\BMU\DUT_BMU_READ_DATA_LOCAL.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\BMU\DUT_BMU_WRITE_DATA_LOCAL.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\BMU\DUT_BMU_WRITE_DATA_OUTPUT.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\BSC\DUT_ARRAY_VAL_INDEX.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\BSC\DUT_BMU_ON_OFF_INTERLOCK_1.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\BSC\DUT_BMU_ON_OFF_INTERLOCK_2.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\BSC\DUT_BSC_CONTROL_DATA_LOCAL.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\BSC\DUT_BSC_READ_DATA_LOCAL.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\CAN\DUT_CAN_TxMessage.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\CAN\DUT_CAN_TxMessages.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\CAN\DUT_EL6751_CAN_STATE.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\CAN\DUT_CAN_NODE_STATE.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\CAN\DUT_CAN_RxMessage.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\CSV\DUT_CSV_Column_Data.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\CAN\DUT_CAN_RxMessages.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\DASHBOARD\DUT_BMU_ALARM_TO_DASHBOARD.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\DASHBOARD\DUT_BMU_DATA_TO_DASHBOARD.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\DASHBOARD\DUT_BSC_ALARM_TO_DASHBOARD.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\DASHBOARD\DUT_BSC_DATA_TO_DASHBOARD.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="DUTs\DASHBOARD\DUT_DASHBOARD_TO_BSC.TcDUT">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="GVLs\BMU\GVL_BMU_DATA.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\BSC\GVL_BSC_DATA.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\BTA_GVL\GVL_BTA_005_BMU_INITILUIZATION.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\BTA_GVL\GVL_BTA_FB_009_PROTECTION.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\BTA_GVL\GVL_BTA_FB_009_PROTECTION_BYPASS.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\BTA_GVL\GVL_BTA_FB_010_CONTROL.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\BTA_GVL\GVL_BTA_FB_011_CAN_DATA_WRITE.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\BTA_GVL\GVL_BTA_FB_INSTANCES.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\BTA_GVL\GVL_CSV_VARIABLES.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\BTA_GVL\GVL_BTA_002_HARDWARE_DIAGNOSTICS.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\BTB_GVL\GVL_BTB_FB_INSTANCES.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\BTC_GVL\GVL_BTC_FB_INSTANCES.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\CAN_DATA\GVL_CAN_RxMessages.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\CAN_DATA\GVL_CAN_TxMessages.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\CONFIG\GVL_BSC_CONFIG.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\CONFIG\GVL_CAN_CONFIG.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\CONFIG\GVL_IO_CONFIG.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\DASHBOARD\FAULT_ALARM\GVL_FAULT_ALARM.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\DASHBOARD\GVL_BMU_DATA_TO_DASHBOARD.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\DASHBOARD\GVL_BSC_DATA_TO_DASHBOARD.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\DASHBOARD\GVL_DASHBOARD_TO_BSC.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\IO\DIGITAL_INPUT.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\IO\DIGITAL_INPUT_LOCAL.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\IO\DIGITAL_OUPUT_LOCAL.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\IO\DIGITAL_OUTPUT.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="GVLs\MODBUS_SERVER\GVL.TcGVL">
+      <SubType>Code</SubType>
+      <LinkAlways>true</LinkAlways>
+    </Compile>
+    <Compile Include="PLANT_CONTROL.TcTTO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="PlcTask.TcTTO">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_PPC_TASK\PLANT_CONTROL_001.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_A\BTA_001_MAIN.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_A\BTA_002_HARDWARE_DIAGNOSTICS.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_A\BTA_003_CONFIG_FILE_READING.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_A\BTA_004_INITIALIZATION.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_A\BTA_005_1_IO_ASSIGNMENT.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_A\BTA_005_2_BMU_INITILIZATION.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_A\BTA_005_3_CAN_READ_DATA_ORGANIZING.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_A\BTA_012_CAN_WRITE_DATA_ORGANIZING.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_A\BTA_006_BMU_READ_DATA_ORGANIZING.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_A\BTA_007_BMU_READ_DATA_SCALING.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_A\BTA_008_MEASUREMENTS.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_A\BTA_009_PROTECTION.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_A\BTA_010_BMU_CONTROL.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_A\BTA_011_BMU_CAN_DATA_WRITE.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_B\BTB_001_MAIN.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_B\BTB_002_MODBUS_Input_Coils.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_B\BTB_003_MODBUS_Output_Coils.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_B\BTB_004_MODBUS_Input_Registers.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_B\BTB_005_MODBUS_Output_Registers.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_C\BTC_001_MAIN.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_C\BTC_002_BSC_TO_HMI_DATA.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_C\BTC_003_HMI_TO_BSC_DATA.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\BSC_TASK_X\BTX_001_MAIN.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_002_HARDWARE_DIAGNOSTICS\FB_002_CAN_NODE_DIAGNOSTICS.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_002_HARDWARE_DIAGNOSTICS\FB_002_EL6751_CAN_STATE_DIAGNOSTICS.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_002_HARDWARE_DIAGNOSTICS\FB_002_DIGITAL_IO_DIAGNOSTICS.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_003_CONFIG_FILE_READING\FB_CSV_File_Read.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_005_BMU_INITIALIZATION\FB_005_BMU_ID_ASSIGNMENT.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_005_BMU_INITIALIZATION\FB_005_BMU_POWER_ON_OFF.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_006_BMU_DATA_ORGANIZING\FB_006_BMU_HEART_BEAT_CHECK.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_006_BMU_DATA_ORGANIZING\FB_006_CAN_READ_DATA_ORGANIZING.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_007_BMU_DATA_SCALING\FB_007_BMU_READ_DATA_SCALING.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_008_MEASUREMENT\FB_008_CELL_TEMPERATURE_CALCULATION.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_008_MEASUREMENT\FB_008_CELL_VOLTAGE_CALCULATION.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_008_MEASUREMENT\FB_008_P_CHARGE_AND_DISCHARGE_LIMIT.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_008_MEASUREMENT\FB_008_RACK_COUNT.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_008_MEASUREMENT\FB_008_SOC_CALCULATION.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_008_MEASUREMENT\FB_008_SOH_CALCULATION.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_008_MEASUREMENT\FB_008_SYSTEM_SOC_V_I_P_CALCULATION.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\CHARGE\FB_009_FINAL_CHARGE_DETECTION.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\CHARGE\FB_009_NEARLY_FINAL_CHARGE_DETECTION.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\CHARGE\FB_009_OVER_CHARGE_ALERT.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\CHARGE\FB_009_OVER_CHARGE_FAULT.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\CHARGE\FB_009_OVER_CHARGE_WARNING.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\DISCHARGE\FB_009_FINAL_DISCHARGE_DETECTION.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\DISCHARGE\FB_009_NEARLY_FINAL_DISCHARGE_DETECTION.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\DISCHARGE\FB_009_OVER_DISCHARGE_ALERT.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\DISCHARGE\FB_009_OVER_DISCHARGE_FAULT.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\DISCHARGE\FB_009_OVER_DISCHARGE_WARNING.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\FB_009_FINAL_LINK.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\OTHER_CRITICAL\FB_009_ANY_CELL_FAILURE.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\OTHER_CRITICAL\FB_009_ANY_CMU_FAILURE.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\OTHER_CRITICAL\FB_009_BMU.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\OTHER_CRITICAL\FB_009_CMU.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\OTHER_CRITICAL\FB_009_CURRENT_LEAK_SENSOR.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\OTHER_CRITICAL\FB_009_CURRENT_SENSOR.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\OTHER_CRITICAL\FB_009_GROUND_CONTROL_RELAY.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\OTHER_CRITICAL\FB_009_MAIN_CIRCUIT.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\OTHER_CRITICAL\FB_009_MAIN_CONTACTORS.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\OTHER_CRITICAL\FB_009_OTHER.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\OTHER_CRITICAL\FB_009_PRECHARGE_CIRCUIT.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\TEMPERATURE\FB_009_CELL_HIGH_TEMPERATURE_ALERT.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\TEMPERATURE\FB_009_CELL_HIGH_TEMPERATURE_WARNING.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\TEMPERATURE\FB_009_MODULE_OVER_TEMPERATURE_ALERT.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\TEMPERATURE\FB_009_MODULE_OVER_TEMPERATURE_WARNING.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\TEMPERATURE\FB_009_TEMPERATURE_DEVIATION_ALERT.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_009_PROTECTION\TEMPERATURE\FB_009_TEMPERATURE_DEVIATION_WARNING.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_010_CONTROL\FB_010_BMU_ON_OFF_CONTROL.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_010_CONTROL\FB_010_BMU_ON_OFF_INTERLOCK_1.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_010_CONTROL\FB_010_BMU_ON_OFF_INTERLOCK_2.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_010_CONTROL\FB_010_CHARGE_DISCHARGE_IDLE_CONTROL.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_011_BMU_CAN_DATA_WRITE\FB_011_CAN_WRITE_DATA_ORGANIZING.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTA\FB_011_BMU_CAN_DATA_WRITE\FB_011_BMU_WRITE_DATA_SCALING.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTC\FB_BMS_BMU_DASHBOARD_FAULTS_ALMS.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTC\FB_BMU_DATA_TO_DASHBOARD.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FB\BTC\FB_BSC_DATA_TO_DASHBOARD.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FC\FC_SORTING_ALGORITHM.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FC\FC_MAX_OR_MIN_IN_ARRAY.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FC\FC_AVG_OF_ARRAY.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FC\FC_REAL_TO_INT.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="POUs\FC\FC_USINT_TO_UINT.TcPOU">
+      <SubType>Code</SubType>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="DUTs" />
+    <Folder Include="DUTs\CSV" />
+    <Folder Include="DUTs\CAN" />
+    <Folder Include="DUTs\BMU" />
+    <Folder Include="DUTs\BSC" />
+    <Folder Include="DUTs\DASHBOARD" />
+    <Folder Include="GVLs" />
+    <Folder Include="GVLs\BTB_GVL" />
+    <Folder Include="GVLs\CAN_DATA" />
+    <Folder Include="GVLs\BMU" />
+    <Folder Include="GVLs\BTA_GVL" />
+    <Folder Include="GVLs\BTC_GVL" />
+    <Folder Include="GVLs\DASHBOARD\FAULT_ALARM" />
+    <Folder Include="GVLs\IO" />
+    <Folder Include="GVLs\CONFIG" />
+    <Folder Include="GVLs\BSC" />
+    <Folder Include="GVLs\MODBUS_SERVER" />
+    <Folder Include="GVLs\DASHBOARD" />
+    <Folder Include="POUs\BSC_TASK_X" />
+    <Folder Include="POUs\BSC_TASK_C" />
+    <Folder Include="POUs\BSC_TASK_B" />
+    <Folder Include="POUs\FB" />
+    <Folder Include="POUs\FB\BTA\FB_002_HARDWARE_DIAGNOSTICS" />
+    <Folder Include="POUs\FB\BTA\FB_003_CONFIG_FILE_READING" />
+    <Folder Include="POUs\FB\BTA\FB_006_BMU_DATA_ORGANIZING" />
+    <Folder Include="POUs\BSC_TASK_A" />
+    <Folder Include="POUs\FB\BTA\FB_007_BMU_DATA_SCALING" />
+    <Folder Include="POUs\FB\BTA\FB_008_MEASUREMENT" />
+    <Folder Include="POUs\FB\BTA\FB_009_PROTECTION" />
+    <Folder Include="POUs\FB\BTA\FB_009_PROTECTION\CHARGE" />
+    <Folder Include="POUs\FB\BTA\FB_009_PROTECTION\DISCHARGE" />
+    <Folder Include="POUs\FB\BTA\FB_009_PROTECTION\OTHER_CRITICAL" />
+    <Folder Include="POUs\FB\BTA\FB_009_PROTECTION\OTHER_MISC" />
+    <Folder Include="POUs\FB\BTA\FB_009_PROTECTION\TEMPERATURE" />
+    <Folder Include="POUs\FB\BTA" />
+    <Folder Include="POUs\FB\BTA\FB_005_BMU_INITIALIZATION" />
+    <Folder Include="POUs\FB\BTA\FB_010_CONTROL" />
+    <Folder Include="POUs\FB\BTA\FB_011_BMU_CAN_DATA_WRITE" />
+    <Folder Include="POUs\FB\BTC" />
+    <Folder Include="POUs\FC" />
+    <Folder Include="POUs\BSC_PPC_TASK" />
+    <Folder Include="VISUs" />
+    <Folder Include="POUs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PlaceholderReference Include="Tc2_Standard">
+      <DefaultResolution>Tc2_Standard, * (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_Standard</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc2_System">
+      <DefaultResolution>Tc2_System, * (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_System</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc2_Utilities">
+      <DefaultResolution>Tc2_Utilities, * (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc2_Utilities</Namespace>
+    </PlaceholderReference>
+    <PlaceholderReference Include="Tc3_Module">
+      <DefaultResolution>Tc3_Module, * (Beckhoff Automation GmbH)</DefaultResolution>
+      <Namespace>Tc3_Module</Namespace>
+    </PlaceholderReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="BSC.tmc">
+      <SubType>Content</SubType>
+    </None>
+  </ItemGroup>
+  <ProjectExtensions>
+    <PlcProjectOptions>
+      <XmlArchive>
+        <Data>
+          <o xml:space="preserve" t="OptionKey">
+      <v n="Name">"&lt;ProjectRoot&gt;"</v>
+      <d n="SubKeys" t="Hashtable" ckt="String" cvt="OptionKey">
+        <v>{40450F57-0AA3-4216-96F3-5444ECB29763}</v>
+        <o>
+          <v n="Name">"{40450F57-0AA3-4216-96F3-5444ECB29763}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" ckt="String" cvt="String">
+            <v>ActiveVisuProfile</v>
+            <v>IR0whWr8bwfwBwAAiD2qpQAAAABVAgAA37x72QAAAAABAAAAAAAAAAEaUwB5AHMAdABlAG0ALgBTAHQAcgBpAG4AZwACTHsAZgA5ADUAYgBiADQAMgA2AC0ANQA1ADIANAAtADQAYgA0ADUALQA5ADQAMAAwAC0AZgBiADAAZgAyAGUANwA3AGUANQAxAGIAfQADCE4AYQBtAGUABDBUAHcAaQBuAEMAQQBUACAAMwAuADEAIABCAHUAaQBsAGQAIAA0ADAAMgA0AC4ANwAFFlAAcgBvAGYAaQBsAGUARABhAHQAYQAGTHsAMQA2AGUANQA1AGIANgAwAC0ANwAwADQAMwAtADQAYQA2ADMALQBiADYANQBiAC0ANgAxADQANwAxADMAOAA3ADgAZAA0ADIAfQAHEkwAaQBiAHIAYQByAGkAZQBzAAhMewAzAGIAZgBkADUANAA1ADkALQBiADAANwBmAC0ANABkADYAZQAtAGEAZQAxAGEALQBhADgAMwAzADUANgBhADUANQAxADQAMgB9AAlMewA5AGMAOQA1ADgAOQA2ADgALQAyAGMAOAA1AC0ANAAxAGIAYgAtADgAOAA3ADEALQA4ADkANQBmAGYAMQBmAGUAZABlADEAYQB9AAoOVgBlAHIAcwBpAG8AbgALBmkAbgB0AAwKVQBzAGEAZwBlAA0KVABpAHQAbABlAA4aVgBpAHMAdQBFAGwAZQBtAE0AZQB0AGUAcgAPDkMAbwBtAHAAYQBuAHkAEAxTAHkAcwB0AGUAbQARElYAaQBzAHUARQBsAGUAbQBzABIwVgBpAHMAdQBFAGwAZQBtAHMAUwBwAGUAYwBpAGEAbABDAG8AbgB0AHIAbwBsAHMAEyhWAGkAcwB1AEUAbABlAG0AcwBXAGkAbgBDAG8AbgB0AHIAbwBsAHMAFCRWAGkAcwB1AEUAbABlAG0AVABlAHgAdABFAGQAaQB0AG8AcgAVIlYAaQBzAHUATgBhAHQAaQB2AGUAQwBvAG4AdAByAG8AbAAWFHYAaQBzAHUAaQBuAHAAdQB0AHMAFwxzAHkAcwB0AGUAbQAYGFYAaQBzAHUARQBsAGUAbQBCAGEAcwBlABkmRABlAHYAUABsAGEAYwBlAGgAbwBsAGQAZQByAHMAVQBzAGUAZAAaCGIAbwBvAGwAGyJQAGwAdQBnAGkAbgBDAG8AbgBzAHQAcgBhAGkAbgB0AHMAHEx7ADQAMwBkADUAMgBiAGMAZQAtADkANAAyAGMALQA0ADQAZAA3AC0AOQBlADkANAAtADEAYgBmAGQAZgAzADEAMABlADYAMwBjAH0AHRxBAHQATABlAGEAcwB0AFYAZQByAHMAaQBvAG4AHhRQAGwAdQBnAGkAbgBHAHUAaQBkAB8WUwB5AHMAdABlAG0ALgBHAHUAaQBkACBIYQBmAGMAZAA1ADQANAA2AC0ANAA5ADEANAAtADQAZgBlADcALQBiAGIANwA4AC0AOQBiAGYAZgBlAGIANwAwAGYAZAAxADcAIRRVAHAAZABhAHQAZQBJAG4AZgBvACJMewBiADAAMwAzADYANgBhADgALQBiADUAYwAwAC0ANABiADkAYQAtAGEAMAAwAGUALQBlAGIAOAA2ADAAMQAxADEAMAA0AGMAMwB9ACMOVQBwAGQAYQB0AGUAcwAkTHsAMQA4ADYAOABmAGYAYwA5AC0AZQA0AGYAYwAtADQANQAzADIALQBhAGMAMAA2AC0AMQBlADMAOQBiAGIANQA1ADcAYgA2ADkAfQAlTHsAYQA1AGIAZAA0ADgAYwAzAC0AMABkADEANwAtADQAMQBiADUALQBiADEANgA0AC0ANQBmAGMANgBhAGQAMgBiADkANgBiADcAfQAmFk8AYgBqAGUAYwB0AHMAVAB5AHAAZQAnVFUAcABkAGEAdABlAEwAYQBuAGcAdQBhAGcAZQBNAG8AZABlAGwARgBvAHIAQwBvAG4AdgBlAHIAdABpAGIAbABlAEwAaQBiAHIAYQByAGkAZQBzACgQTABpAGIAVABpAHQAbABlACkUTABpAGIAQwBvAG0AcABhAG4AeQAqHlUAcABkAGEAdABlAFAAcgBvAHYAaQBkAGUAcgBzACs4UwB5AHMAdABlAG0ALgBDAG8AbABsAGUAYwB0AGkAbwBuAHMALgBIAGEAcwBoAHQAYQBiAGwAZQAsEnYAaQBzAHUAZQBsAGUAbQBzAC1INgBjAGIAMQBjAGQAZQAxAC0AZAA1AGQAYwAtADQAYQAzAGIALQA5ADAANQA0AC0AMgAxAGYAYQA3ADUANgBhADMAZgBhADQALihJAG4AdABlAHIAZgBhAGMAZQBWAGUAcgBzAGkAbwBuAEkAbgBmAG8AL0x7AGMANgAxADEAZQA0ADAAMAAtADcAZgBiADkALQA0AGMAMwA1AC0AYgA5AGEAYwAtADQAZQAzADEANABiADUAOQA5ADYANAAzAH0AMBhNAGEAagBvAHIAVgBlAHIAcwBpAG8AbgAxGE0AaQBuAG8AcgBWAGUAcgBzAGkAbwBuADIMTABlAGcAYQBjAHkAMzBMAGEAbgBnAHUAYQBnAGUATQBvAGQAZQBsAFYAZQByAHMAaQBvAG4ASQBuAGYAbwA0MEwAbwBhAGQATABpAGIAcgBhAHIAaQBlAHMASQBuAHQAbwBQAHIAbwBqAGUAYwB0ADUaQwBvAG0AcABhAHQAaQBiAGkAbABpAHQAeQDQAAIaA9ADAS0E0AUGGgfQBwgaAUUHCQjQAAkaBEUKCwQDAAAABQAAAA0AAAAAAAAA0AwLrQIAAADQDQEtDtAPAS0Q0AAJGgRFCgsEAwAAAAUAAAANAAAAKAAAANAMC60BAAAA0A0BLRHQDwEtENAACRoERQoLBAMAAAAFAAAADQAAAAAAAADQDAutAgAAANANAS0S0A8BLRDQAAkaBEUKCwQDAAAABQAAAA0AAAAUAAAA0AwLrQIAAADQDQEtE9APAS0Q0AAJGgRFCgsEAwAAAAUAAAANAAAAAAAAANAMC60CAAAA0A0BLRTQDwEtENAACRoERQoLBAMAAAAFAAAADQAAAAAAAADQDAutAgAAANANAS0V0A8BLRDQAAkaBEUKCwQDAAAABQAAAA0AAAAAAAAA0AwLrQIAAADQDQEtFtAPAS0X0AAJGgRFCgsEAwAAAAUAAAANAAAAKAAAANAMC60EAAAA0A0BLRjQDwEtENAZGq0BRRscAdAAHBoCRR0LBAMAAAAFAAAADQAAAAAAAADQHh8tINAhIhoCRSMkAtAAJRoFRQoLBAMAAAADAAAAAAAAAAoAAADQJgutAAAAANADAS0n0CgBLRHQKQEtENAAJRoFRQoLBAMAAAADAAAAAAAAAAoAAADQJgutAQAAANADAS0n0CgBLRHQKQEtEJoqKwFFAAEC0AABLSzQAAEtF9AAHy0t0C4vGgPQMAutAQAAANAxC60XAAAA0DIarQDQMy8aA9AwC60CAAAA0DELrQMAAADQMhqtANA0Gq0A0DUarQA=</v>
+          </d>
+        </o>
+        <v>{192FAD59-8248-4824-A8DE-9177C94C195A}</v>
+        <o>
+          <v n="Name">"{192FAD59-8248-4824-A8DE-9177C94C195A}"</v>
+          <d n="SubKeys" t="Hashtable" />
+          <d n="Values" t="Hashtable" />
+        </o>
+      </d>
+      <d n="Values" t="Hashtable" />
+    </o>
+        </Data>
+        <TypeList>
+          <Type n="Hashtable">System.Collections.Hashtable</Type>
+          <Type n="OptionKey">{54dd0eac-a6d8-46f2-8c27-2f43c7e49861}</Type>
+          <Type n="String">System.String</Type>
+        </TypeList>
+      </XmlArchive>
+    </PlcProjectOptions>
+  </ProjectExtensions>
+</Project>

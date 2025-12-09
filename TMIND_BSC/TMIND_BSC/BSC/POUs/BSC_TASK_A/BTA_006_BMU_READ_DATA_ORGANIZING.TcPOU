@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTA_006_BMU_READ_DATA_ORGANIZING" Id="{c98163e8-fc13-4440-8e17-c480fa85b713}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTA_006_BMU_READ_DATA_ORGANIZING
+VAR
+	
+	BMU_J: UINT;
+	BMU_K: UINT;
+	SYN_COUNT_ARRAY          : ARRAY[1..MAX_NUMBER_OF_BMU] OF USINT;
+	//BMU_COMMUNICATION_ERROR  :ARRAY [1..MAX_NUMBER_OF_BMU] OF BOOL;
+	k: INT;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[/////////////////////////////////////////////////////////////////
+//BMU HEART BEAT CHECKING......................................//
+//////////////////////////////////////////////////////////////////
+FOR BMU_J := 1 TO NUMBER_OF_BMU DO
+	BTA_006_BMU_HEART_BEAT_CHECK[BMU_J](TOGGLE_BIT:=BMU_CAN_DATA_GVL[BMU_J].Data_Frame[1,2].7,BMU_HEARTBEAT_CHECK_TIME:= BMU_HEARTBEAT_CHECK_TIME,COMMUNICATION_ERROR=>  BMU_COMMUNICATION_ERROR[BMU_J]);
+END_FOR
+
+
+/////////////////////////////////////////////////////////////////
+//BMU CAN FRAMES DATA Orginizing into particular data variables.//
+//////////////////////////////////////////////////////////////////
+
+FOR BMU_J := 1 TO NUMBER_OF_BMU DO
+	BTA_006_CAN_READ_DATA_ORGANIZING_FB[BMU_J](CAN_READ_DATA_INPUT :=BMU_CAN_DATA_GVL[BMU_J] , 
+						   CAN_ORGANIZED_DATA_OUTPUT =>BMU_READ_DATA_INPUT_GVL[BMU_J]);
+	//SYN_COUNT_ARRAY[BMU_J] := BMU_READ_DATA_INPUT_GVL[BMU_J].syn_counter;
+		
+END_FOR
+]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

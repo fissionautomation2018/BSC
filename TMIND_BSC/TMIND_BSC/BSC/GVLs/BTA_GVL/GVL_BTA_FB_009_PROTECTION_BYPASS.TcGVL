@@ -1,0 +1,88 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <GVL Name="GVL_BTA_FB_009_PROTECTION_BYPASS" Id="{ac6786f2-0118-4c72-a084-fd3061bbdfea}">
+    <Declaration><![CDATA[VAR_GLOBAL
+	BMU_SELF_Nearly_Final_Charge_Detect_Bypass 			:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BMU_SELF_Final_Charge_Detect_Bypass 			    :ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BMU_SELF_Over_Charge_Warning_Bypass					:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BMU_SELF_Over_Charge_Alert_Bypass					:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert 
+	BMU_SELF_Over_Charge_Fault_Bypass					:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Fault
+	BSC_SELF_Nearly_Final_Charge_Detect_Bypass 			:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BSC_SELF_Final_Charge_Detect_Bypass 				:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BSC_SELF_Over_Charge_Warning_Bypass					:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BSC_SELF_Over_Charge_Alert_Bypass					:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert 
+	BSC_SELF_Over_Charge_Fault_Bypass					:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Fault
+	// Discharge
+	BMU_SELF_Nearly_Final_Discharge_Detect_Bypass 		:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BMU_SELF_Final_Discharge_Detect_Bypass 				:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BMU_SELF_Over_Discharge_Warning_Bypass				:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BMU_SELF_Over_Discharge_Alert_Bypass				:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert 
+	BMU_SELF_Over_Discharge_Fault_Bypass				:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Fault
+	BSC_SELF_Nearly_Final_Discharge_Detect_Bypass 		:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BSC_SELF_Final_Discharge_Detect_Bypass 				:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alarm
+	BSC_SELF_Over_Discharge_Warning_Bypass				:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BSC_SELF_Over_Discharge_Alert_Bypass				:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert 
+	BSC_SELF_Over_Discharge_Fault_Bypass				:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Fault
+	
+	// Temperature
+	BMU_SELF_Cell_High_Temperature_Warning_Bypass		:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BMU_SELF_Cell_High_Temperature_Alert_Bypass 		:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert
+	BMU_SELF_Module_High_Temperature_Warning_Bypass 	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BMU_SELF_Module_High_Temperature_Alert_Bypass   	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert
+	BMU_SELF_Temperature_Deviation_Warning_Bypass   	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BMU_SELF_Temperature_Deviation_Alert_Bypass     	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert
+	BSC_SELF_Cell_High_Temperature_Warning_Bypass		:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BSC_SELF_Cell_High_Temperature_Alert_Bypass 		:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert
+	BSC_SELF_Module_High_Temperature_Warning_Bypass 	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BSC_SELF_Module_High_Temperature_Alert_Bypass 		:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert
+	BSC_SELF_Temperature_Deviation_Warning_Bypass   	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	BSC_SELF_Temperature_Deviation_Alert_Bypass     	:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Alert
+	
+	// Current Leak 
+	BMU_SELF_Current_Leak_Detection_Bypass				:ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; // Warning
+	
+	// BMU
+	BMU_Abnormality_Bypass								: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	BMU_substrate_Other_Failure_Bypass					: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	BMU_substrate_Power_Failure_Bypass					: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// CMU
+	CMU_Circuite_Failure_Bypass							: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	CMU_Communication_failure_Bypass					: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	CMU_Ground_fault_Bypass				    			: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	CMU_Other_Failure_Bypass							: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	CMU_Power_failure_Bypass							: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// PRECHARGE CIRCUIT
+	Pre_charge_circuit_abnormality_Bypass				: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Pre_charge_contactor_Ground_fault_Bypass			: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Pre_charge_contactor_Short_circuit_Bypass			: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// MAIN CONTACTORS
+	Main_contactor_N_Ground_fault_Bypass				: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Main_contactor_N_Short_circuit_Bypass				: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Main_contactor_N_Welding_Bypass						: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Main_contactor_P_Ground_fault_Bypass				: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Main_contactor_P_Short_circuit_Bypass				: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Main_contactor_P_Welding_Bypass						: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// CURRENT_SENSOR
+	Current_sensor_Circuite_Failure_Bypass				: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Current_sensor_Communication_failure_Bypass			: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Current_sensor_Power_failure_Bypass					: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// SERVICE DISCONNECTOR
+	Main_circuit_Open_Bypass							: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Main_circuit_Other_Failure_Bypass					: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// CURRENT LEAK SENSOR
+	Current_leak_detection_Bypass						: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Current_leak_sensor_power_supply_abnormality_Bypass	: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Current_leak_sensor_pre_check_circuit_abnormality_Bypass: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL; 
+	// GND RELAY
+	Ground_control_relay_Ground_fault_Bypass			: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Ground_control_relay_Short_circuit_Bypass			: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Ground_control_relay_Welding_Bypass					: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	// OTHER
+	Non_volatile_memory_Other_Failure_Bypass			: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Non_volatile_storage_failure_Bypass					: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Other_components_Circuite_Failure_Bypass			: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Other_components_Ground_fault_Bypass				: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+	Other_components_Power_failure_Bypass				: ARRAY[1..MAX_NUMBER_OF_BMU] OF BOOL;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

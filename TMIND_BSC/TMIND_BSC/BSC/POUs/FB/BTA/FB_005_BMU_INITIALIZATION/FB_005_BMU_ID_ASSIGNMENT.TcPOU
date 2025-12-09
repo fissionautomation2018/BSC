@@ -1,0 +1,56 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="FB_005_BMU_ID_ASSIGNMENT" Id="{2898141e-50d3-44b8-97a1-cf5918caabd7}" SpecialFunc="None">
+    <Declaration><![CDATA[FUNCTION_BLOCK FB_005_BMU_ID_ASSIGNMENT
+VAR_INPUT
+	BMU_I						: UINT ;
+END_VAR
+VAR_OUTPUT
+END_VAR
+VAR
+	ID_Assignment_Delay			 : TON;
+	ID_Assignment_Wait_Time		 : TIME := T#5S;
+	
+	J							 : BOOL;
+	ID_Assignment_Iteration_Count: UINT:=0;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// BMU_DATA_ORGANIZING is carried on if ALL BMU ID's are assigned or if for some BMU's ID assignemnt major fault occurs
+//, such BMU's are isolated and the next step is carried on for the remaining ID assigned BMU's after 3 iterations.
+// Aumatic ID assignment is not using in TOSHIBA BMU 
+IF BMU_Auto_ID_Assingment = TRUE THEN // auto id assignment code is not reviewd
+		WHILE ID_Assignment_Iteration_Count <= 3   DO 
+				IF BMU_ID_Assignment_Fail_Flag[BMU_I] THEN 
+					BMU_ID_Reassignment[BMU_I] := TRUE;		   // i th BMU ID_assignment to be used for ID assignment in the next iteration.
+				END_IF	
+			
+				IF BMU_ID_Reassignment[BMU_I] := TRUE THEN     // If any one among the BMU is up for reassignment, then next iteration of BMU adressing for the failed BMU's is done.
+					Start_BMU_ID_Assignment := TRUE;           //CALL BMU ADDRESSING Function Block
+				END_IF	
+			
+			
+				J := J OR BMU_ID_Assignment_Fail_Flag[BMU_I]; // If all the bits in the array BMU_ID_Assignment_Fail_Flag are 0 only then J=0. 
+		
+			ID_Assignment_iteration_Count := ID_Assignment_iteration_Count + 1;   				 // If x is not zero then BMU addressing is again iterated .
+			
+		END_WHILE
+			
+			// After end of while loop of 3 iterations, if there is still "BMU_ID_Assignment_Fail_Flag" for a BMU then such BMU is shown as under fault.
+			
+				IF BMU_ID_Assignment_Fail_Flag[BMU_I] THEN
+					BMU_ID_assignment_Fail_Major_Fault[BMU_I] := TRUE;
+				END_IF	
+ELSE
+	ID_Assignment_Delay(IN := BMU_POWER_ON_Success_Flag[BMU_I], PT:= ID_Assignment_Wait_Time, Q := , ET := );
+	IF ID_Assignment_Delay.Q THEN
+		BMU_ID_Assignment_Sucess_Flag[BMU_I] := TRUE;
+		BMU_ID_Assignment_Fail_Flag[BMU_I]   := FALSE;
+	ELSE
+		BMU_ID_Assignment_Sucess_Flag[BMU_I] := FALSE;
+		BMU_ID_Assignment_Fail_Flag[BMU_I]   := TRUE;
+	END_IF
+END_IF]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

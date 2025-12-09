@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTA_004_INITILIZATION" Id="{479b4587-1626-471b-9f35-c4634e5005d6}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTA_004_INITILIZATION
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+//Global variables values assignment and CSV files variables linking with global variables.]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

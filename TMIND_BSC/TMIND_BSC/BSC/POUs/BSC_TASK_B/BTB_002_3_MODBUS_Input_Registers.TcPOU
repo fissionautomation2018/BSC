@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.12">
+  <POU Name="BTB_002_3_MODBUS_Input_Registers" Id="{111e677b-a863-4674-bd55-887b728ff86d}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM BTB_002_3_MODBUS_Input_Registers
+VAR
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[
+//Linking Input_Registers_Data to Local_Modbus_data]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>
